@@ -94,7 +94,7 @@ that class. The picture itself is written in its storm version inside a
 head), which writes it out with the right season's files. Only one season is
 ever downloaded, and without JavaScript the storm picture shows. A new page
 head has to follow the same pattern (see `_pages/pricing.html`). Both pictures
-must stay 1239 × 1269, because the CSS crops (`--focus`) assume that shape. The
+must stay 1239 × 1269, because the CSS crops assume that shape. All page heads share one crop, set in the `.page-head-art img` rules. The
 home alts are `hero_img_alt` (fire) and `hero_img_alt_storm`; the page heads'
 picture is decorative (`alt=""`).
 
