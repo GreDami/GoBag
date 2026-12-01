@@ -290,6 +290,10 @@
                black with the fire's brown in it, so the picture's own darks
                run into it without a seam and white type clears 18:1. */
             --smoke: #15100c;
+            /* The hero's ground in the storm season: the same depth, taken
+               from the slate of the storm clouds instead of the fire's brown.
+               --hero-rgb is the same colour for the shade over the picture. */
+            --storm: #0f1519;
             /* --green is 4.4:1 on the smoke: legible, and the dimmest thing in
                the column, on the line that says what the app is for. The same
                hue, lifted to 11:1. */
@@ -689,9 +693,12 @@
             /* the smoke, the picture and the shade over it stack against the
                band, not against the page */
             isolation: isolate;
-            background: var(--smoke);
+            --hero-ground: var(--storm);
+            --hero-rgb: 15,21,25;
+            background: var(--hero-ground);
             color: #fff;
         }
+        .season-fire .hero { --hero-ground: var(--smoke); --hero-rgb: 21,16,12; }
         /* .hero-bg, .hero-content's first declaration and .hero-badge stood
            here: a backdrop element, a max-width and a pill that no markup has
            asked for since the hero was rebuilt. The .hero-content rule further
@@ -1021,17 +1028,20 @@
                 /* A blur fades to clear at the edge of its own box. This puts
                    that edge outside the band, where overflow hides it. */
                 inset: -80px;
-                background: url(/img/hero-gobag-620.webp) 0% 40% / cover;
+                background: url(/img/hero-storm-620.webp) 0% 40% / cover;
                 filter: blur(48px) brightness(0.5) saturate(1.1);
+            }
+            .season-fire .hero-visual::before {
+                background-image: url(/img/hero-gobag-620.webp);
             }
             .hero-visual::after {           /* the shade the words stand on */
                 content: "";
                 position: absolute;
                 inset: 0;
                 background: linear-gradient(90deg,
-                    rgba(21,16,12,0.80) 0%,
-                    rgba(21,16,12,0.62) 38%,
-                    rgba(21,16,12,0) 64%);
+                    rgba(var(--hero-rgb),0.80) 0%,
+                    rgba(var(--hero-rgb),0.62) 38%,
+                    rgba(var(--hero-rgb),0) 64%);
             }
             .hero-art { position: absolute; inset: 0; }
             .hero-art img {
@@ -2375,7 +2385,20 @@
          script is going to reveal — the .reveal blocks, the steps carousel —
          hides itself only under this class, so with JavaScript off the page
          renders as the plain, complete HTML it already is. -->
-    <script>document.documentElement.classList.add('js');</script>
+    <!-- The home hero has two seasons. From 1 May to 30 September it is the
+         wildfire picture; the rest of the year, the tornado and flood one.
+         The flag is set here, before the first paint, so the CSS that hangs
+         off it (the blurred backdrop, the hero's ground colour) never shows
+         the wrong season. The visitor's own clock decides, which is the point:
+         the page is in season for the person reading it. Without JavaScript
+         the markup's own picture, the storm, is what shows. -->
+    <script>
+    (function (h) {
+      h.classList.add('js');
+      var m = new Date().getMonth();          /* 0 = January */
+      if (m >= 4 && m <= 8) h.classList.add('season-fire');
+    })(document.documentElement);
+    </script>
 </head>
 <body>
 
@@ -2526,19 +2549,44 @@
                  file's own, so the box is reserved before the bytes arrive and
                  the headline never jumps. fetchpriority, because above 900px
                  this is the largest paint on the page. -->
+            <!-- The picture is written by the script below, not parsed from
+                 here, so the browser fetches one season's files and never
+                 both: a picture in the markup would be requested by the
+                 preload scanner before any script could change it. Inside
+                 <noscript> it is plain text to a scripted browser, which the
+                 script reads, sets to the season (the class set in the head)
+                 and inserts in place; without JavaScript it is the storm
+                 picture, as is. One copy of the markup, so the build
+                 translates both alts in it. Both pictures are 1239 x 1269, so
+                 the reserved box and every crop in the CSS hold for either. -->
+            <noscript>
             <picture class="hero-art">
                 <source type="image/webp"
                         sizes="(max-width: 900px) 100vw, 98vh"
-                        srcset="/img/hero-gobag-620.webp 620w,
-                                /img/hero-gobag-900.webp 900w,
-                                /img/hero-gobag-1239.webp 1239w">
-                <img src="/img/hero-gobag-1239.jpg"
+                        srcset="/img/hero-storm-620.webp 620w,
+                                /img/hero-storm-900.webp 900w,
+                                /img/hero-storm-1239.webp 1239w">
+                <img src="/img/hero-storm-1239.jpg"
                      sizes="(max-width: 900px) 100vw, 98vh"
-                     srcset="/img/hero-gobag-620.jpg 620w,
-                             /img/hero-gobag-900.jpg 900w,
-                             /img/hero-gobag-1239.jpg 1239w"
-                     alt="Une femme portant un sac d'évacuation prêt s'éloigne d'un feu de forêt, des pompiers luttant contre les flammes derrière elle" data-i18n-attr="alt:hero_img_alt" width="1239" height="1269" fetchpriority="high" decoding="async">
+                     srcset="/img/hero-storm-620.jpg 620w,
+                             /img/hero-storm-900.jpg 900w,
+                             /img/hero-storm-1239.jpg 1239w"
+                     alt="Une femme portant un sac d'évacuation prêt regarde l'eau qui encercle une maison à demi submergée, tandis qu'une tornade touche le sol au loin" data-alt-fire="Une femme portant un sac d'évacuation prêt s'éloigne d'un feu de forêt, des pompiers luttant contre les flammes derrière elle" data-i18n-attr="alt:hero_img_alt_storm data-alt-fire:hero_img_alt" width="1239" height="1269" fetchpriority="high" decoding="async">
             </picture>
+            </noscript>
+            <script>
+            (function () {
+              var ns = document.currentScript.previousElementSibling;
+              var fire = document.documentElement.classList.contains('season-fire');
+              var html = ns.textContent;
+              if (fire) html = html.replace(/hero-storm-/g, 'hero-gobag-');
+              ns.insertAdjacentHTML('beforebegin', html);
+              if (fire) {
+                var img = ns.previousElementSibling.querySelector('img');
+                img.alt = img.getAttribute('data-alt-fire');
+              }
+            })();
+            </script>
         </div>
     </div>
     <!-- A real link, not a div+onclick: keyboard reachable, works without JS,

@@ -353,6 +353,10 @@
                black with the fire's brown in it, so the picture's own darks
                run into it without a seam and white type clears 18:1. */
             --smoke: #15100c;
+            /* The hero's ground in the storm season: the same depth, taken
+               from the slate of the storm clouds instead of the fire's brown.
+               --hero-rgb is the same colour for the shade over the picture. */
+            --storm: #0f1519;
             /* --green is 4.4:1 on the smoke: legible, and the dimmest thing in
                the column, on the line that says what the app is for. The same
                hue, lifted to 11:1. */
@@ -752,9 +756,12 @@
             /* the smoke, the picture and the shade over it stack against the
                band, not against the page */
             isolation: isolate;
-            background: var(--smoke);
+            --hero-ground: var(--storm);
+            --hero-rgb: 15,21,25;
+            background: var(--hero-ground);
             color: #fff;
         }
+        .season-fire .hero { --hero-ground: var(--smoke); --hero-rgb: 21,16,12; }
         /* .hero-bg, .hero-content's first declaration and .hero-badge stood
            here: a backdrop element, a max-width and a pill that no markup has
            asked for since the hero was rebuilt. The .hero-content rule further
@@ -1084,17 +1091,20 @@
                 /* A blur fades to clear at the edge of its own box. This puts
                    that edge outside the band, where overflow hides it. */
                 inset: -80px;
-                background: url(/img/hero-gobag-620.webp) 0% 40% / cover;
+                background: url(/img/hero-storm-620.webp) 0% 40% / cover;
                 filter: blur(48px) brightness(0.5) saturate(1.1);
+            }
+            .season-fire .hero-visual::before {
+                background-image: url(/img/hero-gobag-620.webp);
             }
             .hero-visual::after {           /* the shade the words stand on */
                 content: "";
                 position: absolute;
                 inset: 0;
                 background: linear-gradient(90deg,
-                    rgba(21,16,12,0.80) 0%,
-                    rgba(21,16,12,0.62) 38%,
-                    rgba(21,16,12,0) 64%);
+                    rgba(var(--hero-rgb),0.80) 0%,
+                    rgba(var(--hero-rgb),0.62) 38%,
+                    rgba(var(--hero-rgb),0) 64%);
             }
             .hero-art { position: absolute; inset: 0; }
             .hero-art img {
@@ -2438,7 +2448,20 @@
          script is going to reveal — the .reveal blocks, the steps carousel —
          hides itself only under this class, so with JavaScript off the page
          renders as the plain, complete HTML it already is. -->
-    <script>document.documentElement.classList.add('js');</script>
+    <!-- The home hero has two seasons. From 1 May to 30 September it is the
+         wildfire picture; the rest of the year, the tornado and flood one.
+         The flag is set here, before the first paint, so the CSS that hangs
+         off it (the blurred backdrop, the hero's ground colour) never shows
+         the wrong season. The visitor's own clock decides, which is the point:
+         the page is in season for the person reading it. Without JavaScript
+         the markup's own picture, the storm, is what shows. -->
+    <script>
+    (function (h) {
+      h.classList.add('js');
+      var m = new Date().getMonth();          /* 0 = January */
+      if (m >= 4 && m <= 8) h.classList.add('season-fire');
+    })(document.documentElement);
+    </script>
 </head>
 <body>
 

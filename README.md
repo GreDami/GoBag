@@ -79,6 +79,21 @@ The FAQ page's structured data (`FAQPage`) is built from the questions in
 the accordion's reveal rebuilds an answer from its text, so a link belongs
 outside the answer, as the "in detail" link under the plans group is.
 
+## The home hero's two seasons
+
+The home page hero changes with the visitor's own date:
+
+- **1 May – 30 September**: the wildfire picture, `img/hero-gobag-{620,900,1239}.{webp,jpg}`
+- **1 October – 30 April**: the tornado and flood picture, `img/hero-storm-{620,900,1239}.{webp,jpg}`
+
+A script in the head adds `season-fire` to `<html>` in the fire months. The CSS
+hangs the hero's ground colour and blurred backdrop off that class, and the
+hero picture itself sits in a `<noscript>` that a script writes out with the
+right season's files, so only one season is ever downloaded. Without
+JavaScript the storm picture shows. Both pictures must stay 1239 × 1269, because
+the CSS crops assume that shape. The alts are `hero_img_alt` (fire) and
+`hero_img_alt_storm`. The pricing and FAQ page heads always use the fire picture.
+
 ## Guides
 
 The articles people find the site through from search: a go bag checklist,
