@@ -81,18 +81,22 @@ outside the answer, as the "in detail" link under the plans group is.
 
 ## The home hero's two seasons
 
-The home page hero changes with the visitor's own date:
+The home page hero, and the page head of every other page (pricing, FAQ, the
+guides index and each guide), change with the visitor's own date:
 
 - **1 May – 30 September**: the wildfire picture, `img/hero-gobag-{620,900,1239}.{webp,jpg}`
 - **1 October – 30 April**: the tornado and flood picture, `img/hero-storm-{620,900,1239}.{webp,jpg}`
 
 A script in the head adds `season-fire` to `<html>` in the fire months. The CSS
-hangs the hero's ground colour and blurred backdrop off that class, and the
-hero picture itself sits in a `<noscript>` that a script writes out with the
-right season's files, so only one season is ever downloaded. Without
-JavaScript the storm picture shows. Both pictures must stay 1239 × 1269, because
-the CSS crops assume that shape. The alts are `hero_img_alt` (fire) and
-`hero_img_alt_storm`. The pricing and FAQ page heads always use the fire picture.
+hangs the ground colour and blurred backdrop of `.hero` and `.page-head` off
+that class. The picture itself is written in its storm version inside a
+`<noscript>`, followed by `<script>gobagSeasonArt();</script>` (defined in the
+head), which writes it out with the right season's files. Only one season is
+ever downloaded, and without JavaScript the storm picture shows. A new page
+head has to follow the same pattern (see `_pages/pricing.html`). Both pictures
+must stay 1239 × 1269, because the CSS crops (`--focus`) assume that shape. The
+home alts are `hero_img_alt` (fire) and `hero_img_alt_storm`; the page heads'
+picture is decorative (`alt=""`).
 
 ## Guides
 

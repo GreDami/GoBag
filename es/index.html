@@ -698,7 +698,8 @@
             background: var(--hero-ground);
             color: #fff;
         }
-        .season-fire .hero { --hero-ground: var(--smoke); --hero-rgb: 21,16,12; }
+        .season-fire .hero,
+        .season-fire .page-head { --hero-ground: var(--smoke); --hero-rgb: 21,16,12; }
         /* .hero-bg, .hero-content's first declaration and .hero-badge stood
            here: a backdrop element, a max-width and a pill that no markup has
            asked for since the hero was rebuilt. The .hero-content rule further
@@ -1073,12 +1074,16 @@
 
            The picture is cropped here rather than shown whole — at this height
            whole would make her a figurine — and each page sets its own crop in
-           --focus, so the two bands are not the same photograph twice. */
+           --focus, so the two bands are not the same photograph twice. Like
+           the home hero it follows the season: the storm picture by default,
+           the wildfire under .season-fire (see gobagSeasonArt in the head). */
         .page-head {
             position: relative;
             isolation: isolate;
             overflow: hidden;
-            background: var(--smoke);
+            --hero-ground: var(--storm);
+            --hero-rgb: 15,21,25;
+            background: var(--hero-ground);
             color: #fff;
             padding: 150px 24px 84px;
         }
@@ -1087,9 +1092,10 @@
             content: "";
             position: absolute;
             inset: -80px;
-            background: url(/img/hero-gobag-620.webp) 0% 40% / cover;
+            background: url(/img/hero-storm-620.webp) 0% 40% / cover;
             filter: blur(48px) brightness(0.5) saturate(1.1);
         }
+        .season-fire .page-head-art::before { background-image: url(/img/hero-gobag-620.webp); }
         .page-head-art img {
             position: absolute;
             top: 0;
@@ -1106,9 +1112,9 @@
             position: absolute;
             inset: 0;
             background: linear-gradient(90deg,
-                rgba(21,16,12,0.80) 0%,
-                rgba(21,16,12,0.55) 42%,
-                rgba(21,16,12,0) 72%);
+                rgba(var(--hero-rgb),0.80) 0%,
+                rgba(var(--hero-rgb),0.55) 42%,
+                rgba(var(--hero-rgb),0) 72%);
         }
         .page-head-inner { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; }
         .page-head-text { max-width: min(620px, 56%); }
@@ -1150,9 +1156,9 @@
             }
             .page-head-art::after {
                 background: linear-gradient(180deg,
-                    rgba(21,16,12,0.20) 0%,
-                    rgba(21,16,12,0.68) 32%,
-                    rgba(21,16,12,0.94) 58%);
+                    rgba(var(--hero-rgb),0.20) 0%,
+                    rgba(var(--hero-rgb),0.68) 32%,
+                    rgba(var(--hero-rgb),0.94) 58%);
             }
         }
 
@@ -2396,7 +2402,23 @@
     (function (h) {
       h.classList.add('js');
       var m = new Date().getMonth();          /* 0 = January */
-      if (m >= 4 && m <= 8) h.classList.add('season-fire');
+      var fire = m >= 4 && m <= 8;
+      if (fire) h.classList.add('season-fire');
+      /* Every band that shows the picture (the home hero and each page head)
+         keeps it in a <noscript> followed by a script that calls this. To a
+         scripted browser the <noscript> is plain text: it is read, set to the
+         season and inserted in its place, so the browser fetches one season's
+         files and never both, as it would if the picture were real markup the
+         preload scanner could reach first. Without JavaScript the <noscript>
+         renders as it is: the storm picture. */
+      window.gobagSeasonArt = function () {
+        var ns = document.currentScript.previousElementSibling;
+        var html = ns.textContent;
+        if (fire) html = html.replace(/hero-storm-/g, 'hero-gobag-');
+        ns.insertAdjacentHTML('beforebegin', html);
+        var img = ns.previousElementSibling.querySelector('img');
+        if (fire && img && img.hasAttribute('data-alt-fire')) img.alt = img.getAttribute('data-alt-fire');
+      };
     })(document.documentElement);
     </script>
 </head>
@@ -2556,8 +2578,8 @@
                  <noscript> it is plain text to a scripted browser, which the
                  script reads, sets to the season (the class set in the head)
                  and inserts in place; without JavaScript it is the storm
-                 picture, as is. One copy of the markup, so the build
-                 translates both alts in it. Both pictures are 1239 x 1269, so
+                 picture, as is (gobagSeasonArt, in the head). One copy of
+                 the markup, so the build translates both alts in it. Both pictures are 1239 x 1269, so
                  the reserved box and every crop in the CSS hold for either. -->
             <noscript>
             <picture class="hero-art">
@@ -2574,19 +2596,7 @@
                      alt="Una mujer con una mochila de emergencia preparada mira el agua que rodea una casa medio sumergida mientras un tornado toca tierra a lo lejos" data-alt-fire="Una mujer con una mochila de emergencia preparada se aleja de un incendio forestal mientras los bomberos combaten las llamas detrás de ella" data-i18n-attr="alt:hero_img_alt_storm data-alt-fire:hero_img_alt" width="1239" height="1269" fetchpriority="high" decoding="async">
             </picture>
             </noscript>
-            <script>
-            (function () {
-              var ns = document.currentScript.previousElementSibling;
-              var fire = document.documentElement.classList.contains('season-fire');
-              var html = ns.textContent;
-              if (fire) html = html.replace(/hero-storm-/g, 'hero-gobag-');
-              ns.insertAdjacentHTML('beforebegin', html);
-              if (fire) {
-                var img = ns.previousElementSibling.querySelector('img');
-                img.alt = img.getAttribute('data-alt-fire');
-              }
-            })();
-            </script>
+            <script>gobagSeasonArt();</script>
         </div>
     </div>
     <!-- A real link, not a div+onclick: keyboard reachable, works without JS,
