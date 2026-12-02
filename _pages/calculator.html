@@ -1,0 +1,260 @@
+<!-- The supply calculator's <main>, dropped into index.html by
+     tools/build-i18n.mjs like every other page (see _pages/pricing.html).
+     Every word is a data-i18n string; the numbers are worked out by the
+     script at the foot from the household and the number of days. Without
+     JavaScript the page shows the figures for its default household (two
+     adults, two weeks), which the markup already holds. Units that take a
+     plural (days) carry their forms in data-forms, one per plural category
+     of the language, separated by |. -->
+
+<!-- PAGE HEAD -->
+<section class="page-head">
+    <div class="page-head-art">
+        <noscript>
+        <picture>
+            <source type="image/webp"
+                    sizes="(max-width: 700px) 100vw, 58vw"
+                    srcset="/img/hero-storm-620.webp 620w,
+                            /img/hero-storm-900.webp 900w,
+                            /img/hero-storm-1239.webp 1239w">
+            <img src="/img/hero-storm-1239.jpg"
+                 sizes="(max-width: 700px) 100vw, 58vw"
+                 srcset="/img/hero-storm-620.jpg 620w,
+                         /img/hero-storm-900.jpg 900w,
+                         /img/hero-storm-1239.jpg 1239w"
+                 alt="" width="1239" height="1269" fetchpriority="high" decoding="async">
+        </picture>
+        </noscript>
+        <script>gobagSeasonArt();</script>
+    </div>
+    <div class="page-head-inner">
+        <div class="page-head-text">
+            <p class="page-head-label"><a href="/guides/" data-i18n="guides_label">Guides</a></p>
+            <h1 data-i18n-html="calc_h1">Emergency supply <span>calculator</span></h1>
+            <p class="page-head-lead" data-i18n="calc_lead">How much water, food and gear your household needs for three days, two weeks or a month, worked out from official emergency guidance.</p>
+        </div>
+    </div>
+</section>
+
+<!-- THE CALCULATOR -->
+<section class="calc-section">
+    <div class="container">
+        <form class="calc" id="calc" novalidate>
+            <div class="calc-input">
+                <fieldset class="calc-group">
+                    <legend class="calc-legend" data-i18n="calc_household">Your household</legend>
+                    <div class="calc-row">
+                        <label for="calcAdults" data-i18n="calc_adults">Adults and teens</label>
+                        <div class="calc-step">
+                            <button type="button" class="calc-btn" data-step="-1" data-for="calcAdults" aria-label="Remove one" data-i18n-attr="aria-label:calc_less">−</button>
+                            <input type="number" id="calcAdults" name="adults" value="2" min="0" max="20" inputmode="numeric">
+                            <button type="button" class="calc-btn" data-step="1" data-for="calcAdults" aria-label="Add one" data-i18n-attr="aria-label:calc_more">+</button>
+                        </div>
+                    </div>
+                    <div class="calc-row">
+                        <label for="calcChildren" data-i18n="calc_children">Children (1 to 12)</label>
+                        <div class="calc-step">
+                            <button type="button" class="calc-btn" data-step="-1" data-for="calcChildren" aria-label="Remove one" data-i18n-attr="aria-label:calc_less">−</button>
+                            <input type="number" id="calcChildren" name="children" value="0" min="0" max="20" inputmode="numeric">
+                            <button type="button" class="calc-btn" data-step="1" data-for="calcChildren" aria-label="Add one" data-i18n-attr="aria-label:calc_more">+</button>
+                        </div>
+                    </div>
+                    <div class="calc-row">
+                        <label for="calcBabies" data-i18n="calc_babies">Babies (under 1)</label>
+                        <div class="calc-step">
+                            <button type="button" class="calc-btn" data-step="-1" data-for="calcBabies" aria-label="Remove one" data-i18n-attr="aria-label:calc_less">−</button>
+                            <input type="number" id="calcBabies" name="babies" value="0" min="0" max="10" inputmode="numeric">
+                            <button type="button" class="calc-btn" data-step="1" data-for="calcBabies" aria-label="Add one" data-i18n-attr="aria-label:calc_more">+</button>
+                        </div>
+                    </div>
+                    <div class="calc-row">
+                        <label for="calcDogs" data-i18n="calc_dogs">Dogs</label>
+                        <div class="calc-step">
+                            <button type="button" class="calc-btn" data-step="-1" data-for="calcDogs" aria-label="Remove one" data-i18n-attr="aria-label:calc_less">−</button>
+                            <input type="number" id="calcDogs" name="dogs" value="0" min="0" max="10" inputmode="numeric">
+                            <button type="button" class="calc-btn" data-step="1" data-for="calcDogs" aria-label="Add one" data-i18n-attr="aria-label:calc_more">+</button>
+                        </div>
+                    </div>
+                    <div class="calc-row">
+                        <label for="calcCats" data-i18n="calc_cats">Cats</label>
+                        <div class="calc-step">
+                            <button type="button" class="calc-btn" data-step="-1" data-for="calcCats" aria-label="Remove one" data-i18n-attr="aria-label:calc_less">−</button>
+                            <input type="number" id="calcCats" name="cats" value="0" min="0" max="10" inputmode="numeric">
+                            <button type="button" class="calc-btn" data-step="1" data-for="calcCats" aria-label="Add one" data-i18n-attr="aria-label:calc_more">+</button>
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset class="calc-group">
+                    <legend class="calc-legend" data-i18n="calc_days">How long</legend>
+                    <div class="calc-days">
+                        <label class="calc-chip"><input type="radio" name="days" value="3"><span data-i18n="calc_d3">3 days</span></label>
+                        <label class="calc-chip"><input type="radio" name="days" value="7"><span data-i18n="calc_d7">1 week</span></label>
+                        <label class="calc-chip"><input type="radio" name="days" value="10"><span data-i18n="calc_d10">10 days</span></label>
+                        <label class="calc-chip"><input type="radio" name="days" value="14" checked><span data-i18n="calc_d14">2 weeks</span></label>
+                        <label class="calc-chip"><input type="radio" name="days" value="30"><span data-i18n="calc_d30">1 month</span></label>
+                    </div>
+                    <p class="calc-hint" data-i18n="calc_days_hint">Three days fill a go bag. Two weeks at home is what the American Red Cross advises.</p>
+                </fieldset>
+            </div>
+
+            <div class="calc-output" aria-live="polite">
+                <p class="calc-legend" data-i18n="calc_result">What to store</p>
+                <div class="calc-figure">
+                    <p class="calc-figure-label" data-i18n="calc_water">Water</p>
+                    <p class="calc-big"><output id="outWater">28</output> <span class="calc-unit" data-i18n="calc_unit_main">gal</span> <span class="calc-alt" id="outWaterAltWrap">≈ <output id="outWaterAlt">106</output> <span data-i18n="calc_unit_l">L</span></span></p>
+                    <p class="calc-note"><span data-i18n="calc_water_note">Minimum for drinking and cooking, at 2 liters a day:</span> <output id="outWater2">56</output> <span data-i18n="calc_unit_l">L</span></p>
+                    <p class="calc-note" id="outPetNote" hidden data-i18n="calc_pet_water">Includes water for your pets.</p>
+                </div>
+                <div class="calc-figure">
+                    <p class="calc-figure-label" data-i18n="calc_food">Food</p>
+                    <p class="calc-big"><output id="outKcal">56000</output> <span class="calc-unit" data-i18n="calc_unit_kcal">kcal</span></p>
+                    <p class="calc-note"><span data-i18n="calc_meals">Meals:</span> <output id="outMeals">84</output></p>
+                </div>
+                <dl class="calc-list">
+                    <div><dt data-i18n="calc_lights">Flashlights or headlamps</dt><dd><output id="outLights">2</output></dd></div>
+                    <div><dt data-i18n="calc_powerbanks">Charged power banks, one per phone</dt><dd><output id="outBanks">2</output></dd></div>
+                    <div><dt data-i18n="calc_radio">Battery or hand-crank radio</dt><dd>1</dd></div>
+                    <div><dt data-i18n="calc_firstaid">First aid kit</dt><dd>1</dd></div>
+                    <div><dt data-i18n="calc_medicine">Prescription medicine, for each person who takes it</dt><dd><output id="outMeds">14</output> <span class="calc-plural" data-forms="day|days" data-i18n-attr="data-forms:calc_days_forms">days</span></dd></div>
+                    <div><dt data-i18n="calc_hygiene">Hygiene supplies, toilet paper and garbage bags</dt><dd><output id="outHygiene">14</output> <span class="calc-plural" data-forms="day|days" data-i18n-attr="data-forms:calc_days_forms">days</span></dd></div>
+                    <div id="rowBaby" hidden><dt data-i18n="calc_formula">Formula or baby food</dt><dd><output id="outFormula">14</output> <span class="calc-plural" data-forms="day|days" data-i18n-attr="data-forms:calc_days_forms">days</span></dd></div>
+                    <div id="rowDiapers" hidden><dt data-i18n="calc_diapers">Diapers, about 8 a day</dt><dd><output id="outDiapers">0</output></dd></div>
+                    <div id="rowPets" hidden><dt data-i18n="calc_petfood">Pet food and medicine</dt><dd><output id="outPetFood">14</output> <span class="calc-plural" data-forms="day|days" data-i18n-attr="data-forms:calc_days_forms">days</span></dd></div>
+                </dl>
+                <div class="calc-app">
+                    <p data-i18n="calc_app">GoBag+ sets these targets from the size of your household, shows what is still missing and, with Premium, warns you before anything expires.</p>
+                    <a class="btn-primary" href="https://apps.apple.com/app/id6760232332" target="_blank" rel="noopener">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+                        <span data-i18n="cta_btn">Download on the App Store</span>
+                    </a>
+                </div>
+            </div>
+        </form>
+
+        <div class="calc-how">
+            <h2 class="section-title" data-i18n="calc_how_title">How the calculator counts</h2>
+            <ul>
+                <li data-i18n="calc_how_1">Water: one gallon (3.8 liters) per person per day, as Ready.gov counts for drinking and hygiene. The minimum for drinking and cooking alone is 2 liters a day, the figure Germany's BBK uses.</li>
+                <li data-i18n="calc_how_2">Food: about 2,000 kcal a day for an adult and 1,400 for a child of 1 to 12, in three meals. Babies need formula or baby food and about 8 diapers a day instead.</li>
+                <li data-i18n="calc_how_3">How long: three days for a go bag, ten days as Germany's BBK advises, two weeks at home as the American Red Cross advises. Medicine is counted for at least a week.</li>
+                <li data-i18n="calc_how_4">Pets: about 1 liter of water a day for a 20 kg dog and a quarter of a liter for a cat. Large dogs and hot weather need more.</li>
+                <li data-i18n="calc_how_5">It is a starting point. Store more in hot weather, for anyone who is ill or breastfeeding, and for special diets.</li>
+            </ul>
+            <p data-i18n-html="calc_how_more">The reasoning, and what to buy, is in the guide to <a href="/guides/emergency-water-and-food/">how much water and food to store</a>.</p>
+
+            <h2 class="section-title" data-i18n="faq_label">FAQ</h2>
+            <div class="calc-faq">
+                <h3 data-i18n="calc_q1">How much water does a family of four need for two weeks?</h3>
+                <p data-i18n="calc_a1">At one gallon per person per day, 56 gallons, about 212 liters. The minimum for drinking and cooking alone, at 2 liters a day, is 112 liters.</p>
+                <h3 data-i18n="calc_q2">How much food should I store for an emergency?</h3>
+                <p data-i18n="calc_a2">Enough for the whole period, in food you already eat that keeps without a fridge: about 2,000 kcal a day per adult and 1,400 per child. Two weeks for one adult is 28,000 kcal.</p>
+                <h3 data-i18n="calc_q3">How many days of supplies should I keep?</h3>
+                <p data-i18n="calc_a3">Three days in a go bag you can carry. At home, Ready.gov and the American Red Cross advise two weeks, and Germany's BBK ten days.</p>
+            </div>
+
+            <ul class="calc-sources">
+                <li><a href="https://www.ready.gov/water" target="_blank" rel="noopener">Ready.gov: Water</a></li>
+                <li><a href="https://www.redcross.org/get-help/how-to-prepare-for-emergencies/survival-kit-supplies.html" target="_blank" rel="noopener">American Red Cross: Survival Kit Supplies</a></li>
+                <li><a href="https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/So-koennen-Sie-sich-vorbereiten/so-koennen-sie-sich-vorbereiten_node.html" target="_blank" rel="noopener">BBK: So können Sie sich vorbereiten</a></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<hr class="divider">
+
+<!-- CTA -->
+<div class="cta-section">
+    <h2 class="reveal" data-i18n="cta_h2">Start your free trial today</h2>
+    <p class="reveal d1" data-i18n="cta_p">No payment needed for the first 30 days. Cancel anytime in Settings.</p>
+    <a href="https://apps.apple.com/app/id6760232332" class="btn-primary" target="_blank" rel="noopener">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        <span data-i18n="cta_btn">Download on the App Store</span>
+    </a>
+</div>
+
+<script>
+/* The calculator. Rates are the ones the guides use: Ready.gov's gallon
+   (3.785 L) per person per day with hygiene, 2 L for drinking and cooking
+   alone, 2,000 kcal per adult and 1,400 per child, 8 diapers per baby. The
+   English page leads with gallons; the others with the 2-litre minimum. */
+(function () {
+  var form = document.getElementById('calc');
+  if (!form) return;
+  var lang = document.documentElement.lang || 'en';
+  var en = lang === 'en';
+  var GAL = 3.785;
+  var num = new Intl.NumberFormat(lang);
+  var plural = new Intl.PluralRules(lang);
+  var $ = function (id) { return document.getElementById(id); };
+  var get = function (id) {
+    var v = parseInt($(id).value, 10);
+    var el = $(id);
+    var max = parseInt(el.max, 10);
+    if (isNaN(v) || v < 0) v = 0;
+    if (v > max) v = max;
+    return v;
+  };
+  var put = function (id, n) { $(id).textContent = num.format(n); };
+
+  /* Germany's BBK counts ten days, so the German page opens on ten. */
+  if (lang === 'de') form.querySelector('input[name="days"][value="10"]').checked = true;
+  /* Only the English page shows gallons, with litres beside them. */
+  if (!en) $('outWaterAltWrap').hidden = true;
+
+  function forms(el, n) {
+    var list = (el.getAttribute('data-forms') || '').split('|');
+    var cat = plural.select(n);
+    if (list.length === 3) return list[cat === 'one' ? 0 : cat === 'few' ? 1 : 2];
+    return list[cat === 'one' ? 0 : list.length - 1];
+  }
+
+  function update() {
+    var adults = get('calcAdults'), children = get('calcChildren'), babies = get('calcBabies');
+    var dogs = get('calcDogs'), cats = get('calcCats');
+    var checked = form.querySelector('input[name="days"]:checked');
+    var days = checked ? parseInt(checked.value, 10) : 14;
+    var people = adults + children + babies;
+    var petL = (dogs * 1 + cats * 0.25) * days;
+    var drink = Math.ceil(people * 2 * days + petL);
+    var full = Math.ceil(people * GAL * days + petL);
+    if (en) {
+      put('outWater', Math.ceil(people * days + petL / GAL));
+      put('outWaterAlt', full);
+      put('outWater2', drink);
+    } else {
+      put('outWater', drink);
+      put('outWater2', full);
+    }
+    $('outPetNote').hidden = !(dogs + cats);
+    put('outKcal', (adults * 2000 + children * 1400) * days);
+    put('outMeals', (adults + children) * 3 * days);
+    put('outLights', adults + children);
+    put('outBanks', adults);
+    put('outMeds', Math.max(days, 7));
+    put('outHygiene', days);
+    put('outFormula', days);
+    put('outDiapers', babies * 8 * days);
+    put('outPetFood', days);
+    $('rowBaby').hidden = $('rowDiapers').hidden = !babies;
+    $('rowPets').hidden = !(dogs + cats);
+    form.querySelectorAll('.calc-plural').forEach(function (el) {
+      var n = parseInt(el.previousElementSibling.textContent.replace(/\D/g, ''), 10) || 0;
+      el.textContent = forms(el, n);
+    });
+  }
+
+  form.addEventListener('click', function (e) {
+    var b = e.target.closest('.calc-btn');
+    if (!b) return;
+    var input = $(b.getAttribute('data-for'));
+    var v = get(input.id) + parseInt(b.getAttribute('data-step'), 10);
+    input.value = Math.max(0, Math.min(parseInt(input.max, 10), v));
+    update();
+  });
+  form.addEventListener('input', update);
+  form.addEventListener('change', update);
+  form.addEventListener('submit', function (e) { e.preventDefault(); });
+  update();
+})();
+</script>

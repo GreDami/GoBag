@@ -4,6 +4,7 @@
   "description": "Static landing page for GoBag+, built into one page per language.",
   "scripts": {
     "build": "node tools/build-i18n.mjs",
+    "assets": "node tools/assets.mjs",
     "indexnow": "node tools/indexnow.mjs"
   }
 }

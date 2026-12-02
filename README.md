@@ -4,7 +4,7 @@ Static site for <https://gobag.gredami.com>, served from GitHub Pages.
 
 ## Pages and languages
 
-Home, pricing, FAQ and the guides — an index and fourteen articles — in seven
+Home, pricing, FAQ, the supply calculator and the guides — an index and fifteen articles — in seven
 languages. Each language is its
 own URL, with the copy already in the HTML — no runtime translation. That is
 what lets Google index and rank all seven separately; before, all seven shared
@@ -157,9 +157,47 @@ After a push has been published, `npm run indexnow` tells Bing and the other
 IndexNow engines which URLs changed (`-- --since YYYY-MM-DD` for only the
 recent ones). The key is the `<32 hex>.txt` file at the root; keep it there.
 
-The band's "Updated" date, `Article` structured data and the sitemap's
-`lastmod` come from git: the date the file was first committed and last
-changed (today while it is uncommitted).
+The band's "Updated" date and the `Article` structured data come from git:
+the date the file was first committed and last changed (today while it is
+uncommitted).
+
+The sitemap's `lastmod` comes from `i18n/lastmod.json`, which the build keeps:
+for every URL, a hash of what the page says (title, description, the text and
+links of its `<main>`) and the day that last changed. A change to the shell's
+styles or scripts moves no hash, so it no longer dates all 140 pages today.
+A new URL starts from its git date. Commit the file with the build.
+
+## Supply calculator
+
+`/supply-calculator/` (`_pages/calculator.html`) works out water, food and
+gear for a household and a number of days. It is a page like pricing, with
+its words in `calc_*` strings; the script at its foot does the arithmetic with
+the rates the guides use (Ready.gov's gallon with hygiene, 2 L for drinking
+and cooking, 2,000 / 1,400 kcal). English leads with gallons, the others with
+the 2-litre minimum; the German page opens on BBK's ten days. Units that take
+a plural carry their forms in `calc_days_forms` (`день|дня|дней` in Russian,
+one form per plural category). The bar lights Guides on it, and its
+structured data is a `WebApplication` plus the `FAQPage` of its three
+questions.
+
+## PDF checklists and share pictures
+
+`npm run assets` (tools/assets.mjs) draws what only a browser can:
+
+- `img/og/<lang>/<slug>.jpg`: the picture each guide and the calculator show
+  when shared and in their `og:image` / `Article` markup, with the page's own
+  headline in its own language.
+- `checklists/<lang>/<slug>.pdf`: every guide with a "Print this checklist"
+  button, printed through the site's print stylesheet. The build adds a
+  "Download the PDF" button beside the print one once the file exists.
+  `checklists/manifest.json` records the source each PDF was printed from;
+  the build lists the PDFs older than their guide.
+
+It reads the built pages and needs Playwright with Chromium (not a
+dependency): `npm run build && npm run assets && npm run build`. After
+editing a guide, redo its files with `ONLY=<slug> npm run assets`. Until a
+page has its picture, it falls back to `screenshots/og.jpg` and the build says
+so.
 
 Titles and meta descriptions are `seo.<id>Title` / `seo.<id>Description` in
 `i18n/translations.json`, as for any page; `guide_<id>_title` and

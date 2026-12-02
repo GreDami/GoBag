@@ -21,6 +21,7 @@
 import fs from 'fs';
 import path from 'path';
 import { execSync } from 'child_process';
+import { createHash } from 'crypto';
 
 const ORIGIN = 'https://gobag.gredami.com';
 const APP_STORE = 'https://apps.apple.com/app/id6760232332';
@@ -89,6 +90,7 @@ const GUIDES = [
   { id: 'documents', slug: 'emergency-documents' },
   { id: 'upkeep', slug: 'emergency-kit-maintenance' },
   { id: 'power', slug: 'power-outage-checklist' },
+  { id: 'winter', slug: 'winter-storm-checklist' },
   { id: 'car', slug: 'car-emergency-kit' },
   { id: 'pets', slug: 'pet-emergency-kit' },
   { id: 'kids', slug: 'go-bag-for-kids' },
@@ -103,6 +105,9 @@ const PAGES = [
   { id: 'pricing', path: 'pricing/', key: '/pricing/', crumb: 'pricing_title' },
   { id: 'faq', path: 'faq/', key: '/faq/', crumb: 'faq_label' },
   { id: 'guides', path: 'guides/', key: '/guides/', crumb: 'guides_label' },
+  /* A tool, not an article, but it belongs with the guides: the bar lights
+     Guides on it and the breadcrumb runs through the guides index. */
+  { id: 'calculator', path: 'supply-calculator/', key: '/guides/', crumb: 'calc_label', inGuides: true },
   ...GUIDES.map((g) => ({
     id: g.id, path: `guides/${g.slug}/`, key: '/guides/', crumb: `guide_${g.id}_title`, guide: g,
   })),
@@ -112,6 +117,21 @@ const GUIDES_INDEX = PAGES.find((p) => p.id === 'guides');
 
 const pathFor = (lang, page = HOME) => (lang === 'en' ? '/' : `/${lang}/`) + page.path;
 const urlFor = (lang, page = HOME) => ORIGIN + pathFor(lang, page);
+
+/* The picture a shared page shows. Each guide and the calculator have their
+   own, in their own language, drawn by tools/assets.mjs; until it has been
+   run for a page, the page falls back to the site's picture. */
+const OG_DEFAULT = `${ORIGIN}/screenshots/og.jpg`;
+const ogSlug = (page) => (page.guide ? page.guide.slug : page.inGuides ? page.path.replace(/\/$/, '') : null);
+const ogMissing = new Set();
+function ogFor(lang, page) {
+  const slug = ogSlug(page);
+  if (!slug) return OG_DEFAULT;
+  const file = `img/og/${lang}/${slug}.jpg`;
+  if (fs.existsSync(file)) return `${ORIGIN}/${file}`;
+  ogMissing.add(slug);
+  return OG_DEFAULT;
+}
 
 const esc = (s) => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -233,6 +253,7 @@ function renderHead(lang, page) {
   const { seo, strings } = tr[lang];
   const self = urlFor(lang, page);
   const meta = seoFor(lang, page);
+  const ogImage = ogFor(lang, page);
 
   const alternates = LANGS
     .map((l) => `    <link rel="alternate" hreflang="${l}" href="${urlFor(l, page)}">`)
@@ -298,7 +319,7 @@ function renderHead(lang, page) {
   /* A guide sits one level down, under the guides index. */
   const trail = page === HOME ? [] : [
     { name: 'GoBag+', item: urlFor(lang) },
-    ...(page.guide ? [{ name: strings[GUIDES_INDEX.crumb], item: urlFor(lang, GUIDES_INDEX) }] : []),
+    ...(page.guide || page.inGuides ? [{ name: strings[GUIDES_INDEX.crumb], item: urlFor(lang, GUIDES_INDEX) }] : []),
     { name: strings[page.crumb], item: self },
   ];
   const crumbs = page === HOME ? null : {
@@ -316,7 +337,7 @@ function renderHead(lang, page) {
     inLanguage: lang,
     url: self,
     mainEntityOfPage: self,
-    image: `${ORIGIN}/screenshots/og.jpg`,
+    image: ogImage,
     datePublished: dates.published,
     dateModified: dates.modified,
     articleSection: strings[GUIDES_INDEX.crumb],
@@ -353,6 +374,34 @@ function renderHead(lang, page) {
      markup goes with the questions, on the FAQ page. */
   const blocks = page === HOME ? [app, site] : [crumbs];
   if (page.id === 'faq') blocks.push(faq);
+  /* The calculator is a free web tool: say so, and give its questions the
+     same FAQPage markup the guides carry. */
+  if (page.id === 'calculator') {
+    blocks.push({
+      '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      name: meta.title,
+      description: meta.description,
+      url: self,
+      inLanguage: lang,
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'Any',
+      browserRequirements: 'Requires JavaScript',
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      publisher: { '@type': 'Organization', name: 'GreDami', url: 'https://gredami.com' },
+    });
+    blocks.push({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      inLanguage: lang,
+      mainEntity: [1, 2, 3].map((i) => ({
+        '@type': 'Question',
+        name: strings[`calc_q${i}`],
+        acceptedAnswer: { '@type': 'Answer', text: strings[`calc_a${i}`] },
+      })),
+    });
+  }
   if (article) {
     blocks.push(article);
     blocks.push({
@@ -458,8 +507,8 @@ ${alternates}
     <meta property="og:site_name" content="GoBag+">
     <meta property="og:locale" content="${seo.locale}">
 ${ogAlternates}
-    <meta property="og:image" content="${ORIGIN}/screenshots/og.jpg">
-    <meta property="og:image:secure_url" content="${ORIGIN}/screenshots/og.jpg">
+    <meta property="og:image" content="${ogImage}">
+    <meta property="og:image:secure_url" content="${ogImage}">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -469,7 +518,7 @@ ${ogAlternates}
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="${attr(meta.title)}">
     <meta name="twitter:description" content="${attr(meta.description)}">
-    <meta name="twitter:image" content="${ORIGIN}/screenshots/og.jpg">
+    <meta name="twitter:image" content="${ogImage}">
     <meta name="twitter:site" content="@GreDamiStudio">
 
     <!-- Structured data -->
@@ -742,6 +791,28 @@ function withAppLinks(body, lang, file) {
   return out;
 }
 
+/* A guide with a "Print this checklist" button also offers its checklist as
+   a PDF, printed by tools/assets.mjs through the same print stylesheet. The
+   link appears once the file exists; checklists/manifest.json holds a hash of
+   the source each PDF was printed from, so an edited guide whose PDF was not
+   redrawn is reported at the end of the build. */
+const PDF_MANIFEST = fs.existsSync('checklists/manifest.json')
+  ? JSON.parse(fs.readFileSync('checklists/manifest.json', 'utf8')) : {};
+const pdfMissing = new Set();
+const pdfStale = new Set();
+function withPdf(body, page, lang) {
+  const button = body.match(/<button[^>]*class="[^"]*guide-print[^"]*"[^>]*>[\s\S]*?<\/button>/);
+  if (!button) return body;
+  const file = `checklists/${lang}/${page.guide.slug}.pdf`;
+  if (!fs.existsSync(file)) { pdfMissing.add(page.guide.slug); return body; }
+  const src = fs.readFileSync(guideFile(page, lang));
+  const sum = createHash('sha256').update(src).digest('hex').slice(0, 16);
+  if (PDF_MANIFEST[`${lang}/${page.guide.slug}`] !== sum) pdfStale.add(`${lang}/${page.guide.slug}`);
+  const label = tr[lang].strings.guide_pdf;
+  if (!label) throw new Error(`[${lang}] missing strings.guide_pdf`);
+  return body.replace(button[0], `<div class="guide-actions">\n${button[0]}\n<a class="btn-secondary guide-pdf" href="/${file}" download>${esc(label)}</a>\n</div>`);
+}
+
 function guideMain(page, lang) {
   const file = guideFile(page, lang);
   const src = guideSource(page, lang);
@@ -760,6 +831,7 @@ function guideMain(page, lang) {
   }
   guideFaq(page, lang);
   body = withAppLinks(body, lang, file);
+  body = withPdf(body, page, lang);
   /* On a phone the rail's offer is hidden, so the same line follows the short
      answer there instead: the first screen of an article is where most
      readers decide, and the next offer is otherwise far down the page. */
@@ -808,6 +880,20 @@ const report = Object.fromEntries(LANGS.map((l) => [l, []]));
 const links = [];
 let written = 0;
 
+/* What a page says, for its lastmod: the title, the description and the
+   text and links of its <main>. The shell's styles and scripts are left out,
+   so a change to the bar or the CSS does not tell Google that every page has
+   new content. */
+const contentHash = new Map();
+function pageHash(html) {
+  const title = (html.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || '';
+  const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
+  const main = html.slice(html.indexOf(MAIN_OPEN), html.indexOf(MAIN_CLOSE));
+  const text = main.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->/g, '')
+    .replace(/<a\b[^>]*href="([^"]*)"[^>]*>/g, ' $1 ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  return createHash('sha256').update(`${title}\n${desc}\n${text}`).digest('hex').slice(0, 16);
+}
+
 for (const page of PAGES) {
   const checked = checkEnglish(page === HOME ? source : mainFor(page, 'en'), page.id);
   report.en.push(`${page.id} ${checked} checked`);
@@ -835,6 +921,7 @@ for (const page of PAGES) {
     fs.mkdirSync(path.dirname(out), { recursive: true });
     fs.writeFileSync(out, html);
     for (const [, href] of html.matchAll(/\bhref="(\/(?!\/)[^"#?]*)/g)) links.push([pathFor(lang, page), href]);
+    contentHash.set(urlFor(lang, page), pageHash(html));
     written++;
   }
 }
@@ -851,9 +938,23 @@ if (broken.length) {
 /* ── sitemap ──────────────────────────────────────────────────────────────── */
 
 /* A guide changes with its article, and with the shell and layout around it. */
-const lastmodFor = (page, lang) => (page.guide
+/* i18n/lastmod.json keeps, for every URL, the hash of what the page said and
+   the day that last changed. A page whose content hash moves is dated today;
+   any other keeps its date. A URL seen for the first time starts from git:
+   the date its sources were last committed. Commit the file with the build. */
+const LASTMOD_FILE = 'i18n/lastmod.json';
+const lastmodLog = fs.existsSync(LASTMOD_FILE) ? JSON.parse(fs.readFileSync(LASTMOD_FILE, 'utf8')) : {};
+const gitLastmod = (page, lang) => (page.guide
   ? latest(siteChanged, changed(GUIDE_LAYOUT_FILE), changed(`"${guideFile(page, lang)}"`))
   : siteChanged);
+function lastmodFor(page, lang) {
+  const url = urlFor(lang, page);
+  const hash = contentHash.get(url);
+  const seen = lastmodLog[url];
+  if (!seen) lastmodLog[url] = { hash, date: gitLastmod(page, lang) };
+  else if (seen.hash !== hash) lastmodLog[url] = { hash, date: TODAY };
+  return lastmodLog[url].date;
+}
 const altFor = (page) => LANGS
   .map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${urlFor(l, page)}"/>`)
   .join('\n') + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${urlFor('en', page)}"/>`;
@@ -866,6 +967,7 @@ ${altFor(page)}
     <priority>${page === HOME ? '1.0' : '0.8'}</priority>
   </url>`)).join('\n');
 
+fs.writeFileSync(LASTMOD_FILE, JSON.stringify(Object.fromEntries(Object.entries(lastmodLog).sort()), null, 2) + '\n');
 fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
@@ -903,6 +1005,7 @@ The site also publishes free, sourced guides to emergency preparedness — check
 - [Home](${urlFor('en')}): ${en.seo.description}
 - [Pricing](${urlFor('en', PAGES.find((p) => p.id === 'pricing'))}): ${en.seo.pricingDescription}
 - [FAQ](${urlFor('en', PAGES.find((p) => p.id === 'faq'))}): ${en.seo.faqDescription}
+- [Supply calculator](${urlFor('en', PAGES.find((p) => p.id === 'calculator'))}): ${en.seo.calculatorDescription}
 - [App Store](${APP_STORE}): GoBag+ on the App Store
 
 ## Guides
@@ -950,3 +1053,6 @@ fs.writeFileSync(priv, privHtml);
 console.log(LANGS.map((l) => `${l}: ${report[l].join(' · ')}`).join('\n'));
 console.log(`fonts: ${(fontCss.match(/@font-face/g) || []).length} faces inlined into ${written + 1} pages`);
 console.log(`sitemap.xml: ${PAGES.length * LANGS.length + 1} URLs`);
+if (ogMissing.size) console.log(`og pictures missing, site picture used instead: ${[...ogMissing].join(', ')} (npm run assets)`);
+if (pdfMissing.size) console.log(`checklist PDFs missing, no download link: ${[...pdfMissing].join(', ')} (npm run assets)`);
+if (pdfStale.size) console.log(`checklist PDFs older than their guide: ${[...pdfStale].join(', ')} (npm run assets)`);

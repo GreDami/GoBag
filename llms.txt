@@ -9,6 +9,7 @@ The site also publishes free, sourced guides to emergency preparedness — check
 - [Home](https://gobag.gredami.com/): Build your go bag and emergency kit with GoBag+: track supplies with expiry alerts, store SOS contacts, and secure vital documents. Free to download.
 - [Pricing](https://gobag.gredami.com/pricing/): Try GoBag+ free for a month, no card needed. Then compare Premium Yearly and Lifetime: go bags, home reserve tracking, alerts and Family Sharing.
 - [FAQ](https://gobag.gredami.com/faq/): Answers about go bags, emergency prep kits and GoBag+: what to pack, sizing for your household, expiry alerts, the document vault, family sync and privacy.
+- [Supply calculator](https://gobag.gredami.com/supply-calculator/): Work out how much water, food and gear your household needs for 3 days, two weeks or a month, for adults, children, babies and pets, from official guidance.
 - [App Store](https://apps.apple.com/app/id6760232332): GoBag+ on the App Store
 
 ## Guides
@@ -21,6 +22,7 @@ The site also publishes free, sourced guides to emergency preparedness — check
 - [Important Documents for Your Go Bag: What to Copy](https://gobag.gredami.com/guides/emergency-documents/): Which important documents to keep in your emergency kit (IDs, insurance, medical and property records) and how to store paper and digital copies safely.
 - [Emergency Kit Maintenance: Expiry Dates and Checks](https://gobag.gredami.com/guides/emergency-kit-maintenance/): How often to check your emergency kit, how long water, food, batteries and medicine last, and a simple six-month routine to keep your go bag ready.
 - [Power Outage Checklist: How to Prepare and What to Do](https://gobag.gredami.com/guides/power-outage-checklist/): How to prepare for a power outage and what to do when the lights go out: a printable checklist, how long food lasts in the fridge, and generator safety.
+- [Winter Storm Checklist: Prepare for Snow and Extreme Cold](https://gobag.gredami.com/guides/winter-storm-checklist/): How to prepare for a winter storm: a printable checklist for your home and car, what to do in snow and extreme cold, and how to spot frostbite and hypothermia.
 - [Car Emergency Kit Checklist: What to Keep in Your Car](https://gobag.gredami.com/guides/car-emergency-kit/): What to keep in your car for emergencies: a printable car emergency kit checklist, winter and summer extras, and what to do if you are stranded.
 - [Pet Emergency Kit: Go Bag Checklist for Dogs and Cats](https://gobag.gredami.com/guides/pet-emergency-kit/): What to pack in a pet emergency kit for dogs and cats: food, water, medicine, documents and carrier, plus how to plan an evacuation with your pets.
 - [Go Bag for Kids and Babies: What to Pack](https://gobag.gredami.com/guides/go-bag-for-kids/): How to pack an emergency go bag for babies, toddlers and school-age kids: printable checklists, an ID card for your child, and how to prepare them calmly.

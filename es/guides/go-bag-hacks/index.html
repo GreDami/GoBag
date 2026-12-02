@@ -57,8 +57,8 @@
     <meta property="og:locale:alternate" content="it_IT">
     <meta property="og:locale:alternate" content="pt_PT">
     <meta property="og:locale:alternate" content="ru_RU">
-    <meta property="og:image" content="https://gobag.gredami.com/screenshots/og.jpg">
-    <meta property="og:image:secure_url" content="https://gobag.gredami.com/screenshots/og.jpg">
+    <meta property="og:image" content="https://gobag.gredami.com/img/og/es/go-bag-hacks.jpg">
+    <meta property="og:image:secure_url" content="https://gobag.gredami.com/img/og/es/go-bag-hacks.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -68,7 +68,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="20 trucos para la mochila de emergencia">
     <meta name="twitter:description" content="Veinte trucos prácticos para la mochila de emergencia: cómo hacerla impermeable y más ligera, una lista de última hora y cómo prepararla con poco dinero.">
-    <meta name="twitter:image" content="https://gobag.gredami.com/screenshots/og.jpg">
+    <meta name="twitter:image" content="https://gobag.gredami.com/img/og/es/go-bag-hacks.jpg">
     <meta name="twitter:site" content="@GreDamiStudio">
 
     <!-- Structured data -->
@@ -107,7 +107,7 @@
   "inLanguage": "es",
   "url": "https://gobag.gredami.com/es/guides/go-bag-hacks/",
   "mainEntityOfPage": "https://gobag.gredami.com/es/guides/go-bag-hacks/",
-  "image": "https://gobag.gredami.com/screenshots/og.jpg",
+  "image": "https://gobag.gredami.com/img/og/es/go-bag-hacks.jpg",
   "datePublished": "2026-11-13",
   "dateModified": "2026-11-13",
   "articleSection": "Guías",
@@ -784,6 +784,19 @@
             margin-right: auto;
         }
         .hero h1 span { color: var(--green-lit); }
+        /* What the app is, in the words people search for, above the headline. */
+        .hero .hero-text p.hero-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--green-lit);
+            line-height: 1.5;
+            max-width: 640px;
+            margin: 0 0 18px;
+        }
+        @media (max-width: 900px) { .hero .hero-text p.hero-eyebrow { margin: 0 auto 14px; } }
 
 
         /* ── the headline character roll ─────────────────────────────────────
@@ -2190,6 +2203,10 @@
         .guide-sources { font-size: 0.92rem; color: var(--muted); }
         .guide-sources li { font-size: 0.92rem; line-height: 1.65; }
         .guide-print { margin: 0 0 30px; }
+        /* Print, and the same checklist as a PDF to keep or share. */
+        .guide-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 30px; }
+        .guide-actions .guide-print { margin: 0; }
+        .guide a.guide-pdf { color: var(--navy); font-weight: 600; text-decoration: none; }
         /* The short answer that opens every guide: what a search snippet or an
            AI answer quotes, so it is set apart and kept to a few sentences. */
         .guide-answer {
@@ -2297,11 +2314,181 @@
             .guide-card:hover { transform: none; }
         }
 
+        /* WHAT GOBAG+ IS — a definition and six facts, on the home page */
+        .about-lead { max-width: 780px; font-size: 1.1rem; line-height: 1.8; margin: 0 0 36px; }
+        .about-facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+        @media (max-width: 900px) { .about-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 600px) { .about-facts { grid-template-columns: minmax(0, 1fr); } }
+        .about-facts li {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding: 22px;
+            border-radius: 20px;
+            background: var(--card);
+            border: 1px solid rgba(22,33,61,0.08);
+        }
+        .about-facts b { font-size: 1.05rem; font-weight: 700; line-height: 1.35; }
+        .about-facts span { font-size: 0.95rem; line-height: 1.6; color: var(--muted); }
+        .about-facts a { color: var(--blue); font-weight: 600; text-underline-offset: 3px; }
+        /* The calculator, offered above the guide cards. */
+        .guides-calc {
+            max-width: 720px;
+            margin: -12px 0 36px;
+            padding: 16px 20px;
+            border-radius: 16px;
+            background: rgba(47,138,82,0.08);
+            border: 1px solid rgba(47,138,82,0.20);
+            font-size: 1rem;
+            line-height: 1.65;
+        }
+        .guides-calc a { color: var(--green-ink); font-weight: 700; text-underline-offset: 3px; }
+
+        /* THE SUPPLY CALCULATOR — the household on the left, what to store on
+           the right; one column on a phone, the answer straight under the
+           questions. Numbers are tabular so they do not jitter as they change. */
+        .calc-section { padding-top: 64px; }
+        .calc {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+            gap: 28px;
+            align-items: start;
+        }
+        @media (max-width: 860px) { .calc { grid-template-columns: minmax(0, 1fr); } }
+        .calc-input, .calc-output {
+            background: var(--card);
+            border: 1px solid rgba(22,33,61,0.08);
+            border-radius: 24px;
+            padding: 28px;
+            min-width: 0;
+        }
+        .calc-output { background: rgba(47,138,82,0.06); border-color: rgba(47,138,82,0.30); }
+        .calc-group { border: 0; margin: 0 0 26px; padding: 0; min-width: 0; }
+        .calc-group:last-child { margin-bottom: 0; }
+        .calc-legend {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--green-ink);
+            margin: 0 0 14px;
+            padding: 0;
+        }
+        .calc-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(22,33,61,0.07);
+        }
+        .calc-row:last-child { border-bottom: 0; }
+        .calc-row label { font-weight: 600; font-size: 1rem; line-height: 1.35; }
+        .calc-step { display: flex; align-items: center; gap: 6px; flex: none; }
+        .calc-step input {
+            width: 3.2em;
+            height: 44px;
+            text-align: center;
+            font: 700 1.15rem/1 'Inter', system-ui, sans-serif;
+            font-variant-numeric: tabular-nums;
+            color: var(--text);
+            background: var(--cream);
+            border: 1px solid rgba(22,33,61,0.16);
+            border-radius: 12px;
+            -moz-appearance: textfield;
+        }
+        .calc-step input::-webkit-outer-spin-button,
+        .calc-step input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+        .calc-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            border: 1px solid rgba(22,33,61,0.16);
+            background: #fff;
+            color: var(--navy);
+            font-size: 1.3rem;
+            font-weight: 600;
+            line-height: 1;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s;
+        }
+        .calc-btn:hover { background: rgba(47,138,82,0.08); border-color: rgba(47,138,82,0.45); }
+        .calc-btn:focus-visible, .calc-step input:focus-visible, .calc-chip input:focus-visible + span {
+            outline: 3px solid rgba(47,138,82,0.45);
+            outline-offset: 2px;
+        }
+        .calc-days { display: flex; flex-wrap: wrap; gap: 8px; }
+        .calc-chip { position: relative; cursor: pointer; }
+        .calc-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+        .calc-chip span {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            padding: 0 16px;
+            border-radius: 999px;
+            border: 1px solid rgba(22,33,61,0.16);
+            background: #fff;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: background 0.2s, border-color 0.2s, color 0.2s;
+        }
+        .calc-chip input:checked + span { background: var(--green-ink); border-color: var(--green-ink); color: #fff; }
+        .calc-hint { margin: 12px 0 0; font-size: 0.9rem; line-height: 1.6; color: var(--muted); }
+        .calc-figure { padding: 4px 0 18px; margin-bottom: 18px; border-bottom: 1px solid rgba(47,138,82,0.20); }
+        .calc-figure-label { margin: 0; font-weight: 700; font-size: 1rem; }
+        .calc-big {
+            margin: 2px 0 4px;
+            font-family: var(--display);
+            font-size: clamp(3rem, 7vw, 4.2rem);
+            font-weight: 900;
+            line-height: 1;
+            color: var(--green-ink);
+            font-variant-numeric: tabular-nums;
+        }
+        .calc-unit { font-size: 0.55em; font-weight: 800; }
+        .calc-alt { font-family: 'Inter', system-ui, sans-serif; font-size: 1rem; font-weight: 600; color: var(--muted); white-space: nowrap; }
+        .calc-note { margin: 4px 0 0; font-size: 0.92rem; line-height: 1.55; color: var(--muted); }
+        .calc-note output { font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+        .calc-list { margin: 0 0 22px; padding: 0; }
+        .calc-list div {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 16px;
+            padding: 9px 0;
+            border-bottom: 1px dashed rgba(22,33,61,0.12);
+        }
+        .calc-list div:last-child { border-bottom: 0; }
+        .calc-list dt { font-size: 0.95rem; line-height: 1.45; }
+        .calc-list dd { margin: 0; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+        .calc-list div[hidden] { display: none; }
+        .calc-app { padding: 18px; border-radius: 16px; background: var(--card); border: 1px solid rgba(47,138,82,0.18); }
+        .calc-app p { margin: 0 0 14px; font-size: 0.95rem; line-height: 1.6; }
+        .calc-app .btn-primary { min-height: 46px; padding: 12px 20px; }
+        .calc-how { max-width: 760px; margin-top: 64px; }
+        .calc-how ul { margin: 0 0 18px; padding-left: 1.3em; }
+        .calc-how li, .calc-how p { font-size: 1.02rem; line-height: 1.8; }
+        .calc-how li { margin-bottom: 8px; }
+        .calc-how li::marker { color: var(--green); }
+        .calc-how a { color: var(--blue); font-weight: 600; text-underline-offset: 3px; }
+        .calc-how .section-title { margin-top: 48px; }
+        .calc-how .section-title:first-child { margin-top: 0; }
+        .calc-faq h3 { font-size: 1.12rem; font-weight: 700; line-height: 1.35; margin: 26px 0 8px; }
+        .calc-faq h3:first-child { margin-top: 0; }
+        .calc-faq p { margin: 0; color: var(--muted); }
+        .calc-sources { margin-top: 32px !important; font-size: 0.9rem; color: var(--muted); }
+        .calc-sources li { font-size: 0.9rem; line-height: 1.6; margin-bottom: 4px; }
+        @media (max-width: 600px) {
+            .calc-input, .calc-output { padding: 22px 18px; border-radius: 20px; }
+            .calc-how { margin-top: 48px; }
+        }
+
         /* On paper a guide is its article: no bar, no band picture, no rail,
            no offers — and the checklist's boxes print as boxes to tick. */
         @media print {
             nav, .nav-stage, .nav-scrim, .skip-link, .cookie-consent, .lang-offer,
-            .page-head-art, .faq-rail, .guide-more, .divider, .cta-section, footer, .guide-print, .guide-note-cta, .guide-shot, .guide-inline-app { display: none !important; }
+            .page-head-art, .faq-rail, .guide-more, .divider, .cta-section, footer, .guide-print, .guide-pdf, .guide-actions, .guide-note-cta, .guide-shot, .guide-inline-app { display: none !important; }
             body { background: #fff; }
             .page-head { background: none; color: #000; padding: 0 0 12px; }
             .page-head h1 span, .page-head-label { color: #000; }
