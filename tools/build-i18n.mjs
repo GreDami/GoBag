@@ -105,9 +105,9 @@ const PAGES = [
   { id: 'pricing', path: 'pricing/', key: '/pricing/', crumb: 'pricing_title' },
   { id: 'faq', path: 'faq/', key: '/faq/', crumb: 'faq_label' },
   { id: 'guides', path: 'guides/', key: '/guides/', crumb: 'guides_label' },
-  /* A tool, not an article, but it belongs with the guides: the bar lights
-     Guides on it and the breadcrumb runs through the guides index. */
-  { id: 'calculator', path: 'supply-calculator/', key: '/guides/', crumb: 'calc_label', inGuides: true },
+  /* A tool with its own key in the bar; it belongs with the guides, so the
+     breadcrumb runs through the guides index. */
+  { id: 'calculator', path: 'supply-calculator/', key: '/supply-calculator/', crumb: 'calc_label', inGuides: true },
   ...GUIDES.map((g) => ({
     id: g.id, path: `guides/${g.slug}/`, key: '/guides/', crumb: `guide_${g.id}_title`, guide: g,
   })),
