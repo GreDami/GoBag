@@ -3158,9 +3158,9 @@ function timeZone() {
 
 /* Is the price printed on this page the one the visitor will actually be
    charged? English quotes USD, so only the US; the euro languages quote €, so
-   only the euro area. Russian never qualifies — the store bills those visitors
-   in roubles where it serves them at all, so the € figure is a reference and
-   keeps its hedge for everyone.
+   only the euro area. Russian quotes € too: a Russian speaker in the euro area
+   is charged that figure, so it drops the hedge there; anywhere else (roubles,
+   tenge…) the € figure is a reference and keeps it.
 
    The hedge itself ships inside the HTML as <span class="price-from">, which is
    why nothing here knows a single price: the exact figure lives in
@@ -3170,7 +3170,6 @@ function timeZone() {
 function priceIsExact(lang) {
   const tz = timeZone();
   if (lang === 'en') return US_TIMEZONE.test(tz);
-  if (lang === 'ru') return false;
   return EURO_TIMEZONE.test(tz);
 }
 
