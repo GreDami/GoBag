@@ -299,10 +299,7 @@ function renderHead(lang, page) {
     author: { '@type': 'Organization', name: 'GreDami', url: 'https://gredami.com' },
     sameAs: [
       'https://apps.apple.com/app/id6760232332',
-      'https://www.instagram.com/getemergencyready/',
       'https://www.youtube.com/channel/UC-hk7FsblFeTFA8LYsb7U-g',
-      'https://www.tiktok.com/@emergency_ready',
-      'https://x.com/GreDamiStudio',
     ],
   };
 

@@ -63,7 +63,7 @@ the element — the build refuses rather than inventing one, so a typo cannot
 silently ship an element with no accessible name. **The value written in
 `index.html` is the English**, exactly as element content is; the build only
 rewrites the other six. Proper nouns are left alone on purpose: the footer's
-`aria-label="Instagram"` carries no `data-i18n-attr`.
+`aria-label="YouTube"` carries no `data-i18n-attr`.
 
 ```sh
 npm run build
