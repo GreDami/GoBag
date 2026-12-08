@@ -109,7 +109,7 @@
   "mainEntityOfPage": "https://gobag.gredami.com/guides/gobag-app-guide/",
   "image": "https://gobag.gredami.com/img/og/en/gobag-app-guide.jpg",
   "datePublished": "2026-11-13",
-  "dateModified": "2026-11-13",
+  "dateModified": "2026-12-08",
   "articleSection": "Guides",
   "isPartOf": {
     "@type": "WebSite",
@@ -179,7 +179,7 @@
       "name": "Can my family share the same go bags?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, with Premium. Bags and the home reserve sync through iCloud across your iPhone and iPad, and Apple Family Sharing covers up to five members on one subscription."
+        "text": "Yes, with Premium. Bags and the home reserve sync through iCloud across your iPhone and iPad, and Apple Family Sharing covers up to six people on one subscription."
       }
     },
     {
@@ -1679,6 +1679,125 @@
         .plans-section { padding-top: 64px; }
         .page-section-head { text-align: center; }
         .page-section-head .section-sub { margin: 0 auto 36px; }
+        /* Per person: the family's size on the left, what each one pays on
+           the right, as on cabistock.com's pricing page. */
+        .pp {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            max-width: 960px;
+            margin: 0 auto;
+            border: 1px solid rgba(22,33,61,0.10);
+            border-radius: 24px;
+            overflow: hidden;
+            background: var(--card);
+            text-align: left;
+        }
+        .pp-in, .pp-out { padding: 32px 30px; }
+        .pp-out {
+            display: grid;
+            align-content: start;
+            gap: 18px;
+            border-left: 1px solid rgba(22,33,61,0.10);
+            background: linear-gradient(160deg, rgba(47,138,82,0.08), rgba(47,138,82,0.02) 70%);
+        }
+        @media (max-width: 760px) {
+            .pp { grid-template-columns: minmax(0, 1fr); }
+            .pp-in, .pp-out { padding: 24px 18px; }
+            .pp-out { border-left: 0; border-top: 1px solid rgba(22,33,61,0.10); }
+        }
+        .pp-count { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+        .pp-count label { font-weight: 700; font-size: 1.05rem; line-height: 1.35; }
+        .pp-count output { font-weight: 700; color: var(--green-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .pp-range {
+            --fill: 60%;
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 8px;
+            margin: 20px 0 6px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--green) var(--fill), rgba(22,33,61,0.12) var(--fill));
+            cursor: pointer;
+        }
+        .pp-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            background: #fff;
+            border: 2px solid var(--green);
+            box-shadow: 0 2px 6px rgba(22,33,61,0.25);
+        }
+        .pp-range::-moz-range-thumb {
+            width: 26px; height: 26px;
+            border-radius: 50%;
+            background: #fff;
+            border: 2px solid var(--green);
+            box-shadow: 0 2px 6px rgba(22,33,61,0.25);
+        }
+        .pp-range:focus-visible { outline: 2px solid var(--green); outline-offset: 6px; border-radius: 6px; }
+        .pp-scale { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+        .pp-people {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 10px;
+            max-width: 384px;
+            margin-top: 24px;
+        }
+        .pp-people span {
+            display: grid;
+            place-items: center;
+            aspect-ratio: 1;
+            border-radius: 14px;
+            background: rgba(22,33,61,0.05);
+            color: rgba(22,33,61,0.22);
+            cursor: pointer;
+            transition: background 0.25s, color 0.25s;
+        }
+        .pp-people span[data-on] { background: rgba(47,138,82,0.13); color: var(--green-ink); }
+        .pp-people svg { width: 58%; height: 58%; }
+        .pp-lead { margin: 20px 0 0; max-width: 40ch; font-size: 0.92rem; line-height: 1.6; color: var(--muted); }
+        .pp-plans { display: flex; flex-wrap: wrap; gap: 8px; }
+        .pp-label { margin: 0; font-weight: 700; font-size: 0.95rem; }
+        .pp-big { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 4px 0 0; }
+        .pp-big strong {
+            font-size: clamp(2.6rem, 6vw, 3.4rem);
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -1.5px;
+            color: var(--green-ink);
+            font-variant-numeric: tabular-nums;
+        }
+        .pp-big span { font-size: 0.95rem; color: var(--muted); }
+        .pp-same {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            border: 1px solid rgba(22,33,61,0.10);
+            border-radius: 14px;
+            background: #fff;
+        }
+        .pp-same strong { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+        .pp-same p { margin: 0; font-size: 0.86rem; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
+        .pp-lead { text-wrap: pretty; }
+        #per-person .pricing-note { text-align: center; text-wrap: pretty; }
+        .pp-ladder { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+        .pp-ladder[hidden] { display: none; }
+        .pp-ladder li {
+            display: grid;
+            grid-template-columns: 6.5em minmax(0, 1fr) 5.2em;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            color: var(--muted);
+            font-variant-numeric: tabular-nums;
+        }
+        .pp-ladder li[data-on] { color: var(--text); font-weight: 700; }
+        .pp-bar { height: 8px; border-radius: 999px; overflow: hidden; background: rgba(22,33,61,0.08); }
+        .pp-bar i { display: block; height: 100%; border-radius: inherit; background: rgba(47,138,82,0.40); }
+        .pp-ladder li[data-on] .pp-bar i { background: var(--green); }
+        .pp-ladder b { font-weight: inherit; text-align: right; white-space: nowrap; }
+        @media (prefers-reduced-motion: reduce) { .pp-people span { transition: none; } }
         /* The cards say what each plan is; the table says what one has that
            the others do not, a row at a time. Only rows the cards already
            vouch for: the vault and the SOS button are in the app, but which
@@ -2860,7 +2979,7 @@
             <p class="page-head-label"><a href="/guides/" data-i18n="guides_label">Guides</a></p>
             <h1>How to use <span>GoBag+</span></h1>
 <p class="page-head-lead">Set up your go bag, your home reserve, your emergency contacts and your document vault in about ten minutes, screen by screen.</p>
-            <p class="guide-updated">Updated <time datetime="2026-11-13">November 13, 2026</time></p>
+            <p class="guide-updated">Updated <time datetime="2026-12-08">December 8, 2026</time></p>
         </div>
     </div>
 </section>
@@ -2956,7 +3075,7 @@
 </figure>
 
 <h2 id="family">8. Share with your family</h2>
-<p>With Premium, your bags and reserve sync across every iPhone and iPad you own through iCloud, and Apple Family Sharing covers up to five members on one subscription. Everyone sees the same bags, so whoever does the shopping knows what is missing. Agree on the rest in your <a href="/guides/family-emergency-plan/">family emergency plan</a>.</p>
+<p>With Premium, your bags and reserve sync across every iPhone and iPad you own through iCloud, and Apple Family Sharing covers up to six people on one subscription. Everyone sees the same bags, so whoever does the shopping knows what is missing. Agree on the rest in your <a href="/guides/family-emergency-plan/">family emergency plan</a>.</p>
 
 <h2 id="backup">9. Back up and choose a plan</h2>
 <p>You can always make a backup of everything you entered, on any plan; restoring from a backup is part of Premium. When the free month ends, choose Premium Yearly or a one-time Lifetime purchase to keep your go bags, home reserve, family sync, widget and alerts. The <a href="/pricing/">pricing page</a> compares the plans.</p>
@@ -2972,7 +3091,7 @@
     <h3>Does GoBag+ work offline?</h3>
     <p>Yes. Your data lives on your device, and your emergency contacts can be reached with one tap even without a connection.</p>
     <h3>Can my family share the same go bags?</h3>
-    <p>Yes, with Premium. Bags and the home reserve sync through iCloud across your iPhone and iPad, and Apple Family Sharing covers up to five members on one subscription.</p>
+    <p>Yes, with Premium. Bags and the home reserve sync through iCloud across your iPhone and iPad, and Apple Family Sharing covers up to six people on one subscription.</p>
     <h3>Where does GoBag+ store my documents?</h3>
     <p>On your device, in a vault that opens only with Face ID. When files sync they travel through Apple's encrypted iCloud; GreDami never sees them, and the app has no analytics or tracking.</p>
     <h3>Does GoBag+ work on Android?</h3>

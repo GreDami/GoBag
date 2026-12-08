@@ -109,7 +109,7 @@
   "mainEntityOfPage": "https://gobag.gredami.com/ru/guides/gobag-app-guide/",
   "image": "https://gobag.gredami.com/img/og/ru/gobag-app-guide.jpg",
   "datePublished": "2026-11-13",
-  "dateModified": "2026-11-13",
+  "dateModified": "2026-12-08",
   "articleSection": "Памятки",
   "isPartOf": {
     "@type": "WebSite",
@@ -179,7 +179,7 @@
       "name": "Может ли семья пользоваться одними рюкзаками?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Да, с Premium. Рюкзаки и запас синхронизируются через iCloud на iPhone и iPad, а «Семейный доступ» Apple охватывает до пяти человек по одной подписке."
+        "text": "Да, с Premium. Рюкзаки и запас синхронизируются через iCloud на iPhone и iPad, а «Семейный доступ» Apple охватывает до шести человек по одной подписке."
       }
     },
     {
@@ -1679,6 +1679,125 @@
         .plans-section { padding-top: 64px; }
         .page-section-head { text-align: center; }
         .page-section-head .section-sub { margin: 0 auto 36px; }
+        /* Per person: the family's size on the left, what each one pays on
+           the right, as on cabistock.com's pricing page. */
+        .pp {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            max-width: 960px;
+            margin: 0 auto;
+            border: 1px solid rgba(22,33,61,0.10);
+            border-radius: 24px;
+            overflow: hidden;
+            background: var(--card);
+            text-align: left;
+        }
+        .pp-in, .pp-out { padding: 32px 30px; }
+        .pp-out {
+            display: grid;
+            align-content: start;
+            gap: 18px;
+            border-left: 1px solid rgba(22,33,61,0.10);
+            background: linear-gradient(160deg, rgba(47,138,82,0.08), rgba(47,138,82,0.02) 70%);
+        }
+        @media (max-width: 760px) {
+            .pp { grid-template-columns: minmax(0, 1fr); }
+            .pp-in, .pp-out { padding: 24px 18px; }
+            .pp-out { border-left: 0; border-top: 1px solid rgba(22,33,61,0.10); }
+        }
+        .pp-count { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+        .pp-count label { font-weight: 700; font-size: 1.05rem; line-height: 1.35; }
+        .pp-count output { font-weight: 700; color: var(--green-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .pp-range {
+            --fill: 60%;
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 8px;
+            margin: 20px 0 6px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--green) var(--fill), rgba(22,33,61,0.12) var(--fill));
+            cursor: pointer;
+        }
+        .pp-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            background: #fff;
+            border: 2px solid var(--green);
+            box-shadow: 0 2px 6px rgba(22,33,61,0.25);
+        }
+        .pp-range::-moz-range-thumb {
+            width: 26px; height: 26px;
+            border-radius: 50%;
+            background: #fff;
+            border: 2px solid var(--green);
+            box-shadow: 0 2px 6px rgba(22,33,61,0.25);
+        }
+        .pp-range:focus-visible { outline: 2px solid var(--green); outline-offset: 6px; border-radius: 6px; }
+        .pp-scale { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+        .pp-people {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 10px;
+            max-width: 384px;
+            margin-top: 24px;
+        }
+        .pp-people span {
+            display: grid;
+            place-items: center;
+            aspect-ratio: 1;
+            border-radius: 14px;
+            background: rgba(22,33,61,0.05);
+            color: rgba(22,33,61,0.22);
+            cursor: pointer;
+            transition: background 0.25s, color 0.25s;
+        }
+        .pp-people span[data-on] { background: rgba(47,138,82,0.13); color: var(--green-ink); }
+        .pp-people svg { width: 58%; height: 58%; }
+        .pp-lead { margin: 20px 0 0; max-width: 40ch; font-size: 0.92rem; line-height: 1.6; color: var(--muted); }
+        .pp-plans { display: flex; flex-wrap: wrap; gap: 8px; }
+        .pp-label { margin: 0; font-weight: 700; font-size: 0.95rem; }
+        .pp-big { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 4px 0 0; }
+        .pp-big strong {
+            font-size: clamp(2.6rem, 6vw, 3.4rem);
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -1.5px;
+            color: var(--green-ink);
+            font-variant-numeric: tabular-nums;
+        }
+        .pp-big span { font-size: 0.95rem; color: var(--muted); }
+        .pp-same {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            border: 1px solid rgba(22,33,61,0.10);
+            border-radius: 14px;
+            background: #fff;
+        }
+        .pp-same strong { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+        .pp-same p { margin: 0; font-size: 0.86rem; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
+        .pp-lead { text-wrap: pretty; }
+        #per-person .pricing-note { text-align: center; text-wrap: pretty; }
+        .pp-ladder { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+        .pp-ladder[hidden] { display: none; }
+        .pp-ladder li {
+            display: grid;
+            grid-template-columns: 6.5em minmax(0, 1fr) 5.2em;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            color: var(--muted);
+            font-variant-numeric: tabular-nums;
+        }
+        .pp-ladder li[data-on] { color: var(--text); font-weight: 700; }
+        .pp-bar { height: 8px; border-radius: 999px; overflow: hidden; background: rgba(22,33,61,0.08); }
+        .pp-bar i { display: block; height: 100%; border-radius: inherit; background: rgba(47,138,82,0.40); }
+        .pp-ladder li[data-on] .pp-bar i { background: var(--green); }
+        .pp-ladder b { font-weight: inherit; text-align: right; white-space: nowrap; }
+        @media (prefers-reduced-motion: reduce) { .pp-people span { transition: none; } }
         /* The cards say what each plan is; the table says what one has that
            the others do not, a row at a time. Only rows the cards already
            vouch for: the vault and the SOS button are in the app, but which
@@ -2860,7 +2979,7 @@
             <p class="page-head-label"><a href="/ru/guides/" data-i18n="guides_label">Памятки</a></p>
             <h1>Как пользоваться <span>GoBag+</span></h1>
 <p class="page-head-lead">Настройте тревожный чемоданчик, домашний запас, экстренные контакты и сейф для документов примерно за десять минут, экран за экраном.</p>
-            <p class="guide-updated">Обновлено <time datetime="2026-11-13">13 ноября 2026 г.</time></p>
+            <p class="guide-updated">Обновлено <time datetime="2026-12-08">8 декабря 2026 г.</time></p>
         </div>
     </div>
 </section>
@@ -2956,7 +3075,7 @@
 </figure>
 
 <h2 id="family">8. Поделитесь с семьёй</h2>
-<p>С Premium рюкзаки и запас синхронизируются через iCloud на всех ваших iPhone и iPad, а «Семейный доступ» Apple охватывает до пяти человек по одной подписке. Все видят одни и те же рюкзаки, и тот, кто идёт в магазин, знает, чего не хватает. Остальное зафиксируйте в <a href="/ru/guides/family-emergency-plan/">семейном плане на случай ЧС</a>.</p>
+<p>С Premium рюкзаки и запас синхронизируются через iCloud на всех ваших iPhone и iPad, а «Семейный доступ» Apple охватывает до шести человек по одной подписке. Все видят одни и те же рюкзаки, и тот, кто идёт в магазин, знает, чего не хватает. Остальное зафиксируйте в <a href="/ru/guides/family-emergency-plan/">семейном плане на случай ЧС</a>.</p>
 
 <h2 id="backup">9. Сделайте резервную копию и выберите тариф</h2>
 <p>Резервную копию всего, что вы внесли, можно сделать всегда, при любом тарифе; восстановление из копии входит в Premium. Когда бесплатный месяц закончится, выберите годовой Premium или разовую покупку «Навсегда», чтобы сохранить рюкзаки, запас, семейную синхронизацию, виджет и напоминания. Тарифы сравниваются на <a href="/ru/pricing/">странице цен</a>.</p>
@@ -2972,7 +3091,7 @@
     <h3>GoBag+ работает без интернета?</h3>
     <p>Да. Данные хранятся на вашем устройстве, а экстренные контакты доступны в одно касание даже без связи.</p>
     <h3>Может ли семья пользоваться одними рюкзаками?</h3>
-    <p>Да, с Premium. Рюкзаки и запас синхронизируются через iCloud на iPhone и iPad, а «Семейный доступ» Apple охватывает до пяти человек по одной подписке.</p>
+    <p>Да, с Premium. Рюкзаки и запас синхронизируются через iCloud на iPhone и iPad, а «Семейный доступ» Apple охватывает до шести человек по одной подписке.</p>
     <h3>Где GoBag+ хранит мои документы?</h3>
     <p>На вашем устройстве, в сейфе, который открывается только по Face ID. При синхронизации файлы идут через зашифрованный iCloud от Apple; GreDami их не видит, а в приложении нет ни аналитики, ни отслеживания.</p>
     <h3>Есть ли GoBag+ для Android?</h3>

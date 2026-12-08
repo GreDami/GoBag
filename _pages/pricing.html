@@ -59,7 +59,7 @@
                     <li data-i18n="yearly_f2">All item categories</li>
                     <li data-i18n="yearly_f3">Home reserve tracking</li>
                     <li data-i18n="yearly_f4">Family iCloud sync</li>
-                    <li data-i18n="yearly_f5">Family Sharing (up to 5)</li>
+                    <li data-i18n="yearly_f5">Family Sharing (up to 6)</li>
                     <li data-i18n="yearly_f6">Widget + notifications</li>
                     <li data-i18n="yearly_f7">Backup &amp; restore</li>
                 </ul>
@@ -76,7 +76,7 @@
                     <li data-i18n="lifetime_f1">Paid once, yours to keep</li>
                     <li data-i18n="yearly_f1">Up to 5 Go Bags</li>
                     <li data-i18n="yearly_f3">Home reserve tracking</li>
-                    <li data-i18n="yearly_f5">Family Sharing (up to 5)</li>
+                    <li data-i18n="yearly_f5">Family Sharing (up to 6)</li>
                     <li data-i18n="yearly_f6">Widget + notifications</li>
                     <li data-i18n="yearly_f7">Backup &amp; restore</li>
                     <li data-i18n="lifetime_f3">All future updates</li>
@@ -92,6 +92,63 @@
              are unlocked inside the app. Saying so is what keeps three
              different labels honest. -->
         <p class="pricing-note reveal d3" data-i18n="pricing_note">The app is free to download. Premium and Lifetime are unlocked inside it, at the price your App Store region charges.</p>
+    </div>
+</section>
+
+<hr class="divider">
+
+<!-- PER PERSON — what one purchase costs each member of the family once
+     Family Sharing spreads it over 1 to 6 people (the
+     organizer and up to 5 others), as cabistock.com does for a
+     practice's team. The prices come from the same strings as the cards
+     (pp_year, pp_once, pp_currency); the script below does the sums. Without
+     the script the page still reads right: four people on Premium Yearly. -->
+<section id="per-person">
+    <div class="container">
+        <div class="page-section-head">
+            <h2 class="section-title reveal" data-i18n="pp_title">One purchase for the whole family</h2>
+            <p class="section-sub reveal d1" data-i18n="pp_sub">With Apple Family Sharing, up to 6 people get every Premium feature from a single purchase. The more of you share it, the less it costs each one.</p>
+        </div>
+        <div class="pp reveal d2" id="pp" data-nosnippet
+             data-year="34.99" data-once="49.99" data-currency="USD" data-forms="person|people"
+             data-i18n-attr="data-year:pp_year data-once:pp_once data-currency:pp_currency data-forms:pp_people_forms">
+            <div class="pp-in">
+                <div class="pp-count">
+                    <label for="ppCount" data-i18n="pp_count">How many people in your family?</label>
+                    <output id="ppCountOut" for="ppCount" data-i18n="pp_count_now">4 people</output>
+                </div>
+                <input class="pp-range" type="range" id="ppCount" min="1" max="6" step="1" value="4">
+                <div class="pp-scale" aria-hidden="true"><span>1</span><span>6</span></div>
+                <div class="pp-people" aria-hidden="true">
+                    <span data-n="1" data-on><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5z"/></svg></span>
+                    <span data-n="2" data-on><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5z"/></svg></span>
+                    <span data-n="3" data-on><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5z"/></svg></span>
+                    <span data-n="4" data-on><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5z"/></svg></span>
+                    <span data-n="5"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5z"/></svg></span>
+                    <span data-n="6"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5z"/></svg></span>
+                </div>
+                <p class="pp-lead" data-i18n="pp_lead">Each on their own iPhone or iPad, with their own Apple Account: no extra purchases and no shared passwords.</p>
+            </div>
+            <div class="pp-out">
+                <div class="pp-plans" role="radiogroup" aria-label="Plan" data-i18n-attr="aria-label:pp_plan">
+                    <label class="calc-chip"><input type="radio" name="ppPlan" value="year" checked><span data-i18n="yearly_name">Premium Yearly</span></label>
+                    <label class="calc-chip"><input type="radio" name="ppPlan" value="once"><span data-i18n="lifetime_name">Lifetime</span></label>
+                </div>
+                <div aria-live="polite">
+                    <p class="pp-label" data-i18n="pp_each">Per person</p>
+                    <p class="pp-big"><strong id="ppEach" data-i18n="pp_each_now">$0.73</strong>
+                        <span data-plan="year" data-i18n="pp_unit_year">a month</span>
+                        <span data-plan="once" hidden data-i18n="pp_unit_once">paid once, yours to keep</span></p>
+                </div>
+                <div class="pp-same">
+                    <strong id="ppTotal" data-i18n="pp_total_now">$34.99</strong>
+                    <p data-plan="year" data-i18n="pp_same_year">a year for the whole family, whether there are 1 or 6 of you.</p>
+                    <p data-plan="once" hidden data-i18n="pp_same_once">once for the whole family, whether there are 1 or 6 of you.</p>
+                </div>
+                <ul class="pp-ladder" id="ppLadder" aria-label="Price per person by family size" data-i18n-attr="aria-label:pp_ladder" hidden></ul>
+            </div>
+        </div>
+        <p class="pricing-note reveal d3" data-i18n="pp_note">Worked out from the prices above. Your App Store region may charge a little more or less.</p>
     </div>
 </section>
 
@@ -158,7 +215,7 @@
                         <td class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span class="sr-only" data-i18n="cmp_yes">Included</span></td>
                     </tr>
                     <tr>
-                        <th scope="row" data-i18n="yearly_f5">Family Sharing (up to 5)</th>
+                        <th scope="row" data-i18n="yearly_f5">Family Sharing (up to 6)</th>
                         <td class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="12" x2="18" y2="12"/></svg><span class="sr-only" data-i18n="cmp_no">Not included</span></td>
                         <td class="is-featured yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span class="sr-only" data-i18n="cmp_yes">Included</span></td>
                         <td class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span class="sr-only" data-i18n="cmp_yes">Included</span></td>
@@ -233,7 +290,7 @@
                 <summary><span data-i18n="bill_q4">Can my family share one purchase?</span>
                     <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                 </summary>
-                <div class="faq-answer"><p data-i18n="bill_a4">Yes. With Apple Family Sharing, Premium Yearly and Lifetime each cover up to 5 family members — no extra purchases and no shared passwords.</p></div>
+                <div class="faq-answer"><p data-i18n="bill_a4">Yes. With Apple Family Sharing, Premium Yearly and Lifetime each cover up to 6 people, you and 5 family members — no extra purchases and no shared passwords.</p></div>
             </details>
             <details class="faq-item reveal">
                 <summary><span data-i18n="bill_q5">Is the price the same in every country?</span>
@@ -257,3 +314,79 @@
         <span data-i18n="cta_btn">Download on the App Store</span>
     </a>
 </div>
+
+<script>
+/* Per person: the plan's price split over the family, 1 to 6. Before this
+   runs the page shows four people on Premium Yearly, from the strings
+   pp_each_now and pp_total_now. Yearly is shown a month at a time, Lifetime
+   as each person's share of the one payment. */
+(function () {
+  var box = document.getElementById('pp');
+  if (!box) return;
+  var lang = document.documentElement.lang || 'en';
+  /* The Portuguese pages are written for Portugal: "0,52 €", not Brazil's
+     "€ 0,52". */
+  if (lang === 'pt') lang = 'pt-PT';
+  var range = document.getElementById('ppCount');
+  var price = { year: parseFloat(box.getAttribute('data-year')), once: parseFloat(box.getAttribute('data-once')) };
+  var currency = box.getAttribute('data-currency');
+  var cents = new Intl.NumberFormat(lang, { style: 'currency', currency: currency, minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var whole = new Intl.NumberFormat(lang, { style: 'currency', currency: currency, minimumFractionDigits: 0, maximumFractionDigits: 0 });
+  /* A round share reads "12 €", not "12,00 €"; anything else keeps its cents. */
+  var money = { format: function (v) { return Math.round(v * 100) % 100 ? cents.format(v) : whole.format(v); } };
+  var plural = new Intl.PluralRules(lang);
+  var forms = box.getAttribute('data-forms').split('|');
+  var ladder = document.getElementById('ppLadder');
+  var $ = function (id) { return document.getElementById(id); };
+
+  function people(n) {
+    var cat = plural.select(n);
+    var word = forms.length === 3 ? forms[cat === 'one' ? 0 : cat === 'few' ? 1 : 2] : forms[cat === 'one' ? 0 : forms.length - 1];
+    return n + ' ' + word;
+  }
+  function plan() { return box.querySelector('input[name="ppPlan"]:checked').value; }
+  function each(p, n) { return p === 'year' ? price.year / 12 / n : price.once / n; }
+
+  /* One row per family size, its bar as long as that size's share of the
+     price: the row for five is a fifth of the row for one. */
+  for (var n = 1; n <= 6; n++) {
+    var li = document.createElement('li');
+    li.setAttribute('data-n', n);
+    li.innerHTML = '<span></span><span class="pp-bar"><i style="width:' + (100 / n) + '%"></i></span><b></b>';
+    li.firstChild.textContent = people(n);
+    ladder.appendChild(li);
+  }
+  ladder.hidden = false;
+
+  function update() {
+    var n = parseInt(range.value, 10) || 1;
+    var p = plan();
+    $('ppCountOut').textContent = people(n);
+    range.setAttribute('aria-valuetext', people(n));
+    range.style.setProperty('--fill', ((n - 1) / 5 * 100) + '%');
+    $('ppEach').textContent = money.format(each(p, n));
+    $('ppTotal').textContent = money.format(price[p]);
+    box.querySelectorAll('[data-plan]').forEach(function (el) { el.hidden = el.getAttribute('data-plan') !== p; });
+    box.querySelectorAll('.pp-people span').forEach(function (el) {
+      el.toggleAttribute('data-on', parseInt(el.getAttribute('data-n'), 10) <= n);
+    });
+    ladder.querySelectorAll('li').forEach(function (li) {
+      var k = parseInt(li.getAttribute('data-n'), 10);
+      li.toggleAttribute('data-on', k === n);
+      li.lastChild.textContent = money.format(each(p, k));
+    });
+  }
+
+  /* The figures are a second way to pick the size: a tap on the third one
+     means three people. The slider stays the control a keyboard reaches. */
+  box.querySelector('.pp-people').addEventListener('click', function (e) {
+    var s = e.target.closest('span[data-n]');
+    if (!s) return;
+    range.value = s.getAttribute('data-n');
+    update();
+  });
+  box.addEventListener('input', update);
+  box.addEventListener('change', update);
+  update();
+})();
+</script>

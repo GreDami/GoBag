@@ -1570,6 +1570,125 @@
         .plans-section { padding-top: 64px; }
         .page-section-head { text-align: center; }
         .page-section-head .section-sub { margin: 0 auto 36px; }
+        /* Per person: the family's size on the left, what each one pays on
+           the right, as on cabistock.com's pricing page. */
+        .pp {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            max-width: 960px;
+            margin: 0 auto;
+            border: 1px solid rgba(22,33,61,0.10);
+            border-radius: 24px;
+            overflow: hidden;
+            background: var(--card);
+            text-align: left;
+        }
+        .pp-in, .pp-out { padding: 32px 30px; }
+        .pp-out {
+            display: grid;
+            align-content: start;
+            gap: 18px;
+            border-left: 1px solid rgba(22,33,61,0.10);
+            background: linear-gradient(160deg, rgba(47,138,82,0.08), rgba(47,138,82,0.02) 70%);
+        }
+        @media (max-width: 760px) {
+            .pp { grid-template-columns: minmax(0, 1fr); }
+            .pp-in, .pp-out { padding: 24px 18px; }
+            .pp-out { border-left: 0; border-top: 1px solid rgba(22,33,61,0.10); }
+        }
+        .pp-count { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+        .pp-count label { font-weight: 700; font-size: 1.05rem; line-height: 1.35; }
+        .pp-count output { font-weight: 700; color: var(--green-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .pp-range {
+            --fill: 60%;
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 8px;
+            margin: 20px 0 6px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--green) var(--fill), rgba(22,33,61,0.12) var(--fill));
+            cursor: pointer;
+        }
+        .pp-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            background: #fff;
+            border: 2px solid var(--green);
+            box-shadow: 0 2px 6px rgba(22,33,61,0.25);
+        }
+        .pp-range::-moz-range-thumb {
+            width: 26px; height: 26px;
+            border-radius: 50%;
+            background: #fff;
+            border: 2px solid var(--green);
+            box-shadow: 0 2px 6px rgba(22,33,61,0.25);
+        }
+        .pp-range:focus-visible { outline: 2px solid var(--green); outline-offset: 6px; border-radius: 6px; }
+        .pp-scale { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+        .pp-people {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 10px;
+            max-width: 384px;
+            margin-top: 24px;
+        }
+        .pp-people span {
+            display: grid;
+            place-items: center;
+            aspect-ratio: 1;
+            border-radius: 14px;
+            background: rgba(22,33,61,0.05);
+            color: rgba(22,33,61,0.22);
+            cursor: pointer;
+            transition: background 0.25s, color 0.25s;
+        }
+        .pp-people span[data-on] { background: rgba(47,138,82,0.13); color: var(--green-ink); }
+        .pp-people svg { width: 58%; height: 58%; }
+        .pp-lead { margin: 20px 0 0; max-width: 40ch; font-size: 0.92rem; line-height: 1.6; color: var(--muted); }
+        .pp-plans { display: flex; flex-wrap: wrap; gap: 8px; }
+        .pp-label { margin: 0; font-weight: 700; font-size: 0.95rem; }
+        .pp-big { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 4px 0 0; }
+        .pp-big strong {
+            font-size: clamp(2.6rem, 6vw, 3.4rem);
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -1.5px;
+            color: var(--green-ink);
+            font-variant-numeric: tabular-nums;
+        }
+        .pp-big span { font-size: 0.95rem; color: var(--muted); }
+        .pp-same {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            border: 1px solid rgba(22,33,61,0.10);
+            border-radius: 14px;
+            background: #fff;
+        }
+        .pp-same strong { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+        .pp-same p { margin: 0; font-size: 0.86rem; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
+        .pp-lead { text-wrap: pretty; }
+        #per-person .pricing-note { text-align: center; text-wrap: pretty; }
+        .pp-ladder { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+        .pp-ladder[hidden] { display: none; }
+        .pp-ladder li {
+            display: grid;
+            grid-template-columns: 6.5em minmax(0, 1fr) 5.2em;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            color: var(--muted);
+            font-variant-numeric: tabular-nums;
+        }
+        .pp-ladder li[data-on] { color: var(--text); font-weight: 700; }
+        .pp-bar { height: 8px; border-radius: 999px; overflow: hidden; background: rgba(22,33,61,0.08); }
+        .pp-bar i { display: block; height: 100%; border-radius: inherit; background: rgba(47,138,82,0.40); }
+        .pp-ladder li[data-on] .pp-bar i { background: var(--green); }
+        .pp-ladder b { font-weight: inherit; text-align: right; white-space: nowrap; }
+        @media (prefers-reduced-motion: reduce) { .pp-people span { transition: none; } }
         /* The cards say what each plan is; the table says what one has that
            the others do not, a row at a time. Only rows the cards already
            vouch for: the vault and the SOS button are in the app, but which
@@ -2779,7 +2898,7 @@
                     <li data-i18n="yearly_f2">Tutte le categorie</li>
                     <li data-i18n="yearly_f3">Gestione scorte</li>
                     <li data-i18n="yearly_f4">Sincronizzazione iCloud familiare</li>
-                    <li data-i18n="yearly_f5">Family Sharing (fino a 5)</li>
+                    <li data-i18n="yearly_f5">Family Sharing (fino a 6)</li>
                     <li data-i18n="yearly_f6">Widget + notifiche</li>
                     <li data-i18n="yearly_f7">Backup e ripristino</li>
                 </ul>
@@ -2796,7 +2915,7 @@
                     <li data-i18n="lifetime_f1">Paghi una volta, è tuo per sempre</li>
                     <li data-i18n="yearly_f1">Fino a 5 zaini d'emergenza</li>
                     <li data-i18n="yearly_f3">Gestione scorte</li>
-                    <li data-i18n="yearly_f5">Family Sharing (fino a 5)</li>
+                    <li data-i18n="yearly_f5">Family Sharing (fino a 6)</li>
                     <li data-i18n="yearly_f6">Widget + notifiche</li>
                     <li data-i18n="yearly_f7">Backup e ripristino</li>
                     <li data-i18n="lifetime_f3">Tutti gli aggiornamenti futuri</li>
@@ -2812,6 +2931,63 @@
              are unlocked inside the app. Saying so is what keeps three
              different labels honest. -->
         <p class="pricing-note reveal d3" data-i18n="pricing_note">L'app è gratuita. Premium e A vita si attivano nell'app, al prezzo della tua regione App Store.</p>
+    </div>
+</section>
+
+<hr class="divider">
+
+<!-- PER PERSON — what one purchase costs each member of the family once
+     Family Sharing spreads it over 1 to 6 people (the
+     organizer and up to 5 others), as cabistock.com does for a
+     practice's team. The prices come from the same strings as the cards
+     (pp_year, pp_once, pp_currency); the script below does the sums. Without
+     the script the page still reads right: four people on Premium Yearly. -->
+<section id="per-person">
+    <div class="container">
+        <div class="page-section-head">
+            <h2 class="section-title reveal" data-i18n="pp_title">Un solo acquisto per tutta la famiglia</h2>
+            <p class="section-sub reveal d1" data-i18n="pp_sub">Con Apple Family Sharing, fino a 6 persone hanno tutte le funzioni Premium con un solo acquisto. Più siete, meno paga ciascuno.</p>
+        </div>
+        <div class="pp reveal d2" id="pp" data-nosnippet
+             data-year="24.99" data-once="59.99" data-currency="EUR" data-forms="persona|persone"
+             data-i18n-attr="data-year:pp_year data-once:pp_once data-currency:pp_currency data-forms:pp_people_forms">
+            <div class="pp-in">
+                <div class="pp-count">
+                    <label for="ppCount" data-i18n="pp_count">Quante persone ci sono nella tua famiglia?</label>
+                    <output id="ppCountOut" for="ppCount" data-i18n="pp_count_now">4 persone</output>
+                </div>
+                <input class="pp-range" type="range" id="ppCount" min="1" max="6" step="1" value="4">
+                <div class="pp-scale" aria-hidden="true"><span>1</span><span>6</span></div>
+                <div class="pp-people" aria-hidden="true">
+                    <span data-n="1" data-on><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5z"/></svg></span>
+                    <span data-n="2" data-on><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5z"/></svg></span>
+                    <span data-n="3" data-on><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5z"/></svg></span>
+                    <span data-n="4" data-on><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5z"/></svg></span>
+                    <span data-n="5"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5z"/></svg></span>
+                    <span data-n="6"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5z"/></svg></span>
+                </div>
+                <p class="pp-lead" data-i18n="pp_lead">Ognuno sul proprio iPhone o iPad, con il proprio account Apple: senza acquisti aggiuntivi né password condivise.</p>
+            </div>
+            <div class="pp-out">
+                <div class="pp-plans" role="radiogroup" aria-label="Piano" data-i18n-attr="aria-label:pp_plan">
+                    <label class="calc-chip"><input type="radio" name="ppPlan" value="year" checked><span data-i18n="yearly_name">Premium Annuale</span></label>
+                    <label class="calc-chip"><input type="radio" name="ppPlan" value="once"><span data-i18n="lifetime_name">A vita</span></label>
+                </div>
+                <div aria-live="polite">
+                    <p class="pp-label" data-i18n="pp_each">A persona</p>
+                    <p class="pp-big"><strong id="ppEach" data-i18n="pp_each_now">0,52 €</strong>
+                        <span data-plan="year" data-i18n="pp_unit_year">al mese</span>
+                        <span data-plan="once" hidden data-i18n="pp_unit_once">pagato una volta, per sempre</span></p>
+                </div>
+                <div class="pp-same">
+                    <strong id="ppTotal" data-i18n="pp_total_now">24,99 €</strong>
+                    <p data-plan="year" data-i18n="pp_same_year">all'anno per tutta la famiglia, da 1 a 6 persone.</p>
+                    <p data-plan="once" hidden data-i18n="pp_same_once">una sola volta per tutta la famiglia, da 1 a 6 persone.</p>
+                </div>
+                <ul class="pp-ladder" id="ppLadder" aria-label="Prezzo a persona in base alla famiglia" data-i18n-attr="aria-label:pp_ladder" hidden></ul>
+            </div>
+        </div>
+        <p class="pricing-note reveal d3" data-i18n="pp_note">Calcolato dai prezzi qui sopra. A seconda della tua regione App Store, il prezzo può variare leggermente.</p>
     </div>
 </section>
 
@@ -2878,7 +3054,7 @@
                         <td class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span class="sr-only" data-i18n="cmp_yes">Incluso</span></td>
                     </tr>
                     <tr>
-                        <th scope="row" data-i18n="yearly_f5">Family Sharing (fino a 5)</th>
+                        <th scope="row" data-i18n="yearly_f5">Family Sharing (fino a 6)</th>
                         <td class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="12" x2="18" y2="12"/></svg><span class="sr-only" data-i18n="cmp_no">Non incluso</span></td>
                         <td class="is-featured yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span class="sr-only" data-i18n="cmp_yes">Incluso</span></td>
                         <td class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span class="sr-only" data-i18n="cmp_yes">Incluso</span></td>
@@ -2953,7 +3129,7 @@
                 <summary><span data-i18n="bill_q4">La mia famiglia può condividere un solo acquisto?</span>
                     <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                 </summary>
-                <div class="faq-answer"><p data-i18n="bill_a4">Sì. Con Apple Family Sharing, Premium Annuale e A vita coprono ciascuno fino a 5 familiari — senza acquisti aggiuntivi né password condivise.</p></div>
+                <div class="faq-answer"><p data-i18n="bill_a4">Sì. Con Apple Family Sharing, Premium Annuale e A vita coprono ciascuno fino a 6 persone, tu e 5 familiari — senza acquisti aggiuntivi né password condivise.</p></div>
             </details>
             <details class="faq-item reveal">
                 <summary><span data-i18n="bill_q5">Il prezzo è lo stesso in ogni paese?</span>
@@ -2977,6 +3153,82 @@
         <span data-i18n="cta_btn">Scarica sull'App Store</span>
     </a>
 </div>
+
+<script>
+/* Per person: the plan's price split over the family, 1 to 6. Before this
+   runs the page shows four people on Premium Yearly, from the strings
+   pp_each_now and pp_total_now. Yearly is shown a month at a time, Lifetime
+   as each person's share of the one payment. */
+(function () {
+  var box = document.getElementById('pp');
+  if (!box) return;
+  var lang = document.documentElement.lang || 'en';
+  /* The Portuguese pages are written for Portugal: "0,52 €", not Brazil's
+     "€ 0,52". */
+  if (lang === 'pt') lang = 'pt-PT';
+  var range = document.getElementById('ppCount');
+  var price = { year: parseFloat(box.getAttribute('data-year')), once: parseFloat(box.getAttribute('data-once')) };
+  var currency = box.getAttribute('data-currency');
+  var cents = new Intl.NumberFormat(lang, { style: 'currency', currency: currency, minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var whole = new Intl.NumberFormat(lang, { style: 'currency', currency: currency, minimumFractionDigits: 0, maximumFractionDigits: 0 });
+  /* A round share reads "12 €", not "12,00 €"; anything else keeps its cents. */
+  var money = { format: function (v) { return Math.round(v * 100) % 100 ? cents.format(v) : whole.format(v); } };
+  var plural = new Intl.PluralRules(lang);
+  var forms = box.getAttribute('data-forms').split('|');
+  var ladder = document.getElementById('ppLadder');
+  var $ = function (id) { return document.getElementById(id); };
+
+  function people(n) {
+    var cat = plural.select(n);
+    var word = forms.length === 3 ? forms[cat === 'one' ? 0 : cat === 'few' ? 1 : 2] : forms[cat === 'one' ? 0 : forms.length - 1];
+    return n + ' ' + word;
+  }
+  function plan() { return box.querySelector('input[name="ppPlan"]:checked').value; }
+  function each(p, n) { return p === 'year' ? price.year / 12 / n : price.once / n; }
+
+  /* One row per family size, its bar as long as that size's share of the
+     price: the row for five is a fifth of the row for one. */
+  for (var n = 1; n <= 6; n++) {
+    var li = document.createElement('li');
+    li.setAttribute('data-n', n);
+    li.innerHTML = '<span></span><span class="pp-bar"><i style="width:' + (100 / n) + '%"></i></span><b></b>';
+    li.firstChild.textContent = people(n);
+    ladder.appendChild(li);
+  }
+  ladder.hidden = false;
+
+  function update() {
+    var n = parseInt(range.value, 10) || 1;
+    var p = plan();
+    $('ppCountOut').textContent = people(n);
+    range.setAttribute('aria-valuetext', people(n));
+    range.style.setProperty('--fill', ((n - 1) / 5 * 100) + '%');
+    $('ppEach').textContent = money.format(each(p, n));
+    $('ppTotal').textContent = money.format(price[p]);
+    box.querySelectorAll('[data-plan]').forEach(function (el) { el.hidden = el.getAttribute('data-plan') !== p; });
+    box.querySelectorAll('.pp-people span').forEach(function (el) {
+      el.toggleAttribute('data-on', parseInt(el.getAttribute('data-n'), 10) <= n);
+    });
+    ladder.querySelectorAll('li').forEach(function (li) {
+      var k = parseInt(li.getAttribute('data-n'), 10);
+      li.toggleAttribute('data-on', k === n);
+      li.lastChild.textContent = money.format(each(p, k));
+    });
+  }
+
+  /* The figures are a second way to pick the size: a tap on the third one
+     means three people. The slider stays the control a keyboard reaches. */
+  box.querySelector('.pp-people').addEventListener('click', function (e) {
+    var s = e.target.closest('span[data-n]');
+    if (!s) return;
+    range.value = s.getAttribute('data-n');
+    update();
+  });
+  box.addEventListener('input', update);
+  box.addEventListener('change', update);
+  update();
+})();
+</script>
 
 </main>
 
