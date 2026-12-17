@@ -1,0 +1,177 @@
+/**
+ * Keeps the prices on the site the same as in the App Store.
+ *
+ *   npm run prices            read the App Store, update the sources if a price changed
+ *   npm run prices -- --dry   only say what would change
+ *
+ * .github/workflows/prices.yml runs it every day, then builds and publishes.
+ *
+ * The prices come from the "In-App Purchases" list on the app's public App
+ * Store page, one page per language (STORES). Everything on /pricing/ that
+ * follows from them is rewritten too: the per-person example and the time
+ * Lifetime takes to pay for itself.
+ *
+ * When anything looks wrong (no list, an unknown name, another currency, a
+ * price three times the old one), it writes nothing and exits with an error,
+ * so the site keeps its last good prices and GitHub e-mails about the failure.
+ *
+ * i18n/app-store-prices.json:
+ *   waiting   prices the App Store still shows although they were already
+ *             changed in App Store Connect; ignored up to and including `until`
+ *   checked   renewed every 30 days: GitHub stops the schedule of a repository
+ *             that has had no commit for 60 days
+ */
+import fs from 'fs';
+
+const APP = 'id6760232332';
+const STRINGS = 'i18n/translations.json';
+const PAGE = '_pages/pricing.html';
+const STATE = 'i18n/app-store-prices.json';
+
+/* The store each language reads, and the names its two purchases have there
+   (the display names set in App Store Connect). There is no euro store in
+   Russian, so that page follows France. */
+const STORES = {
+  en: { country: 'us', sign: '$', year: 'GoBag+ Yearly', once: 'Lifetime' },
+  fr: { country: 'fr', sign: '€', year: 'GoBag+ Annuel', once: 'À vie' },
+  de: { country: 'de', sign: '€', year: 'GoBag+ Jährlich', once: 'Lebenslang' },
+  es: { country: 'es', sign: '€', year: 'GoBag+ Anual', once: 'De por vida' },
+  it: { country: 'it', sign: '€', year: 'GoBag+ Annuale', once: 'A vita' },
+  pt: { country: 'pt', sign: '€', year: 'GoBag+ Anual', once: 'Vitalício' },
+  ru: { country: 'fr', sign: '€', year: 'GoBag+ Annuel', once: 'À vie' },
+};
+
+/* How long Lifetime takes to pay for itself: [just over n years, under n years]. */
+const PAYBACK = {
+  en: [(n) => `Pays for itself in just over ${n} years`, (n) => `Pays for itself in under ${n} years`],
+  fr: [(n) => `Rentabilisé en un peu plus de ${n} ans`, (n) => `Rentabilisé en moins de ${n} ans`],
+  de: [(n) => `Rechnet sich nach gut ${n} Jahren`, (n) => `Rechnet sich in unter ${n} Jahren`],
+  es: [(n) => `Se amortiza en poco más de ${n} años`, (n) => `Se amortiza en menos de ${n} años`],
+  it: [(n) => `Si ripaga in poco più di ${n} anni`, (n) => `Si ripaga in meno di ${n} anni`],
+  pt: [(n) => `Paga-se em pouco mais de ${n} anos`, (n) => `Paga-se em menos de ${n} anos`],
+  ru: [
+    (n) => `Окупается чуть больше чем за ${n} ${n < 5 ? 'года' : 'лет'}`,
+    (n) => `Окупается меньше чем за ${n} ${n < 5 ? 'года' : 'лет'}`,
+  ],
+};
+
+const dry = process.argv.includes('--dry');
+const today = new Date().toISOString().slice(0, 10);
+
+async function storePage(country) {
+  const url = `https://apps.apple.com/${country}/app/${APP}`;
+  let problem;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    if (attempt > 1) await new Promise((r) => setTimeout(r, 10000 * (attempt - 1)));
+    try {
+      const res = await fetch(url, {
+        headers: { 'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15' },
+        signal: AbortSignal.timeout(30000),
+      });
+      if (res.ok) return await res.text();
+      problem = `HTTP ${res.status}`;
+    } catch (e) {
+      problem = e.message;
+    }
+  }
+  throw new Error(`${url}: ${problem}`);
+}
+
+/* The list is pairs of spans: <span>GoBag+ Yearly</span> <span>$24.99</span> */
+function purchases(html) {
+  return [...html.matchAll(/<span[^>]*>([^<]+)<\/span>\s*<span[^>]*>([^<]*\d[.,]\d\d[^<]*)<\/span>/g)]
+    .map(([, name, price]) => ({ name: name.trim(), price: price.replace(/&nbsp;| | /g, ' ').trim() }));
+}
+
+function priceOf(list, name, store) {
+  const where = `App Store ${store.country}`;
+  const found = [...new Set(list.filter((p) => p.name === name).map((p) => p.price))];
+  if (found.length !== 1) {
+    throw new Error(`${where}: expected one price for "${name}", the page has ${JSON.stringify(list)}`);
+  }
+  const m = found[0].match(/^(\$?)(\d+)[.,](\d\d) ?(€?)$/);
+  if (!m || (m[1] || m[4]) !== store.sign) {
+    throw new Error(`${where}: "${name}" costs "${found[0]}", expected a price in ${store.sign}`);
+  }
+  return `${m[2]}.${m[3]}`;
+}
+
+const strings = JSON.parse(fs.readFileSync(STRINGS, 'utf8'));
+const state = JSON.parse(fs.readFileSync(STATE, 'utf8'));
+let page = fs.readFileSync(PAGE, 'utf8');
+const lists = new Map();
+const changes = [];
+const stillWaiting = [];
+
+/* Changes one string, and for English the same words in the page's source. */
+function set(lang, key, value) {
+  const old = strings[lang].strings[key];
+  if (old === value) return;
+  strings[lang].strings[key] = value;
+  if (lang !== 'en') return;
+  const attribute = { pp_year: 'data-year', pp_once: 'data-once' }[key];
+  const [from, to] = attribute
+    ? [`${attribute}="${old}"`, `${attribute}="${value}"`]
+    : [`="${key}">${old}</`, `="${key}">${value}</`];
+  if (page.split(from).length !== 2) throw new Error(`${PAGE}: expected exactly one ${from}`);
+  page = page.replace(from, () => to);
+}
+
+/* Puts a new figure into a string, keeping the words and the sign around it. */
+function setFigure(lang, key, figure) {
+  const old = strings[lang].strings[key];
+  if (!/\d+[.,]\d\d/.test(old)) throw new Error(`${lang}.${key}: no price in "${old}"`);
+  set(lang, key, old.replace(/\d+[.,]\d\d/, lang === 'en' ? figure : figure.replace('.', ',')));
+}
+
+for (const [lang, store] of Object.entries(STORES)) {
+  if (!lists.has(store.country)) lists.set(store.country, purchases(await storePage(store.country)));
+  const list = lists.get(store.country);
+  const now = { year: strings[lang].strings.pp_year, once: strings[lang].strings.pp_once };
+  const next = { ...now };
+
+  for (const plan of ['year', 'once']) {
+    const price = priceOf(list, store[plan], store);
+    if (price === now[plan]) continue;
+    const wait = state.waiting.find((w) => w.lang === lang && w.plan === plan && w.price === price && today <= w.until);
+    if (wait) {
+      stillWaiting.push(wait);
+      console.log(`${lang} ${plan}: the App Store still shows ${price}, the site keeps ${now[plan]} (waiting until ${wait.until})`);
+      continue;
+    }
+    const factor = price / now[plan];
+    if (factor > 3 || factor < 1 / 3) {
+      throw new Error(`${lang} ${plan}: ${now[plan]} → ${price} looks wrong; change it by hand if it is right`);
+    }
+    next[plan] = price;
+    changes.push(`${lang} ${plan}: ${now[plan]} → ${price}`);
+  }
+  if (next.year === now.year && next.once === now.once) continue;
+
+  const years = next.once / next.year;
+  if (years < 4 / 3 || years > 10) {
+    throw new Error(`${lang}: Lifetime at ${years.toFixed(1)} times the yearly price needs its own wording`);
+  }
+  const whole = Math.floor(years);
+  const payback = years - whole < 1 / 3 ? PAYBACK[lang][0](whole) : PAYBACK[lang][1](whole + 1);
+
+  setFigure(lang, 'yearly_price', next.year);
+  setFigure(lang, 'lifetime_price', next.once);
+  set(lang, 'lifetime_desc', strings[lang].strings.lifetime_desc.replace(/<br>.*$/, () => `<br>${payback}`));
+  set(lang, 'pp_year', next.year);
+  set(lang, 'pp_once', next.once);
+  setFigure(lang, 'pp_each_now', (next.year / 12 / 4).toFixed(2)); // four people, a month
+  setFigure(lang, 'pp_total_now', next.year);
+}
+
+console.log(changes.length ? changes.join('\n') : 'No price to change.');
+
+if (!dry) {
+  if (changes.length) {
+    fs.writeFileSync(STRINGS, JSON.stringify(strings, null, 2) + '\n');
+    fs.writeFileSync(PAGE, page);
+  }
+  const renew = (Date.parse(today) - Date.parse(state.checked)) / 864e5 >= 30;
+  const checked = changes.length || renew ? today : state.checked;
+  fs.writeFileSync(STATE, JSON.stringify({ checked, waiting: stillWaiting }, null, 2) + '\n');
+}

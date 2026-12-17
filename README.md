@@ -167,6 +167,19 @@ links of its `<main>`) and the day that last changed. A change to the shell's
 styles or scripts moves no hash, so it no longer dates all 140 pages today.
 A new URL starts from its git date. Commit the file with the build.
 
+## Prices
+
+The prices on `/pricing/` follow the App Store: change them in App Store
+Connect only. Every day `.github/workflows/prices.yml` runs `npm run prices`
+(tools/prices.mjs), which reads the app's public App Store page for each
+language, and rebuilds and publishes the site if a price changed. The
+per-person example and "Pays for itself in…" are worked out from the prices.
+
+If the page cannot be read or a price looks wrong, the run fails, the site keeps
+its prices and GitHub sends an e-mail. The usual cause would be a purchase
+renamed in App Store Connect (the names are in `STORES`) or a new App Store
+layout. To run it at once: Actions → App Store prices → Run workflow.
+
 ## Supply calculator
 
 `/supply-calculator/` (`_pages/calculator.html`) works out water, food and

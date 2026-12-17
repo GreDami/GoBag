@@ -5,6 +5,7 @@
   "scripts": {
     "build": "node tools/build-i18n.mjs",
     "assets": "node tools/assets.mjs",
-    "indexnow": "node tools/indexnow.mjs"
+    "indexnow": "node tools/indexnow.mjs",
+    "prices": "node tools/prices.mjs"
   }
 }
