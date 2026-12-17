@@ -109,7 +109,7 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/pricing/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/pricing/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/pricing/"/>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1963,7 +1963,7 @@
   </url>
   <url>
     <loc>https://gobag.gredami.com/privacy/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
