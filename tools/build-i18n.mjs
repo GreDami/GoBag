@@ -89,6 +89,7 @@ const GUIDES = [
   { id: 'storage', slug: 'emergency-water-and-food' },
   { id: 'documents', slug: 'emergency-documents' },
   { id: 'upkeep', slug: 'emergency-kit-maintenance' },
+  { id: 'dates', slug: 'track-expiration-dates' },
   { id: 'power', slug: 'power-outage-checklist' },
   { id: 'winter', slug: 'winter-storm-checklist' },
   { id: 'car', slug: 'car-emergency-kit' },
