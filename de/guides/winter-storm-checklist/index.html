@@ -1009,6 +1009,56 @@
                     mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
         }
 
+        /* ── the storm film (home hero, storm season; see gobagSeasonArt) ──
+           She is cut out of the picture and two storm clips crossfade behind
+           her. The clips are graded darker and cooler than shot, and a veil
+           of the band's own colour lies over them, so the footage sits back
+           behind the drawing instead of competing with it. Until a clip
+           plays, its first frame is the background here, so there is never
+           an empty band. Stacked (900px and under) the film fills the box
+           her picture makes, and the fade at the foot moves from her picture
+           to the whole box, so film and girl dissolve into the smoke as one. */
+        .hero-film {
+            position: absolute;
+            inset: 0;
+            /* its own stack: the clips and the veil layer inside it, and the
+               whole film stays under her and under the words */
+            z-index: 0;
+            overflow: hidden;
+            background: var(--hero-ground) url(/img/hero-film-poster-960.webp) 50% 60% / cover no-repeat;
+        }
+        .hero-film video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 60%;
+            opacity: 0;
+            transition: opacity 1.6s ease-in-out;
+        }
+        .hero-film video.on { opacity: 1; }
+        .hero-film video.top { z-index: 1; }
+        .hero-film::after {             /* the veil */
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background: rgba(var(--hero-rgb), 0.28);
+        }
+        .hero-visual.has-film .hero-art img { -webkit-mask-image: none; mask-image: none; }
+        @media (max-width: 900px) {
+            .hero-visual.has-film .hero-art { position: relative; }
+            .hero-visual.has-film {
+                position: relative;
+                -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
+                        mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hero-film video { transition: none; }
+        }
+
         /* ===== iPhone MOCKUP FRAME (shared: hero + steps carousel) =====
            All metrics are % of the frame box so one rule scales from the
            140px mobile hero to the 212px carousel slide with no overrides.
@@ -1160,6 +1210,10 @@
             @supports (left: 1cqw) {
                 .hero-art img { right: auto; left: max(100cqw - 100cqh * 1239 / 1269, 42cqw); }
             }
+            /* The film runs edge to edge under the shade, so the smoke is
+               not needed (and its picture is never fetched). */
+            .hero-visual.has-film::before { content: none; }
+            .hero-film { background-image: url(/img/hero-film-poster-1600.webp); }
         }
 
         /* ── the page head ───────────────────────────────────────────────────
@@ -2821,12 +2875,28 @@
          files and never both, as it would if the picture were real markup the
          preload scanner could reach first. Without JavaScript the <noscript>
          renders as it is: the storm picture. */
+      /* The home hero in the storm season (its <noscript> carries data-film)
+         is a film: two storm clips crossfading behind her, cut out of the
+         same picture (hero-girl-*, same 1239 x 1269, so every crop holds).
+         The empty <video>s are filled by the script at the end of the page;
+         until a clip plays, and where it never plays (Low Power Mode,
+         reduced motion, Save-Data), its first frame stands there as a still
+         (.hero-film's background). The wildfire season keeps its picture. */
       window.gobagSeasonArt = function () {
         var ns = document.currentScript.previousElementSibling;
         var html = ns.textContent;
+        var film = !fire && ns.hasAttribute('data-film');
         if (fire) html = html.replace(/hero-storm-/g, 'hero-gobag-');
+        if (film) html = '<div class="hero-film" aria-hidden="true">' +
+            '<video muted playsinline disablepictureinpicture preload="none"></video>' +
+            '<video muted playsinline disablepictureinpicture preload="none"></video></div>' +
+            html.replace(/hero-storm-(\d+)\.jpg/g, 'hero-girl-$1.png').replace(/hero-storm-/g, 'hero-girl-');
         ns.insertAdjacentHTML('beforebegin', html);
         var img = ns.previousElementSibling.querySelector('img');
+        if (film) {
+          ns.parentNode.classList.add('has-film');
+          if (img && img.hasAttribute('data-alt-film')) img.alt = img.getAttribute('data-alt-film');
+        }
         if (fire && img && img.hasAttribute('data-alt-fire')) img.alt = img.getAttribute('data-alt-fire');
       };
     })(document.documentElement);
@@ -3864,6 +3934,83 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
   window.addEventListener('resize', function () {
     if (window.innerWidth > 1000) close(false);
   }, { passive: true });
+})();
+</script>
+<!-- The storm film behind the hero (see gobagSeasonArt and .hero-film).
+     Two clips, one after the other, each fading in over the last one's final
+     1.6 s, round and round. The second clip is only fetched once the first
+     plays. A phone gets the 960px files, a computer the 1600px ones. Nothing
+     plays under reduced motion or Save-Data, and a play() the browser refuses
+     (iOS Low Power Mode) leaves the still frame. Off screen or in a hidden
+     tab the film pauses. -->
+<script>
+(function () {
+  var film = document.querySelector('.hero-film');
+  if (!film) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (navigator.connection && navigator.connection.saveData) return;
+  var FADE = 1.6;
+  var w = window.matchMedia('(max-width: 900px)').matches ? 960 : 1600;
+  var v = film.querySelectorAll('video');
+  var src = ['/img/hero-film-1-' + w + '.mp4', '/img/hero-film-2-' + w + '.mp4'];
+  var cur = 0, next = -1, seen = true, timer = 0;
+
+  function play(el) {
+    el.muted = true;
+    var p = el.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+  function load(i) {
+    if (!v[i].getAttribute('src')) { v[i].preload = 'auto'; v[i].src = src[i]; }
+  }
+  // Hand over to the other clip: it starts from the top, above the current
+  // one, and fades in; when the fade is done the old one hides and rests.
+  function handOver() {
+    var n = 1 - cur, old = v[cur];
+    next = n;
+    load(n);
+    v[n].currentTime = 0;
+    play(v[n]);
+    v[n].classList.add('top', 'on');
+    old.classList.remove('top');
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      old.classList.remove('on');
+      old.pause();
+      cur = n; next = -1;
+    }, FADE * 1000 + 100);
+  }
+  [0, 1].forEach(function (i) {
+    v[i].addEventListener('playing', function () {
+      if (i === 0 && !v[0].classList.contains('on')) { v[0].classList.add('on', 'top'); load(1); }
+    });
+    v[i].addEventListener('timeupdate', function () {
+      if (i !== cur || next !== -1 || !v[i].duration) return;
+      if (v[i].currentTime >= v[i].duration - FADE - 0.1) handOver();
+    });
+    // If a hand-over never came (the other clip failed), go round on this one.
+    v[i].addEventListener('ended', function () {
+      if (i === cur && next === -1) { v[i].currentTime = 0; play(v[i]); }
+    });
+  });
+
+  function resume() {
+    if (!seen || document.hidden) return;
+    play(v[cur]);
+    if (next !== -1) play(v[next]);
+  }
+  function rest() { v[0].pause(); v[1].pause(); }
+  load(0);
+  play(v[0]);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      seen = es[0].isIntersecting;
+      if (seen) resume(); else rest();
+    }).observe(film);
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) rest(); else resume();
+  });
 })();
 </script>
 </body>
