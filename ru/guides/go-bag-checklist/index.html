@@ -478,10 +478,11 @@
             padding: 7px;
             list-style: none;
             border-radius: 17px;
-            background: linear-gradient(180deg, rgba(22,33,61,0.06), rgba(22,33,61,0.022));
-            box-shadow:
-                inset 0 2px 3px rgba(22,33,61,0.10),
-                inset 0 -1px 0 rgba(255,255,255,0.75);
+            /* No tray drawn under the keys any more (user, 2026-12-20): its
+               white bottom rim read as a line under the menu on the hero.
+               The keys stand on the bar by themselves. */
+            background: none;
+            box-shadow: none;
             perspective: 900px;
             transform-style: preserve-3d;
         }
@@ -1016,7 +1017,9 @@
 
         /* ── the storm film (home hero, storm season; see gobagSeasonArt) ──
            She is cut out of the picture and a storm-sky clip plays behind
-           her. It is graded darker and cooler than shot, and a veil of the
+           her. The clip is cropped above its horizon: the bright strip of
+           sky over the black ground read as a white line flickering across
+           the band. It is graded darker and cooler than shot, and a veil of the
            band's own colour lies over it, so the footage sits back behind
            the drawing instead of competing with it. Until the clip
            plays, its first frame is the background here, so there is never
@@ -1030,7 +1033,7 @@
                whole film stays under her and under the words */
             z-index: 0;
             overflow: hidden;
-            background: var(--hero-ground) url(/img/hero-film-poster-960.webp) 50% 60% / cover no-repeat;
+            background: var(--hero-ground) url(/img/hero-film-poster-1280.webp) 50% 60% / cover no-repeat;
         }
         .hero-film video {
             position: absolute;
@@ -4013,7 +4016,7 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 <!-- The storm film behind the hero (see gobagSeasonArt and .hero-film).
      One clip, the storm sky, round and round: two <video>s play it in turn,
      each starting over and fading in across the last 1.6 s of the other, so
-     the loop has no jump. Both read the same file. A phone gets the 960px
+     the loop has no jump. Both read the same file. A phone gets the 1280px
      file, a computer the 1600px one. Nothing
      plays under reduced motion or Save-Data, and a play() the browser refuses
      (iOS Low Power Mode) leaves the still frame. Off screen or in a hidden
@@ -4025,7 +4028,7 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (navigator.connection && navigator.connection.saveData) return;
   var FADE = 1.6;
-  var w = window.matchMedia('(max-width: 900px)').matches ? 960 : 1600;
+  var w = window.matchMedia('(max-width: 900px)').matches ? 1280 : 1600;
   var v = film.querySelectorAll('video');
   var sky = '/img/hero-film-sky-' + w + '.mp4';
   var src = [sky, sky];
