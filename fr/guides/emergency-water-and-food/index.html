@@ -1062,6 +1062,21 @@
                         mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
             }
         }
+        /* Smaller in the film than in the picture: whole and standing at the
+           foot of the box instead of cropped to fill it, so more of the storm
+           shows above and around her. Held sideways the box is a strip, and
+           the crop through the bag stays. */
+        @media (max-width: 900px) and (orientation: portrait) {
+            /* the side padding takes her to about 70% of the cropped size on
+               a phone; a tablet's box is limited by its height and lands
+               there without it */
+            .hero-visual.has-film .hero-art img {
+                box-sizing: border-box;
+                padding: 0 7.5%;
+                object-fit: contain;
+                object-position: 50% 100%;
+            }
+        }
         @media (prefers-reduced-motion: reduce) {
             .hero-film video { transition: none; }
         }
@@ -1221,6 +1236,12 @@
                not needed (and its picture is never fetched). */
             .hero-visual.has-film::before { content: none; }
             .hero-film { background-image: url(/img/hero-film-poster-1600.webp); }
+            /* In the film she is drawn smaller: 70% of the band's height,
+               standing on its foot, a little in from the right edge. */
+            .hero-visual.has-film .hero-art img { top: auto; bottom: 0; height: 70%; }
+            @supports (left: 1cqw) {
+                .hero-visual.has-film .hero-art img { left: max(100cqw - 70cqh * 1239 / 1269 - 4cqw, 44cqw); }
+            }
         }
 
         /* ── the page head ───────────────────────────────────────────────────
