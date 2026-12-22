@@ -659,28 +659,74 @@
         .lang-option:hover { background: rgba(22,33,61,0.06); }
         .lang-option.active { color: #1c5c39; background: rgba(47,138,82,0.13); font-weight: 600; }
 
-        /* ── burger, also a key ──────────────────────────────────────────── */
+        /* ── burger: the one key that has to be pressed ─────────────────────
+           On a phone it is the only way into the menu, so it is cast deeper
+           than the other keys in the bar: a side wall more than twice as tall,
+           drawn as a stack of shadows that darken towards the base, a domed
+           face, the bars pressed into it, and a long shadow on whatever lies
+           below (the dark hero, mostly). Pressed, it drops the whole height
+           of its wall. */
         .nav-burger {
             display: none;
-            width: 46px;
-            min-width: 46px;
+            width: 48px;
+            min-width: 48px;
             padding: 0;
             flex-direction: column;   /* the shared rule is a row; without this
                                          the three bars sit side by side */
             align-items: center;
             justify-content: center;
             gap: 4px;
+            /* opaque edges: a see-through border over the shadow stack drew a
+               broken light seam along the foot of the face */
+            border-color: #e3d8bf #d6c9aa #c3b391;
+            border-radius: 13px;
+            background:
+                radial-gradient(ellipse 90% 70% at 50% 18%, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 70%),
+                linear-gradient(180deg, #fffdf6 0%, #f1e8d3 62%, #e6dbc0 100%);
+            box-shadow:
+                inset 0 1.5px 0 #fff,
+                inset 0 -1px 0 rgba(120,100,60,0.18),
+                0 1px 0 #d9cdb0,
+                0 2px 0 #d1c4a5,
+                0 3px 0 #c8ba99,
+                0 4px 0 #bfb08d,
+                0 5px 0 #b5a581,
+                0 6px 0 #a99875,
+                0 7px 0 #8f7f5e,
+                0 9px 6px rgba(0,0,0,0.30),
+                0 14px 22px rgba(0,0,0,0.32);
         }
+        .nav-burger::after { opacity: 0.8; height: 48%; }
+        .nav-burger:active {
+            transform: translateY(6px) translateZ(0);
+            box-shadow:
+                inset 0 1.5px 0 rgba(255,255,255,0.8),
+                inset 0 1px 0 rgba(120,100,60,0.18),
+                0 1px 0 #8f7f5e,
+                0 1px 0 #8f7f5e,
+                0 1px 0 #8f7f5e,
+                0 1px 0 #8f7f5e,
+                0 1px 0 #8f7f5e,
+                0 1px 0 #8f7f5e,
+                0 1px 0 #8f7f5e,
+                0 2px 3px rgba(0,0,0,0.30),
+                0 3px 6px rgba(0,0,0,0.20);
+        }
+        .nav-burger:active::after { opacity: 0.45; }
+        /* the bars are pressed into the face: a lit lower edge under each */
         .nav-burger i {
+            position: relative;       /* above the bloom, or the top bar fades */
+            z-index: 1;
             display: block;
-            width: 18px; height: 2px;
+            width: 20px; height: 3px;
             border-radius: 2px;
             background: var(--navy);
+            box-shadow: 0 1px 0 rgba(255,255,255,0.9);
             transition: transform .3s cubic-bezier(.2,.7,.3,1), opacity .2s ease;
         }
-        body.nav-open .nav-burger i:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+        body.nav-open .nav-burger i:nth-child(1) { transform: translateY(7px) rotate(45deg); }
         body.nav-open .nav-burger i:nth-child(2) { opacity: 0; }
-        body.nav-open .nav-burger i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+        body.nav-open .nav-burger i:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
         /* ── mobile: the sky menu ────────────────────────────────────────────
            The sky of the season opens in a circle from the burger and fills
