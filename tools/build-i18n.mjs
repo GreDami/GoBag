@@ -7,16 +7,16 @@
  *   _guides/_layout.html  the <main> every guide is set in, in English
  *   _guides/<lang>/*.html each guide, written whole in its own language
  *   pricing/ faq/ guides/ generated English pages
- *   fr|de|es|it|pt|ru/    generated, overwritten on every run, each with its
- *                         own pricing/, faq/ and guides/
+ *   fr|de|es|it|pt-br|pt|ru/  generated, overwritten on every run, each with
+ *                         its own pricing/, faq/ and guides/
  *   sitemap.xml           regenerated with hreflang alternates
  *
  * Hand-edit index.html and _pages/*.html in English, and the matching strings
- * in i18n/translations.json for the other six, then re-run `npm run build`.
+ * in i18n/translations.json for the other seven, then re-run `npm run build`.
  * The guides are the exception: each language has its own file, see GUIDES.
  * Everything between the <!-- i18n:head --> and <!-- i18n:switcher --> markers
  * is machine-written — including in index.html itself, so English never drifts
- * out of sync with the other six.
+ * out of sync with the other seven.
  */
 import fs from 'fs';
 import path from 'path';
@@ -25,12 +25,19 @@ import { createHash } from 'crypto';
 
 const ORIGIN = 'https://gobag.gredami.com';
 const APP_STORE = 'https://apps.apple.com/app/id6760232332';
-const LANGS = ['en', 'fr', 'de', 'es', 'it', 'pt', 'ru'];
-const LANG_CODES = { en: 'EN', fr: 'FR', de: 'DE', es: 'ES', it: 'IT', pt: 'PT', ru: 'RU' };
+const LANGS = ['en', 'fr', 'de', 'es', 'it', 'pt-br', 'pt', 'ru'];
+const LANG_CODES = { en: 'EN', fr: 'FR', de: 'DE', es: 'ES', it: 'IT', 'pt-br': 'BR', pt: 'PT', ru: 'RU' };
 const LANG_LABELS = {
   en: 'English', fr: 'Français', de: 'Deutsch', es: 'Español',
-  it: 'Italiano', pt: 'Português', ru: 'Русский',
+  it: 'Italiano', 'pt-br': 'Português (Brasil)', pt: 'Português (Portugal)', ru: 'Русский',
 };
+
+/* Portuguese is written twice, for Brazil and for Portugal, and they differ in
+   more than spelling: the emergency numbers, the guides and the currency. A
+   language is its folder and its key everywhere here; its tag is what goes in
+   lang=, hreflang= and the structured data. Portugal keeps the plain pt, so a
+   reader from any other Portuguese-speaking country is sent there. */
+const tagOf = (lang) => (lang === 'pt-br' ? 'pt-BR' : lang);
 
 /* Chrome, not page copy — the same reason LANG_LABELS lives here rather than in
    translations.json. Shown on the root page only, in the visitor's own
@@ -40,12 +47,13 @@ const LANG_OFFER = {
   de: 'Diese Seite auf Deutsch ansehen',
   es: 'Ver esta página en español',
   it: 'Vedi questa pagina in italiano',
+  'pt-br': 'Ver esta página em português',
   pt: 'Ver esta página em português',
   ru: 'Открыть эту страницу на русском',
 };
 const LANG_DISMISS = {
   fr: 'Fermer', de: 'Schließen', es: 'Cerrar',
-  it: 'Chiudi', pt: 'Fechar', ru: 'Закрыть',
+  it: 'Chiudi', 'pt-br': 'Fechar', pt: 'Fechar', ru: 'Закрыть',
 };
 
 const tr = JSON.parse(fs.readFileSync('i18n/translations.json', 'utf8'));
@@ -81,9 +89,16 @@ const fontCss = fs.readFileSync('fonts/fonts.css', 'utf8').trimEnd();
    Its title and meta description are seo.<id>Title and seo.<id>Description,
    like any page's; guide_<id>_title and guide_<id>_desc are the short name and
    the line on its card, in the guides index and under every other guide. The
-   slug is the same in every language, as /fr/pricing/ is. */
+   slug is the same in every language, as /fr/pricing/ is.
+
+   A guide that only makes sense in some places says so: `only` lists the
+   languages it is written in, `not` the ones that go without. Brazil has
+   floods and landslides where the others have snow. Such a page names only
+   its own languages in hreflang and the sitemap, and the switcher leads the
+   rest to their guides index. */
 const GUIDES = [
   { id: 'checklist', slug: 'go-bag-checklist' },
+  { id: 'flood', slug: 'flood-landslide-checklist', only: ['pt-br'] },
   { id: 'kinds', slug: 'go-bag-vs-bug-out-bag' },
   { id: 'start', slug: 'prep-kit-for-beginners' },
   { id: 'storage', slug: 'emergency-water-and-food' },
@@ -91,7 +106,7 @@ const GUIDES = [
   { id: 'upkeep', slug: 'emergency-kit-maintenance' },
   { id: 'dates', slug: 'track-expiration-dates' },
   { id: 'power', slug: 'power-outage-checklist' },
-  { id: 'winter', slug: 'winter-storm-checklist' },
+  { id: 'winter', slug: 'winter-storm-checklist', not: ['pt-br'] },
   { id: 'car', slug: 'car-emergency-kit' },
   { id: 'pets', slug: 'pet-emergency-kit' },
   { id: 'kids', slug: 'go-bag-for-kids' },
@@ -115,6 +130,12 @@ const PAGES = [
 ];
 const HOME = PAGES[0];
 const GUIDES_INDEX = PAGES.find((p) => p.id === 'guides');
+
+/* The languages a page exists in: all of them, unless its guide says otherwise. */
+const has = (page, lang) => !page.guide
+  || ((!page.guide.only || page.guide.only.includes(lang)) && !(page.guide.not || []).includes(lang));
+const langsOf = (page) => LANGS.filter((l) => has(page, l));
+const guidesIn = (lang) => PAGES.filter((p) => p.guide && has(p, lang));
 
 const pathFor = (lang, page = HOME) => (lang === 'en' ? '/' : `/${lang}/`) + page.path;
 const urlFor = (lang, page = HOME) => ORIGIN + pathFor(lang, page);
@@ -180,7 +201,7 @@ function translateBody(html, strings, lang) {
    data-i18n-attr at once.
 
    This exists because everything a screen reader is handed used to be English
-   in all seven builds — a Russian visitor tabbing the carousel heard "Previous"
+   in every build — a Russian visitor tabbing the carousel heard "Previous"
    and "Next". The content pass above cannot reach it: an attribute is not an
    element's content, and the elements concerned are icon-only, so there is no
    content to translate in the first place.
@@ -256,11 +277,12 @@ function renderHead(lang, page) {
   const meta = seoFor(lang, page);
   const ogImage = ogFor(lang, page);
 
-  const alternates = LANGS
-    .map((l) => `    <link rel="alternate" hreflang="${l}" href="${urlFor(l, page)}">`)
-    .join('\n');
+  const alternates = [
+    ...langsOf(page).map((l) => `    <link rel="alternate" hreflang="${tagOf(l)}" href="${urlFor(l, page)}">`),
+    ...(has(page, 'en') ? [`    <link rel="alternate" hreflang="x-default" href="${urlFor('en', page)}">`] : []),
+  ].join('\n');
 
-  const ogAlternates = LANGS.filter((l) => l !== lang)
+  const ogAlternates = langsOf(page).filter((l) => l !== lang)
     .map((l) => `    <meta property="og:locale:alternate" content="${tr[l].seo.locale}">`)
     .join('\n');
 
@@ -269,7 +291,7 @@ function renderHead(lang, page) {
   const faq = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    inLanguage: lang,
+    inLanguage: tagOf(lang),
     mainEntity: FAQ_NUMS.map((i) => ({
       '@type': 'Question',
       name: strings[`faq_q${i}`],
@@ -285,7 +307,7 @@ function renderHead(lang, page) {
     operatingSystem: 'iOS',
     applicationCategory: 'UtilitiesApplication',
     url: self,
-    inLanguage: lang,
+    inLanguage: tagOf(lang),
     downloadUrl: 'https://apps.apple.com/app/id6760232332',
     installUrl: 'https://apps.apple.com/app/id6760232332',
     image: `${ORIGIN}/screenshots/og.jpg`,
@@ -310,7 +332,7 @@ function renderHead(lang, page) {
     name: 'GoBag+',
     alternateName: ['GoBag', 'Go Bag', 'prep kit app'],
     url: self,
-    inLanguage: lang,
+    inLanguage: tagOf(lang),
     publisher: { '@type': 'Organization', name: 'GreDami', url: 'https://gredami.com' },
   };
 
@@ -332,7 +354,7 @@ function renderHead(lang, page) {
     '@type': 'Article',
     headline: meta.title,
     description: meta.description,
-    inLanguage: lang,
+    inLanguage: tagOf(lang),
     url: self,
     mainEntityOfPage: self,
     image: ogImage,
@@ -363,7 +385,7 @@ function renderHead(lang, page) {
   const guideList = page === GUIDES_INDEX && {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    itemListElement: PAGES.filter((p) => p.guide).map((p, i) => ({
+    itemListElement: guidesIn(lang).map((p, i) => ({
       '@type': 'ListItem', position: i + 1, url: urlFor(lang, p), name: strings[p.crumb],
     })),
   };
@@ -381,7 +403,7 @@ function renderHead(lang, page) {
       name: meta.title,
       description: meta.description,
       url: self,
-      inLanguage: lang,
+      inLanguage: tagOf(lang),
       applicationCategory: 'UtilitiesApplication',
       operatingSystem: 'Any',
       browserRequirements: 'Requires JavaScript',
@@ -392,7 +414,7 @@ function renderHead(lang, page) {
     blocks.push({
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      inLanguage: lang,
+      inLanguage: tagOf(lang),
       mainEntity: [1, 2, 3].map((i) => ({
         '@type': 'Question',
         name: strings[`calc_q${i}`],
@@ -405,7 +427,7 @@ function renderHead(lang, page) {
     blocks.push({
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      inLanguage: lang,
+      inLanguage: tagOf(lang),
       mainEntity: guideFaq(page, lang).map(({ q, a }) => ({
         '@type': 'Question',
         name: q,
@@ -415,7 +437,7 @@ function renderHead(lang, page) {
   }
   if (guideList) blocks.push(guideList);
 
-  /* Root only: a visitor whose browser asks for one of the other six is offered
+  /* Root only: a visitor whose browser asks for one of the other seven is offered
      that page. It used to call location.replace() and move them, which meant
      someone who chose an English result in Google could land on /fr/ instead —
      a bait-and-switch against the snippet they clicked, and a redirect Google
@@ -434,7 +456,8 @@ function renderHead(lang, page) {
       var read = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
       var write = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
       if (read('gobag_lang_offer') === 'dismissed') return;
-      var pick = read('gobag_lang') || (navigator.language || '').slice(0, 2).toLowerCase();
+      var asks = (navigator.language || '').toLowerCase();
+      var pick = read('gobag_lang') || (OFFER[asks] ? asks : asks.slice(0, 2));
       var text = OFFER[pick];
       if (!text) return;
 
@@ -443,7 +466,7 @@ function renderHead(lang, page) {
         box.className = 'lang-offer';
         var a = document.createElement('a');
         a.href = '/' + pick + '/';
-        a.setAttribute('hreflang', pick);
+        a.setAttribute('hreflang', pick === 'pt-br' ? 'pt-BR' : pick);
         a.textContent = text;
         a.addEventListener('click', function () { write('gobag_lang', pick); });
         var x = document.createElement('button');
@@ -472,7 +495,6 @@ function renderHead(lang, page) {
 
     <!-- Every language is its own URL; hreflang tells Google which to show where. -->
 ${alternates}
-    <link rel="alternate" hreflang="x-default" href="${urlFor('en', page)}">
 
     <meta name="theme-color" content="#f6f1e6">
     <meta name="robots" content="index, follow">
@@ -532,8 +554,9 @@ function renderSwitcher(lang, page) {
   const label = tr[lang].strings.nav_language;
   const options = LANGS.map((l) => {
     const active = l === lang;
-    return `                <a class="lang-option${active ? ' active' : ''}" href="${pathFor(l, page)}"`
-      + ` hreflang="${l}" onclick="rememberLang('${l}')"${active ? ' aria-current="page"' : ''}>`
+    const there = has(page, l) ? page : GUIDES_INDEX;
+    return `                <a class="lang-option${active ? ' active' : ''}" href="${pathFor(l, there)}"`
+      + ` hreflang="${tagOf(l)}" onclick="rememberLang('${l}')"${active ? ' aria-current="page"' : ''}>`
       + `${LANG_LABELS[l]}</a>`;
   }).join('\n');
 
@@ -756,7 +779,7 @@ function fill(html, name, value, where) {
 const MORE_GUIDES = 6;
 function guideCards(lang, except, heading) {
   const s = tr[lang].strings;
-  const all = PAGES.filter((p) => p.guide);
+  const all = guidesIn(lang);
   const at = all.indexOf(except);
   const shown = at < 0 ? all
     : Array.from({ length: Math.min(MORE_GUIDES, all.length - 1) }, (_, i) => all[(at + 1 + i) % all.length]);
@@ -848,7 +871,7 @@ function guideMain(page, lang) {
     `                    <li><a href="#${id}">${text.replace(/<[^>]+>/g, '').trim()}</a></li>`).join('\n')}\n                </ul>`;
 
   const { modified } = guideDates(page, lang);
-  const shown = new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' })
+  const shown = new Intl.DateTimeFormat(tagOf(lang), { dateStyle: 'long', timeZone: 'UTC' })
     .format(new Date(`${modified}T00:00:00Z`));
   const updated = `<p class="guide-updated">${esc(tr[lang].strings.guide_updated)} `
     + `<time datetime="${modified}">${shown}</time></p>`;
@@ -893,10 +916,12 @@ function pageHash(html) {
 }
 
 for (const page of PAGES) {
-  const checked = checkEnglish(page === HOME ? source : mainFor(page, 'en'), page.id);
-  report.en.push(`${page.id} ${checked} checked`);
+  if (has(page, 'en')) {
+    const checked = checkEnglish(page === HOME ? source : mainFor(page, 'en'), page.id);
+    report.en.push(`${page.id} ${checked} checked`);
+  }
 
-  for (const lang of LANGS) {
+  for (const lang of langsOf(page)) {
     let html = navFor(page === HOME ? source : withMain(source, mainFor(page, lang)), page);
 
     if (lang !== 'en') {
@@ -909,7 +934,7 @@ for (const page of PAGES) {
     html = localizeLinks(html, lang);
     /* The app's screens are shot in each language: /screenshots/en/ is the English set. */
     if (lang !== 'en') html = html.replace(/\/screenshots\/en\//g, `/screenshots/${lang}/`);
-    html = html.replace(/<html lang="[^"]*">/, `<html lang="${lang}">`);
+    html = html.replace(/<html lang="[^"]*">/, `<html lang="${tagOf(lang)}">`);
     html = replaceRegion(html, 'head', renderHead(lang, page));
     html = replaceRegion(html, 'switcher', renderSwitcher(lang, page));
     html = replaceRegion(html, 'fonts', fontCss, 'css');
@@ -925,7 +950,7 @@ for (const page of PAGES) {
 }
 
 /* Every link to a page of this site has to land on one. The guides are
-   forty-two hand-written files, and a link with a typo in it would otherwise
+   well over a hundred hand-written files, and a link with a typo in it would otherwise
    ship as a 404 that nobody sees. */
 const broken = links.filter(([, href]) => !fs.existsSync(
   path.join('.', decodeURI(href), href.endsWith('/') ? 'index.html' : '')));
@@ -953,11 +978,12 @@ function lastmodFor(page, lang) {
   else if (seen.hash !== hash) lastmodLog[url] = { hash, date: TODAY };
   return lastmodLog[url].date;
 }
-const altFor = (page) => LANGS
-  .map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${urlFor(l, page)}"/>`)
-  .join('\n') + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${urlFor('en', page)}"/>`;
+const altFor = (page) => [
+  ...langsOf(page).map((l) => `    <xhtml:link rel="alternate" hreflang="${tagOf(l)}" href="${urlFor(l, page)}"/>`),
+  ...(has(page, 'en') ? [`    <xhtml:link rel="alternate" hreflang="x-default" href="${urlFor('en', page)}"/>`] : []),
+].join('\n');
 
-const entries = PAGES.flatMap((page) => LANGS.map((l) => `  <url>
+const entries = PAGES.flatMap((page) => langsOf(page).map((l) => `  <url>
     <loc>${urlFor(l, page)}</loc>
 ${altFor(page)}
     <lastmod>${lastmodFor(page, l)}</lastmod>
@@ -987,7 +1013,7 @@ ${entries}
 {
   const en = tr.en;
   const line = (page, title, desc) => `- [${title}](${urlFor('en', page)}): ${desc}`;
-  const guides = PAGES.filter((p) => p.guide)
+  const guides = guidesIn('en')
     .map((p) => line(p, en.seo[`${p.id}Title`], en.seo[`${p.id}Description`]));
   const facts = FAQ_NUMS.map((i) => `- **${en.strings[`faq_q${i}`]}** ${en.strings[`faq_a${i}`]}`);
   const others = LANGS.filter((l) => l !== 'en')
@@ -996,7 +1022,7 @@ ${entries}
 
 > GoBag+ is an iPhone and iPad app for emergency preparedness: it builds a go bag (bug-out bag, 72-hour kit) in nine categories, tracks a home reserve of water, food and medicine sized to the household, warns before items expire, keeps emergency contacts one tap away offline and stores document copies in a Face ID vault. Made by GreDami. Download: ${APP_STORE}
 
-The site also publishes free, sourced guides to emergency preparedness — checklists and how-tos based on official guidance (Ready.gov, the American Red Cross, Germany's BBK and other national civil-protection agencies) — in seven languages.
+The site also publishes free, sourced guides to emergency preparedness — checklists and how-tos based on official guidance (Ready.gov, the American Red Cross, Germany's BBK, Brazil's Defesa Civil and other national civil-protection agencies) — in eight languages, with Portuguese written separately for Portugal and for Brazil.
 
 ## App
 
@@ -1050,7 +1076,7 @@ fs.writeFileSync(priv, privHtml);
 
 console.log(LANGS.map((l) => `${l}: ${report[l].join(' · ')}`).join('\n'));
 console.log(`fonts: ${(fontCss.match(/@font-face/g) || []).length} faces inlined into ${written + 1} pages`);
-console.log(`sitemap.xml: ${PAGES.length * LANGS.length + 1} URLs`);
+console.log(`sitemap.xml: ${PAGES.reduce((n, p) => n + langsOf(p).length, 1)} URLs`);
 if (ogMissing.size) console.log(`og pictures missing, site picture used instead: ${[...ogMissing].join(', ')} (npm run assets)`);
 if (pdfMissing.size) console.log(`checklist PDFs missing, no download link: ${[...pdfMissing].join(', ')} (npm run assets)`);
 if (pdfStale.size) console.log(`checklist PDFs older than their guide: ${[...pdfStale].join(', ')} (npm run assets)`);

@@ -19,7 +19,8 @@
  *   npm i --no-save playwright && npx playwright install chromium
  *   npm run build && npm run assets && npm run build
  *
- * ONLY=<slug> redoes one page in every language. PDF=0 or OG=0 skips a kind.
+ * ONLY=<slug> redoes one page in every language, LANG_ONLY=<lang> every page in
+ * one language. PDF=0 or OG=0 skips a kind.
  */
 import fs from 'fs';
 import http from 'http';
@@ -28,9 +29,12 @@ import crypto from 'crypto';
 
 const { chromium } = await import(process.env.PLAYWRIGHT ?? 'playwright');
 
-const LANGS = ['en', 'fr', 'de', 'es', 'it', 'pt', 'ru'];
+const LANGS = ['en', 'fr', 'de', 'es', 'it', 'pt-br', 'pt', 'ru'];
 const prefix = (lang) => (lang === 'en' ? '' : `${lang}/`);
-const guides = fs.readdirSync('_guides/en').filter((f) => f.endsWith('.html')).map((f) => f.slice(0, -5));
+/* Not every guide is written in every language (see `only` and `not` in
+   build-i18n.mjs): a guide is drawn in the languages that have its file. */
+const guides = [...new Set(LANGS.flatMap((l) => fs.readdirSync(`_guides/${l}`))
+  .filter((f) => f.endsWith('.html')).map((f) => f.slice(0, -5)))];
 const pages = [
   ...guides.map((slug) => ({ slug, dir: `guides/${slug}`, src: (l) => `_guides/${l}/${slug}.html` })),
   { slug: 'supply-calculator', dir: 'supply-calculator', src: null },
@@ -113,6 +117,8 @@ let pdf = 0;
 
 for (const p of pages) {
   for (const lang of LANGS) {
+    if (process.env.LANG_ONLY && lang !== process.env.LANG_ONLY) continue;
+    if (p.src && !fs.existsSync(p.src(lang))) continue;
     const built = path.join(prefix(lang), p.dir, 'index.html');
     const html = fs.readFileSync(built, 'utf8');
 

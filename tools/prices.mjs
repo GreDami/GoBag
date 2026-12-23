@@ -37,6 +37,7 @@ const STORES = {
   de: { country: 'de', sign: '€', year: 'GoBag+ Jährlich', once: 'Lebenslang' },
   es: { country: 'es', sign: '€', year: 'GoBag+ Anual', once: 'De por vida' },
   it: { country: 'it', sign: '€', year: 'GoBag+ Annuale', once: 'A vita' },
+  'pt-br': { country: 'br', sign: 'R$', year: 'GoBag+ Anual', once: 'Vitalício' },
   pt: { country: 'pt', sign: '€', year: 'GoBag+ Anual', once: 'Vitalício' },
   ru: { country: 'fr', sign: '€', year: 'GoBag+ Annuel', once: 'À vie' },
 };
@@ -48,6 +49,7 @@ const PAYBACK = {
   de: [(n) => `Rechnet sich nach gut ${n} Jahren`, (n) => `Rechnet sich in unter ${n} Jahren`],
   es: [(n) => `Se amortiza en poco más de ${n} años`, (n) => `Se amortiza en menos de ${n} años`],
   it: [(n) => `Si ripaga in poco più di ${n} anni`, (n) => `Si ripaga in meno di ${n} anni`],
+  'pt-br': [(n) => `Se paga em pouco mais de ${n} anos`, (n) => `Se paga em menos de ${n} anos`],
   pt: [(n) => `Paga-se em pouco mais de ${n} anos`, (n) => `Paga-se em menos de ${n} anos`],
   ru: [
     (n) => `Окупается чуть больше чем за ${n} ${n < 5 ? 'года' : 'лет'}`,
@@ -89,7 +91,7 @@ function priceOf(list, name, store) {
   if (found.length !== 1) {
     throw new Error(`${where}: expected one price for "${name}", the page has ${JSON.stringify(list)}`);
   }
-  const m = found[0].match(/^(\$?)(\d+)[.,](\d\d) ?(€?)$/);
+  const m = found[0].match(/^((?:R?\$)?) ?(\d+)[.,](\d\d) ?(€?)$/);
   if (!m || (m[1] || m[4]) !== store.sign) {
     throw new Error(`${where}: "${name}" costs "${found[0]}", expected a price in ${store.sign}`);
   }

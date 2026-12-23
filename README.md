@@ -4,15 +4,15 @@ Static site for <https://gobag.gredami.com>, served from GitHub Pages.
 
 ## Pages and languages
 
-Home, pricing, FAQ, the supply calculator and the guides — an index and sixteen articles — in seven
-languages. Each language is its
+Home, pricing, FAQ, the supply calculator and the guides — an index and sixteen articles — in eight
+languages, Brazil's Portuguese (`pt-br`) and Portugal's (`pt`) apart. Each language is its
 own URL, with the copy already in the HTML — no runtime translation. That is
-what lets Google index and rank all seven separately; before, all seven shared
+what lets Google index and rank them all separately; before, they shared
 one URL and only English was ever indexed.
 
 ```
 /            /pricing/        /faq/          /guides/      /guides/<slug>/      en
-/fr/         /fr/pricing/     /fr/faq/       /fr/guides/   /fr/guides/<slug>/   … and de es it pt ru
+/fr/         /fr/pricing/     /fr/faq/       /fr/guides/   /fr/guides/<slug>/   … and de es it pt-br pt ru
 ```
 
 You edit, by hand, in English:
@@ -24,7 +24,7 @@ You edit, by hand, in English:
   style, the bar or a script exists once and reaches every page. The
   underscore keeps these sources off the published site.
 
-Everything else — `pricing/`, `faq/`, `guides/` and the six language directories — is
+Everything else — `pricing/`, `faq/`, `guides/` and the seven language directories — is
 generated and overwritten on every build. Never edit it.
 
 Links between pages are written in English form (`/pricing/`, `/#features`,
@@ -36,7 +36,7 @@ elsewhere; the key for the page being shown is lit and gets
 ## Changing copy
 
 1. Edit the English text in `index.html` or `_pages/*.html`.
-2. Edit the matching key in `i18n/translations.json` — for the other six, and
+2. Edit the matching key in `i18n/translations.json` — for the other seven, and
    for English too: the English block feeds the titles and the structured
    data, so the build fails if it says something different from the page.
    Elements are paired to keys by their `data-i18n` / `data-i18n-html`
@@ -208,7 +208,8 @@ questions.
 
 It reads the built pages and needs Playwright with Chromium (not a
 dependency): `npm run build && npm run assets && npm run build`. After
-editing a guide, redo its files with `ONLY=<slug> npm run assets`. Until a
+editing a guide, redo its files with `ONLY=<slug> npm run assets`; a whole
+language with `LANG_ONLY=pt-br npm run assets`. Until a
 page has its picture, it falls back to `screenshots/og.jpg` and the build says
 so.
 
@@ -216,9 +217,21 @@ Titles and meta descriptions are `seo.<id>Title` / `seo.<id>Description` in
 `i18n/translations.json`, as for any page; `guide_<id>_title` and
 `guide_<id>_desc` are the card in the guides index and under every other
 guide. To add a guide, add `{ id, slug }` to `GUIDES` in
-`tools/build-i18n.mjs`, write `_guides/<lang>/<slug>.html` for all seven
+`tools/build-i18n.mjs`, write `_guides/<lang>/<slug>.html` for all eight
 languages, add those four strings to every language, and build. The slug is
 the same in every language, as `/fr/pricing/` is.
+
+A guide that only makes sense in some countries takes `only: ['pt-br']` or
+`not: ['pt-br']` in `GUIDES`: Brazil has floods and landslides
+(`flood-landslide-checklist`) where the others have the winter storm. The build
+then leaves it out of the other languages' index, cards, `hreflang` and
+sitemap, and the language switcher on it leads to their guides index.
+
+The directory is `pt-br`, while `<html lang>`, `hreflang` and dates say
+`pt-BR` (`tagOf` in the build). `/pt/` keeps plain `pt`, for Portugal and the
+countries that write as it does. The Brazilian guides are written for Brazil
+(Defesa Civil, 190/192/193/199, Brazilian sources), not translated: a change in
+the English ones is carried over by hand.
 
 ## Adding a page
 

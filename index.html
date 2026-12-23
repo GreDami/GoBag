@@ -10,12 +10,13 @@
     (function () {
       var p = location.pathname;
       if (p !== '/' && p !== '/index.html') return;
-      var OFFER = {"fr":"Voir cette page en français","de":"Diese Seite auf Deutsch ansehen","es":"Ver esta página en español","it":"Vedi questa pagina in italiano","pt":"Ver esta página em português","ru":"Открыть эту страницу на русском"};
-      var DISMISS = {"fr":"Fermer","de":"Schließen","es":"Cerrar","it":"Chiudi","pt":"Fechar","ru":"Закрыть"};
+      var OFFER = {"fr":"Voir cette page en français","de":"Diese Seite auf Deutsch ansehen","es":"Ver esta página en español","it":"Vedi questa pagina in italiano","pt-br":"Ver esta página em português","pt":"Ver esta página em português","ru":"Открыть эту страницу на русском"};
+      var DISMISS = {"fr":"Fermer","de":"Schließen","es":"Cerrar","it":"Chiudi","pt-br":"Fechar","pt":"Fechar","ru":"Закрыть"};
       var read = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
       var write = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
       if (read('gobag_lang_offer') === 'dismissed') return;
-      var pick = read('gobag_lang') || (navigator.language || '').slice(0, 2).toLowerCase();
+      var asks = (navigator.language || '').toLowerCase();
+      var pick = read('gobag_lang') || (OFFER[asks] ? asks : asks.slice(0, 2));
       var text = OFFER[pick];
       if (!text) return;
 
@@ -24,7 +25,7 @@
         box.className = 'lang-offer';
         var a = document.createElement('a');
         a.href = '/' + pick + '/';
-        a.setAttribute('hreflang', pick);
+        a.setAttribute('hreflang', pick === 'pt-br' ? 'pt-BR' : pick);
         a.textContent = text;
         a.addEventListener('click', function () { write('gobag_lang', pick); });
         var x = document.createElement('button');
@@ -55,6 +56,7 @@
     <link rel="alternate" hreflang="de" href="https://gobag.gredami.com/de/">
     <link rel="alternate" hreflang="es" href="https://gobag.gredami.com/es/">
     <link rel="alternate" hreflang="it" href="https://gobag.gredami.com/it/">
+    <link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/">
     <link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/">
     <link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/">
     <link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/">
@@ -93,6 +95,7 @@
     <meta property="og:locale:alternate" content="de_DE">
     <meta property="og:locale:alternate" content="es_ES">
     <meta property="og:locale:alternate" content="it_IT">
+    <meta property="og:locale:alternate" content="pt_BR">
     <meta property="og:locale:alternate" content="pt_PT">
     <meta property="og:locale:alternate" content="ru_RU">
     <meta property="og:image" content="https://gobag.gredami.com/screenshots/og.jpg">
@@ -1984,6 +1987,14 @@
             .compare th, .compare td { padding: 12px 8px; }
             .compare thead th { font-size: 0.74rem; }
             .compare tbody th { padding-left: 14px; }
+            /* The card clips: columns of a set width, long words broken at a
+               syllable, so the last plan stays in view in every language. */
+            .compare { table-layout: fixed; }
+            .compare th, .compare td { padding-left: 4px; padding-right: 4px; -webkit-hyphens: auto; hyphens: auto; overflow-wrap: break-word; }
+            .compare thead th { width: 21%; font-size: 0.7rem; }
+            .compare thead th:first-child { width: 32%; }
+            .compare thead th:nth-child(2) { width: 26%; }
+            .compare tbody th { padding-left: 12px; }
         }
         .billing-list { max-width: 760px; margin: 28px auto 0; }
         /* the way on from the end of a page's own questions */
@@ -3060,7 +3071,8 @@
                 <a class="lang-option" href="/de/" hreflang="de" onclick="rememberLang('de')">Deutsch</a>
                 <a class="lang-option" href="/es/" hreflang="es" onclick="rememberLang('es')">Español</a>
                 <a class="lang-option" href="/it/" hreflang="it" onclick="rememberLang('it')">Italiano</a>
-                <a class="lang-option" href="/pt/" hreflang="pt" onclick="rememberLang('pt')">Português</a>
+                <a class="lang-option" href="/pt-br/" hreflang="pt-BR" onclick="rememberLang('pt-br')">Português (Brasil)</a>
+                <a class="lang-option" href="/pt/" hreflang="pt" onclick="rememberLang('pt')">Português (Portugal)</a>
                 <a class="lang-option" href="/ru/" hreflang="ru" onclick="rememberLang('ru')">Русский</a>
             </div>
         </div>
@@ -3446,7 +3458,7 @@
             <li><b data-i18n="about_f2_t">No tracking</b><span data-i18n="about_f2">No analytics, no ads, no tracking. Your data stays on your device and in your own iCloud.</span></li>
             <li><b data-i18n="about_f3_t">The whole family</b><span data-i18n="about_f3">Apple Family Sharing covers up to 6 people on one subscription, in sync on iPhone and iPad.</span></li>
             <li><b data-i18n="about_f4_t">Scan instead of typing</b><span data-i18n="about_f4">Scan a label to fill in the name and expiry date, or a barcode to update the count.</span></li>
-            <li><b data-i18n="about_f5_t">Seven languages</b><span data-i18n="about_f5">English, French, German, Spanish, Italian, Portuguese and Russian.</span></li>
+            <li><b data-i18n="about_f5_t">Eight languages</b><span data-i18n="about_f5">English, French, German, Spanish, Italian, Russian, and Portuguese for Portugal and for Brazil.</span></li>
             <li><b data-i18n="about_f6_t">Free guides</b><span data-i18n-html="about_f6">Printable <a href="/guides/">checklists</a> for every kind of emergency, and a <a href="/supply-calculator/">supply calculator</a> for your household.</span></li>
         </ul>
     </div>
@@ -3661,13 +3673,17 @@ const US_TIMEZONE = /^(America\/(New_York|Detroit|Chicago|Denver|Boise|Phoenix|L
    omitted rather than guessed at. */
 const EURO_TIMEZONE = /^(Europe\/(Amsterdam|Andorra|Athens|Berlin|Bratislava|Brussels|Dublin|Helsinki|Lisbon|Ljubljana|Luxembourg|Madrid|Malta|Mariehamn|Monaco|Nicosia|Paris|Podgorica|Riga|Rome|San_Marino|Tallinn|Vatican|Vienna|Vilnius|Zagreb)|Atlantic\/(Azores|Canary|Madeira))$/;
 
+/* Brazil has its own page in reais, so its price is exact on Brazilian time. */
+const BRAZIL_TIMEZONE = /^America\/(Araguaina|Bahia|Belem|Boa_Vista|Campo_Grande|Cuiaba|Eirunepe|Fortaleza|Maceio|Manaus|Noronha|Porto_Velho|Recife|Rio_Branco|Santarem|Sao_Paulo)$/;
+
 function timeZone() {
   try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }
   catch (e) { return ''; }
 }
 
 /* Is the price printed on this page the one the visitor will actually be
-   charged? English quotes USD, so only the US; the euro languages quote €, so
+   charged? English quotes USD, so only the US; Brazil's page quotes reais, so
+   only Brazil; the euro languages quote €, so
    only the euro area. Russian quotes € too: a Russian speaker in the euro area
    is charged that figure, so it drops the hedge there; anywhere else (roubles,
    tenge…) the € figure is a reference and keeps it.
@@ -3680,6 +3696,7 @@ function timeZone() {
 function priceIsExact(lang) {
   const tz = timeZone();
   if (lang === 'en') return US_TIMEZONE.test(tz);
+  if (lang === 'pt-BR') return BRAZIL_TIMEZONE.test(tz);
   return EURO_TIMEZONE.test(tz);
 }
 

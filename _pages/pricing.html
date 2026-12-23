@@ -324,8 +324,8 @@
   var box = document.getElementById('pp');
   if (!box) return;
   var lang = document.documentElement.lang || 'en';
-  /* The Portuguese pages are written for Portugal: "0,52 €", not Brazil's
-     "€ 0,52". */
+  /* Plain pt is Portugal here: "0,52 €", not the "€ 0,52" a browser gives
+     for pt alone. Brazil's page is pt-BR and says so itself. */
   if (lang === 'pt') lang = 'pt-PT';
   var range = document.getElementById('ppCount');
   var price = { year: parseFloat(box.getAttribute('data-year')), once: parseFloat(box.getAttribute('data-once')) };
