@@ -111,7 +111,7 @@
   "mainEntityOfPage": "https://gobag.gredami.com/es/guides/family-emergency-plan/",
   "image": "https://gobag.gredami.com/img/og/es/family-emergency-plan.jpg",
   "datePublished": "2026-11-13",
-  "dateModified": "2026-11-13",
+  "dateModified": "2026-12-23",
   "articleSection": "Guías",
   "isPartOf": {
     "@type": "WebSite",
@@ -1504,19 +1504,21 @@
             margin-bottom: 44px;
         }
 
-        /* KEY FEATURES — a bento of five cards of different sizes. The app's
+        /* KEY FEATURES — a bento of six cards of different sizes. The app's
            own screens stand where the icons were: the big card holds the top
            of the Go Bag screen in a phone, Alerts and the Vault hold a slice of
            their screens. Every picture is the page's language (the build
            points /screenshots/es/ at the page's own folder). Vault is the dark
-           card, Family Sharing the green one. */
+           card, Family Sharing the green one, and I'm OK holds the button itself,
+           drawn as the app draws it, with the message it writes. */
         .kf-bento {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             grid-template-areas:
                 "main main alerts"
                 "main main sync"
-                "vault family family";
+                "vault ok ok"
+                "family family family";
             gap: 18px;
             margin-top: 40px;
         }
@@ -1627,6 +1629,53 @@
             filter: drop-shadow(0 6px 14px rgba(0,0,0,0.25));
         }
 
+        /* I'm OK: the app's round key in its socket, and the text it opens. The
+           key goes down when the card is hovered. */
+        .kf-ok {
+            grid-area: ok;
+            flex-direction: row;
+            align-items: center;
+            gap: 36px;
+            background:
+                radial-gradient(70% 110% at 0% 50%, rgba(52,199,89,0.16), transparent 65%),
+                var(--card);
+        }
+        .kf-ok .kf-text { flex: 1; min-width: 0; }
+        .kf-ok h3 { font-family: var(--display); font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 900; line-height: 1; letter-spacing: -0.2px; margin-bottom: 12px; }
+        .kf-ok .kf-ok-siri { margin-top: 12px; font-weight: 600; color: var(--green-ink); }
+        .kf-ok-art { flex: 0 0 210px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+        .kf-ok-btn {
+            position: relative;
+            width: 132px; height: 132px;
+            border-radius: 50%;
+            background: linear-gradient(#c9c9c6, #ececea);
+            box-shadow: inset 0 3px 7px rgba(22,33,61,0.28), 0 1px 0 #fff;
+        }
+        .kf-ok-btn i {
+            position: absolute;
+            left: 9px; right: 9px; top: 1px; height: 114px;
+            border-radius: 50%;
+            display: grid; place-items: center;
+            color: #fff;
+            background:
+                radial-gradient(42% 28% at 36% 20%, rgba(255,255,255,0.5), transparent 100%),
+                linear-gradient(#45d168, #2aa84a);
+            box-shadow: 0 3px 0 #218a3c, 0 6px 0 #1d7a35, 0 9px 0 #196c2e, 0 12px 0 #155c27, 0 16px 12px rgba(0,0,0,0.28);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+        .kf-ok:hover .kf-ok-btn i { transform: translateY(8px); box-shadow: 0 1px 0 #218a3c, 0 2px 0 #1d7a35, 0 3px 0 #196c2e, 0 4px 0 #155c27, 0 6px 6px rgba(0,0,0,0.28); }
+        .kf-ok-btn svg { width: 62px; height: 62px; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.25)); }
+        .kf-ok-msg {
+            position: relative;
+            padding: 10px 15px;
+            border-radius: 19px 19px 5px 19px;
+            background: var(--blue);
+            color: #fff;
+            font-size: 0.92rem;
+            line-height: 1.4;
+            box-shadow: 0 10px 22px -12px rgba(22,33,61,0.5);
+        }
+
         /* The big words of the Sync card: the two devices it keeps level. */
         .kf-big {
             font-family: var(--display);
@@ -1663,6 +1712,7 @@
                 grid-template-areas:
                     "main main"
                     "alerts sync"
+                    "ok ok"
                     "vault family";
             }
             .kf-sync { justify-content: center; }
@@ -1670,13 +1720,15 @@
             .kf-family::after { top: auto; bottom: 34px; left: 32px; right: auto; transform: none; }
         }
         @media (max-width: 680px) {
-            .kf-bento { grid-template-columns: minmax(0, 1fr); grid-template-areas: "main" "alerts" "sync" "vault" "family"; gap: 14px; }
+            .kf-bento { grid-template-columns: minmax(0, 1fr); grid-template-areas: "main" "alerts" "sync" "vault" "ok" "family"; gap: 14px; }
             .kf { padding: 28px 22px; border-radius: 24px; }
             .kf-main { padding-bottom: 0; }
             .kf-main { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
             .kf-main .kf-phone { grid-column: 1; grid-row: auto; }
             .kf-main .kf-text { padding-bottom: 0; }
             .kf-ring { display: none; }
+            .kf-ok { flex-direction: column; align-items: flex-start; gap: 26px; }
+            .kf-ok-art { flex: none; align-self: center; max-width: 260px; }
             .kf-phone { width: min(280px, 80%); aspect-ratio: 660 / 760; margin: 26px auto 0; border-width: 7px; border-radius: 38px 38px 0 0; }
             .kf-family { padding-bottom: 92px; }
             .kf-family::after { left: 22px; bottom: 28px; }
@@ -3187,7 +3239,7 @@
             <p class="page-head-label"><a href="/es/guides/" data-i18n="guides_label">Guías</a></p>
             <h1>Plan familiar <span>de emergencia</span></h1>
 <p class="page-head-lead">Las preguntas que hay que resolver juntos, anotadas en una página: cómo os enteraréis, dónde os encontraréis, a quién llamaréis y cómo saldréis de casa.</p>
-            <p class="guide-updated">Actualizado el <time datetime="2026-11-13">13 de noviembre de 2026</time></p>
+            <p class="guide-updated">Actualizado el <time datetime="2026-12-23">23 de diciembre de 2026</time></p>
         </div>
     </div>
 </section>
@@ -3254,7 +3306,7 @@
 </ul>
 
 <h2 id="contact">Por qué un contacto fuera de la zona</h2>
-<p>Tras una catástrofe, las líneas locales suelen saturarse mientras las llamadas y los mensajes a otra región todavía pasan. Elegid a un familiar o un amigo que viva lejos, y que cada miembro de la familia le llame o le escriba para decir dónde está. La Cruz Roja estadounidense aconseja que todos lleven los teléfonos de emergencia por escrito además de en el móvil, y que el colegio y la guardería también los tengan. Un mensaje suele llegar cuando una llamada no entra.</p>
+<p>Tras una catástrofe, las líneas locales suelen saturarse mientras las llamadas y los mensajes a otra región todavía pasan. Elegid a un familiar o un amigo que viva lejos, y que cada miembro de la familia le llame o le escriba para decir dónde está. La Cruz Roja estadounidense aconseja que todos lleven los teléfonos de emergencia por escrito además de en el móvil, y que el colegio y la guardería también los tengan. Un mensaje suele llegar cuando una llamada no entra. Una guía breve explica <a href="/es/guides/tell-family-you-are-safe/">qué escribir en ese mensaje</a>.</p>
 
 <h2 id="needs">Pensad en todos los de casa</h2>
 <p>Ready.gov pide adaptar el plan a vuestro hogar: la edad de cada uno, las necesidades médicas y los aparatos, la discapacidad, la dieta, los idiomas que habláis, las mascotas y los perros de asistencia, y quienes suelen estar fuera, como estudiantes o personas que viajan por trabajo. Cada uno de estos puntos cambia quién hace qué y qué va en las mochilas. Hay guías para preparar la mochila de los <a href="/es/guides/go-bag-for-kids/">niños</a> y el kit de las <a href="/es/guides/pet-emergency-kit/">mascotas</a>.</p>
@@ -3268,7 +3320,7 @@
 </ul>
 <p>Guardad una copia del plan en cada mochila, en la nevera y en cada móvil. Actualizadlo cuando alguien cambie de colegio o de trabajo, se mude o cambie de número.</p>
 <div class="guide-note is-app">
-    <p><strong>En GoBag+</strong>, tus contactos de emergencia están a un toque con el botón SOS, incluso sin conexión, ordenados en familia, médicos y autoridades. Guarda el plan escrito y tus documentos en la caja fuerte protegida con Face ID y, con Premium, comparte las mochilas y la reserva con tu familia a través de iCloud.</p>
+    <p><strong>En GoBag+</strong>, tus contactos de emergencia están a un toque con el botón SOS, incluso sin conexión, ordenados en familia, médicos y autoridades. El botón «Estoy bien» prepara un mensaje para tu familia. Guarda el plan escrito y tus documentos en la caja fuerte protegida con Face ID y, con Premium, comparte las mochilas y la reserva con tu familia a través de iCloud.</p>
     <a class="guide-note-cta" href="https://apps.apple.com/app/id6760232332" target="_blank" rel="noopener">Prueba GoBag+ gratis 30 días <span aria-hidden="true">→</span></a>
 </div>
 
@@ -3299,6 +3351,11 @@
     <div class="container">
         <h2 class="section-title" data-i18n="guides_more">Más guías</h2>
         <ul class="guide-cards">
+        <li><a class="guide-card" href="/es/guides/tell-family-you-are-safe/">
+            <h3>Cómo avisar a tu familia de que estás a salvo</h3>
+            <p>Por qué un mensaje llega cuando una llamada falla, qué escribir y a quién enviarlo.</p>
+            <span class="guide-card-go" aria-hidden="true">→</span>
+        </a></li>
         <li><a class="guide-card" href="/es/guides/go-bag-hacks/">
             <h3>Trucos para la mochila de emergencia</h3>
             <p>Veinte trucos para una mochila más ligera, más seca, más barata y más rápida de coger.</p>
@@ -3322,11 +3379,6 @@
         <li><a class="guide-card" href="/es/guides/prep-kit-for-beginners/">
             <h3>Kit de emergencia para principiantes</h3>
             <p>Por dónde empezar: seis pasos, desde conocer tus riesgos hasta un kit que siempre esté listo.</p>
-            <span class="guide-card-go" aria-hidden="true">→</span>
-        </a></li>
-        <li><a class="guide-card" href="/es/guides/emergency-water-and-food/">
-            <h3>Reservas de agua y comida</h3>
-            <p>Cuánta agua y comida guardar en casa, por persona y día, y qué dura más.</p>
             <span class="guide-card-go" aria-hidden="true">→</span>
         </a></li>
     </ul>

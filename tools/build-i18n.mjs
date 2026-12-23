@@ -112,6 +112,7 @@ const GUIDES = [
   { id: 'kids', slug: 'go-bag-for-kids' },
   { id: 'firstaid', slug: 'first-aid-kit-checklist' },
   { id: 'plan', slug: 'family-emergency-plan' },
+  { id: 'safe', slug: 'tell-family-you-are-safe' },
   { id: 'hacks', slug: 'go-bag-hacks' },
   { id: 'app', slug: 'gobag-app-guide' },
 ];

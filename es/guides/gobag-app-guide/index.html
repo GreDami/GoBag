@@ -111,7 +111,7 @@
   "mainEntityOfPage": "https://gobag.gredami.com/es/guides/gobag-app-guide/",
   "image": "https://gobag.gredami.com/img/og/es/gobag-app-guide.jpg",
   "datePublished": "2026-11-13",
-  "dateModified": "2026-12-11",
+  "dateModified": "2026-12-23",
   "articleSection": "Guías",
   "isPartOf": {
     "@type": "WebSite",
@@ -1507,19 +1507,21 @@
             margin-bottom: 44px;
         }
 
-        /* KEY FEATURES — a bento of five cards of different sizes. The app's
+        /* KEY FEATURES — a bento of six cards of different sizes. The app's
            own screens stand where the icons were: the big card holds the top
            of the Go Bag screen in a phone, Alerts and the Vault hold a slice of
            their screens. Every picture is the page's language (the build
            points /screenshots/es/ at the page's own folder). Vault is the dark
-           card, Family Sharing the green one. */
+           card, Family Sharing the green one, and I'm OK holds the button itself,
+           drawn as the app draws it, with the message it writes. */
         .kf-bento {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             grid-template-areas:
                 "main main alerts"
                 "main main sync"
-                "vault family family";
+                "vault ok ok"
+                "family family family";
             gap: 18px;
             margin-top: 40px;
         }
@@ -1630,6 +1632,53 @@
             filter: drop-shadow(0 6px 14px rgba(0,0,0,0.25));
         }
 
+        /* I'm OK: the app's round key in its socket, and the text it opens. The
+           key goes down when the card is hovered. */
+        .kf-ok {
+            grid-area: ok;
+            flex-direction: row;
+            align-items: center;
+            gap: 36px;
+            background:
+                radial-gradient(70% 110% at 0% 50%, rgba(52,199,89,0.16), transparent 65%),
+                var(--card);
+        }
+        .kf-ok .kf-text { flex: 1; min-width: 0; }
+        .kf-ok h3 { font-family: var(--display); font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 900; line-height: 1; letter-spacing: -0.2px; margin-bottom: 12px; }
+        .kf-ok .kf-ok-siri { margin-top: 12px; font-weight: 600; color: var(--green-ink); }
+        .kf-ok-art { flex: 0 0 210px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+        .kf-ok-btn {
+            position: relative;
+            width: 132px; height: 132px;
+            border-radius: 50%;
+            background: linear-gradient(#c9c9c6, #ececea);
+            box-shadow: inset 0 3px 7px rgba(22,33,61,0.28), 0 1px 0 #fff;
+        }
+        .kf-ok-btn i {
+            position: absolute;
+            left: 9px; right: 9px; top: 1px; height: 114px;
+            border-radius: 50%;
+            display: grid; place-items: center;
+            color: #fff;
+            background:
+                radial-gradient(42% 28% at 36% 20%, rgba(255,255,255,0.5), transparent 100%),
+                linear-gradient(#45d168, #2aa84a);
+            box-shadow: 0 3px 0 #218a3c, 0 6px 0 #1d7a35, 0 9px 0 #196c2e, 0 12px 0 #155c27, 0 16px 12px rgba(0,0,0,0.28);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+        .kf-ok:hover .kf-ok-btn i { transform: translateY(8px); box-shadow: 0 1px 0 #218a3c, 0 2px 0 #1d7a35, 0 3px 0 #196c2e, 0 4px 0 #155c27, 0 6px 6px rgba(0,0,0,0.28); }
+        .kf-ok-btn svg { width: 62px; height: 62px; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.25)); }
+        .kf-ok-msg {
+            position: relative;
+            padding: 10px 15px;
+            border-radius: 19px 19px 5px 19px;
+            background: var(--blue);
+            color: #fff;
+            font-size: 0.92rem;
+            line-height: 1.4;
+            box-shadow: 0 10px 22px -12px rgba(22,33,61,0.5);
+        }
+
         /* The big words of the Sync card: the two devices it keeps level. */
         .kf-big {
             font-family: var(--display);
@@ -1666,6 +1715,7 @@
                 grid-template-areas:
                     "main main"
                     "alerts sync"
+                    "ok ok"
                     "vault family";
             }
             .kf-sync { justify-content: center; }
@@ -1673,13 +1723,15 @@
             .kf-family::after { top: auto; bottom: 34px; left: 32px; right: auto; transform: none; }
         }
         @media (max-width: 680px) {
-            .kf-bento { grid-template-columns: minmax(0, 1fr); grid-template-areas: "main" "alerts" "sync" "vault" "family"; gap: 14px; }
+            .kf-bento { grid-template-columns: minmax(0, 1fr); grid-template-areas: "main" "alerts" "sync" "vault" "ok" "family"; gap: 14px; }
             .kf { padding: 28px 22px; border-radius: 24px; }
             .kf-main { padding-bottom: 0; }
             .kf-main { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
             .kf-main .kf-phone { grid-column: 1; grid-row: auto; }
             .kf-main .kf-text { padding-bottom: 0; }
             .kf-ring { display: none; }
+            .kf-ok { flex-direction: column; align-items: flex-start; gap: 26px; }
+            .kf-ok-art { flex: none; align-self: center; max-width: 260px; }
             .kf-phone { width: min(280px, 80%); aspect-ratio: 660 / 760; margin: 26px auto 0; border-width: 7px; border-radius: 38px 38px 0 0; }
             .kf-family { padding-bottom: 92px; }
             .kf-family::after { left: 22px; bottom: 28px; }
@@ -3190,7 +3242,7 @@
             <p class="page-head-label"><a href="/es/guides/" data-i18n="guides_label">Guías</a></p>
             <h1>Cómo usar <span>GoBag+</span></h1>
 <p class="page-head-lead">Prepara tu mochila de emergencia, tu reserva en casa, tus contactos de emergencia y tu caja fuerte de documentos en unos diez minutos, pantalla a pantalla.</p>
-            <p class="guide-updated">Actualizado el <time datetime="2026-12-11">11 de diciembre de 2026</time></p>
+            <p class="guide-updated">Actualizado el <time datetime="2026-12-23">23 de diciembre de 2026</time></p>
         </div>
     </div>
 </section>
@@ -3233,55 +3285,56 @@
 <h2 id="start">1. Descárgala y empieza tu mes gratis</h2>
 <p>GoBag+ se descarga gratis en el App Store para iPhone y iPad. El primer mes también es gratis: todas las funciones, sin tarjeta y sin nada que cancelar. Al abrirla llegas a la pantalla de inicio, con cuatro botones: la mochila, el botón SOS, la caja fuerte de documentos y la reserva en casa.</p>
 <figure class="guide-shot">
-    <img src="/screenshots/8.webp" alt="La pantalla de inicio de GoBag+ con cuatro botones: mochila, SOS, caja fuerte de documentos y reserva en casa" width="660" height="1435" loading="lazy" decoding="async">
+    <img src="/screenshots/es/home.webp" alt="La pantalla de inicio de GoBag+ con cuatro botones: mochila, SOS, caja fuerte de documentos y reserva en casa" width="660" height="1434" loading="lazy" decoding="async">
     <figcaption>La pantalla de inicio: mochila, SOS, caja fuerte y reserva en casa.</figcaption>
 </figure>
 
 <h2 id="go-bag">2. Prepara tu mochila</h2>
 <p>Toca la mochila. Ya viene ordenada en nueve categorías: documentos, agua y comida, ropa, salud e higiene, herramientas y equipo, electrónica, dinero, personal y familia, y varios. Abre una categoría, marca lo que ya está guardado y añade lo que falta; el anillo de cada categoría, y el grande de arriba, muestran lo completa que está la mochila. Si algo no encaja en ninguna categoría, crea una propia.</p>
 <figure class="guide-shot">
-    <img src="/screenshots/1.webp" alt="Una mochila en GoBag+ completa al 75 %, 41 de 54 artículos, en nueve categorías" width="660" height="1435" loading="lazy" decoding="async">
-    <figcaption>Una mochila al 75 %: cada anillo muestra cómo va su categoría.</figcaption>
+    <img src="/screenshots/es/gobag.webp" alt="Una mochila en GoBag+ completa al 77 %, 48 de 62 artículos, en nueve categorías y una propia" width="660" height="1434" loading="lazy" decoding="async">
+    <figcaption>Una mochila al 77 %: cada anillo muestra cómo va su categoría.</figcaption>
 </figure>
 <p>Con Premium puedes tener hasta seis mochilas, una por persona o por coche. ¿No sabes qué meter? La <a href="/es/guides/go-bag-checklist/">lista de la mochila de emergencia</a> lo repasa categoría por categoría.</p>
 
 <h2 id="home-reserve">3. Configura la reserva en casa</h2>
 <p>Toca la casa. La app te pregunta primero para cuántas personas preparas las provisiones; los mínimos recomendados siguen ese número y cambian si cambia tu hogar. La reserva está ordenada en agua y comida, salud e higiene, electrónica, limpieza, combustible y energía, herramientas y equipo, y otros.</p>
 <figure class="guide-shot">
-    <img src="/screenshots/6.webp" alt="La configuración de la reserva en casa de GoBag+, que pregunta para cuántas personas la preparas" width="660" height="1435" loading="lazy" decoding="async">
+    <img src="/screenshots/es/people.webp" alt="La configuración de la reserva en casa de GoBag+, que pregunta para cuántas personas la preparas" width="660" height="1434" loading="lazy" decoding="async">
     <figcaption>Dile a la app para cuántas personas te preparas.</figcaption>
 </figure>
 <p>Anota lo que tienes: la pantalla muestra lo abastecida que está la reserva, qué escasea y qué artículos aún no tienen un mínimo. La <a href="/es/guides/emergency-water-and-food/">guía de reservas de agua y comida</a> explica cuánto necesita un hogar.</p>
 <figure class="guide-shot">
-    <img src="/screenshots/2.webp" alt="La reserva en casa de GoBag+ al 28 % para dos personas, con 2 artículos escasos" width="660" height="1435" loading="lazy" decoding="async">
-    <figcaption>Una reserva para dos personas, con dos artículos escasos.</figcaption>
+    <img src="/screenshots/es/reserve.webp" alt="La reserva en casa de GoBag+ al 97 % para cuatro personas, con un anillo por categoría" width="660" height="1434" loading="lazy" decoding="async">
+    <figcaption>Una reserva para cuatro personas, con un anillo por categoría.</figcaption>
 </figure>
 
 <h2 id="expiry">4. Añade fechas de caducidad y activa los avisos</h2>
 <p>Pon la fecha de caducidad al agua, la comida, las medicinas y las pilas al añadirlas. La mochila marcará lo caducado y lo que está a punto de caducar y, con Premium, recibirás una notificación antes de que algo caduque o baje de su mínimo: la <a href="/es/guides/emergency-kit-maintenance/">revisión semestral</a> te llevará minutos en vez de una tarde.</p>
 <figure class="guide-shot">
-    <img src="/screenshots/3.webp" alt="GoBag+ en iPad y iPhone, con artículos caducados y a punto de caducar marcados en la mochila" width="660" height="1428" loading="lazy" decoding="async">
-    <figcaption>Lo caducado y lo que está a punto de caducar aparece marcado, en iPhone y en iPad.</figcaption>
+    <img src="/screenshots/es/expiry.webp" alt="La categoría Agua y comida de una mochila en GoBag+, con una fecha bajo cada artículo y las más próximas en color" width="660" height="1434" loading="lazy" decoding="async">
+    <figcaption>Cada artículo muestra su fecha; lo que está a punto de caducar resalta en color.</figcaption>
 </figure>
 
 <h2 id="sos">5. Añade tus contactos de emergencia</h2>
 <p>Toca SOS y añade a las personas a las que llamarías: familia, médico, autoridades y otros, cada uno en su grupo. Quedan a un toque, incluso sin conexión. Después de la prueba, incluso sin suscripción, puedes seguir viéndolos y llamándolos.</p>
+<p>Arriba, el botón verde «Estoy bien» abre un mensaje ya escrito para tus contactos de «Familia»: solo tienes que tocar Enviar. La guía <a href="/es/guides/tell-family-you-are-safe/">Cómo avisar a tu familia de que estás a salvo</a> explica qué añadir.</p>
 <figure class="guide-shot">
-    <img src="/screenshots/4.webp" alt="Contactos de emergencia en GoBag+ agrupados en familia, médico, autoridades y otros" width="660" height="1435" loading="lazy" decoding="async">
-    <figcaption>Los contactos de emergencia, agrupados y a un toque.</figcaption>
+    <img src="/screenshots/es/contacts.webp" alt="Los contactos de emergencia de GoBag+ con el botón verde «Estoy bien» encima de los grupos Familia, Médico y Autoridad" width="660" height="1434" loading="lazy" decoding="async">
+    <figcaption>Los contactos de emergencia, agrupados y a un toque, con el botón «Estoy bien» arriba.</figcaption>
 </figure>
 
 <h2 id="vault">6. Guarda tus documentos en la caja fuerte</h2>
-<p>Toca el documento con el candado, después el botón más, y añade fotos o PDF de tus pasaportes, DNI y tarjetas del seguro. La caja fuerte solo se abre con Face ID y los archivos se quedan en tu dispositivo; cuando se sincronizan, viajan por el iCloud cifrado de Apple. La <a href="/es/guides/emergency-documents/">guía de documentos importantes</a> explica qué merece la pena copiar.</p>
+<p>Toca el botón gris con la manivela de caja fuerte, después el botón más, y añade fotos o PDF de tus pasaportes, DNI y tarjetas del seguro. La caja fuerte solo se abre con Face ID y los archivos se quedan en tu dispositivo; cuando se sincronizan, viajan por el iCloud cifrado de Apple. La <a href="/es/guides/emergency-documents/">guía de documentos importantes</a> explica qué merece la pena copiar.</p>
 <figure class="guide-shot">
-    <img src="/screenshots/5.webp" alt="La caja fuerte de documentos de GoBag+ con un pasaporte y un documento de identidad" width="660" height="1435" loading="lazy" decoding="async">
+    <img src="/screenshots/es/vault.webp" alt="La caja fuerte de documentos de GoBag+, ordenada en documentos personales, salud y casa" width="660" height="1434" loading="lazy" decoding="async">
     <figcaption>La caja fuerte solo se abre con Face ID.</figcaption>
 </figure>
 
 <h2 id="widget">7. Añade el widget</h2>
 <p>Con Premium, el widget de la pantalla de inicio muestra juntos el nivel de tu mochila y el de tu reserva, así que ves lo preparado que estás cada vez que desbloqueas el móvil. Mantén pulsada la pantalla de inicio, toca el botón de añadir y elige GoBag+.</p>
 <figure class="guide-shot">
-    <img src="/screenshots/7.webp" alt="El widget de GoBag+ con una mochila al 75 % y una reserva al 28 %" width="660" height="1435" loading="lazy" decoding="async">
+    <img src="/screenshots/widget.webp" alt="El widget de GoBag+ con una mochila al 75 % y una reserva al 28 %" width="660" height="1435" loading="lazy" decoding="async">
     <figcaption>El widget: mochila y reserva de un vistazo.</figcaption>
 </figure>
 

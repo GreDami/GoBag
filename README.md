@@ -4,7 +4,7 @@ Static site for <https://gobag.gredami.com>, served from GitHub Pages.
 
 ## Pages and languages
 
-Home, pricing, FAQ, the supply calculator and the guides — an index and sixteen articles — in eight
+Home, pricing, FAQ, the supply calculator and the guides — an index and seventeen articles — in eight
 languages, Brazil's Portuguese (`pt-br`) and Portugal's (`pt`) apart. Each language is its
 own URL, with the copy already in the HTML — no runtime translation. That is
 what lets Google index and rank them all separately; before, they shared
