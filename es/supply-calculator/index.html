@@ -20,6 +20,7 @@
     <link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/supply-calculator/">
     <link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/supply-calculator/">
     <link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/supply-calculator/">
+    <link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/supply-calculator/">
     <link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/supply-calculator/">
 
     <meta name="theme-color" content="#f6f1e6">
@@ -59,6 +60,7 @@
     <meta property="og:locale:alternate" content="pt_BR">
     <meta property="og:locale:alternate" content="pt_PT">
     <meta property="og:locale:alternate" content="ru_RU">
+    <meta property="og:locale:alternate" content="ja_JP">
     <meta property="og:image" content="https://gobag.gredami.com/img/og/es/supply-calculator.jpg">
     <meta property="og:image:secure_url" content="https://gobag.gredami.com/img/og/es/supply-calculator.jpg">
     <meta property="og:image:type" content="image/jpeg">
@@ -3115,6 +3117,7 @@
                 <a class="lang-option" href="/pt-br/supply-calculator/" hreflang="pt-BR" onclick="rememberLang('pt-br')">Português (Brasil)</a>
                 <a class="lang-option" href="/pt/supply-calculator/" hreflang="pt" onclick="rememberLang('pt')">Português (Portugal)</a>
                 <a class="lang-option" href="/ru/supply-calculator/" hreflang="ru" onclick="rememberLang('ru')">Русский</a>
+                <a class="lang-option" href="/ja/supply-calculator/" hreflang="ja" onclick="rememberLang('ja')">日本語</a>
             </div>
         </div>
 <!-- i18n:switcher:end -->
@@ -3170,7 +3173,12 @@
      JavaScript the page shows the figures for its default household (two
      adults, two weeks), which the markup already holds. Units that take a
      plural (days) carry their forms in data-forms, one per plural category
-     of the language, separated by |. -->
+     of the language, separated by |.
+
+     Japan counts differently: 3 litres of water a day per person for drinking
+     and cooking together, in 2-litre bottles, and portable toilets and gas
+     canisters on the list. Those parts are marked data-only="ja" and cut from
+     the other pages by the build; data-not="ja" is the reverse. -->
 
 <!-- PAGE HEAD -->
 <section class="page-head">
@@ -3280,11 +3288,11 @@
                     <div><dt data-i18n="calc_powerbanks">Baterías externas cargadas, una por móvil</dt><dd><output id="outBanks">2</output></dd></div>
                     <div><dt data-i18n="calc_radio">Radio de pilas o de manivela</dt><dd>1</dd></div>
                     <div><dt data-i18n="calc_firstaid">Botiquín de primeros auxilios</dt><dd>1</dd></div>
-                    <div><dt data-i18n="calc_medicine">Medicamentos, para cada persona que los toma</dt><dd><output id="outMeds">14</output> <span class="calc-plural" data-forms="día|días" data-i18n-attr="data-forms:calc_days_forms">days</span></dd></div>
-                    <div><dt data-i18n="calc_hygiene">Productos de higiene, papel higiénico y bolsas de basura</dt><dd><output id="outHygiene">14</output> <span class="calc-plural" data-forms="día|días" data-i18n-attr="data-forms:calc_days_forms">days</span></dd></div>
-                    <div id="rowBaby" hidden><dt data-i18n="calc_formula">Leche de fórmula o potitos</dt><dd><output id="outFormula">14</output> <span class="calc-plural" data-forms="día|días" data-i18n-attr="data-forms:calc_days_forms">days</span></dd></div>
+                    <div><dt data-i18n="calc_medicine">Medicamentos, para cada persona que los toma</dt><dd><output id="outMeds">14</output> <span class="calc-plural" data-forms="día|días" data-i18n-attr="data-forms:calc_days_forms">días</span></dd></div>
+                    <div><dt data-i18n="calc_hygiene">Productos de higiene, papel higiénico y bolsas de basura</dt><dd><output id="outHygiene">14</output> <span class="calc-plural" data-forms="día|días" data-i18n-attr="data-forms:calc_days_forms">días</span></dd></div>
+                    <div id="rowBaby" hidden><dt data-i18n="calc_formula">Leche de fórmula o potitos</dt><dd><output id="outFormula">14</output> <span class="calc-plural" data-forms="día|días" data-i18n-attr="data-forms:calc_days_forms">días</span></dd></div>
                     <div id="rowDiapers" hidden><dt data-i18n="calc_diapers">Pañales, unos 8 al día</dt><dd><output id="outDiapers">0</output></dd></div>
-                    <div id="rowPets" hidden><dt data-i18n="calc_petfood">Comida y medicinas de las mascotas</dt><dd><output id="outPetFood">14</output> <span class="calc-plural" data-forms="día|días" data-i18n-attr="data-forms:calc_days_forms">days</span></dd></div>
+                    <div id="rowPets" hidden><dt data-i18n="calc_petfood">Comida y medicinas de las mascotas</dt><dd><output id="outPetFood">14</output> <span class="calc-plural" data-forms="día|días" data-i18n-attr="data-forms:calc_days_forms">días</span></dd></div>
                 </dl>
                 <div class="calc-app">
                     <p data-i18n="calc_app">En GoBag+ fijas estos objetivos por persona: la app los multiplica por el tamaño de tu hogar, muestra lo que aún falta y, con Premium, te avisa antes de que algo caduque.</p>
@@ -3342,12 +3350,15 @@
 /* The calculator. Rates are the ones the guides use: Ready.gov's gallon
    (3.785 L) per person per day with hygiene, 2 L for drinking and cooking
    alone, 2,000 kcal per adult and 1,400 per child, 8 diapers per baby. The
-   English page leads with gallons; the others with the 2-litre minimum. */
+   English page leads with gallons; the others with the 2-litre minimum.
+   The Japanese page counts as its government does: 3 L a day per person for
+   drinking and cooking, 5 portable toilets a day, 6 gas canisters a week. */
 (function () {
   var form = document.getElementById('calc');
   if (!form) return;
   var lang = document.documentElement.lang || 'en';
   var en = lang === 'en';
+  var ja = lang === 'ja';
   var GAL = 3.785;
   var num = new Intl.NumberFormat(lang);
   var plural = new Intl.PluralRules(lang);
@@ -3364,8 +3375,10 @@
 
   /* Germany's BBK counts ten days, so the German page opens on ten. */
   if (lang === 'de') form.querySelector('input[name="days"][value="10"]').checked = true;
+  /* Japan's government advises a week. */
+  if (ja) form.querySelector('input[name="days"][value="7"]').checked = true;
   /* Only the English page shows gallons, with litres beside them. */
-  if (!en) $('outWaterAltWrap').hidden = true;
+  if ($('outWaterAltWrap')) $('outWaterAltWrap').hidden = !en;
 
   function forms(el, n) {
     var list = (el.getAttribute('data-forms') || '').split('|');
@@ -3387,6 +3400,12 @@
       put('outWater', Math.ceil(people * days + petL / GAL));
       put('outWaterAlt', full);
       put('outWater2', drink);
+    } else if (ja) {
+      var litres = Math.ceil(people * 3 * days + petL);
+      put('outWater', litres);
+      put('outWater2', Math.ceil(litres / 2));
+      put('outToilets', (adults + children) * 5 * days);
+      put('outGas', Math.ceil((adults + children) * 6 * days / 7));
     } else {
       put('outWater', drink);
       put('outWater2', full);
@@ -3547,6 +3566,9 @@ const EURO_TIMEZONE = /^(Europe\/(Amsterdam|Andorra|Athens|Berlin|Bratislava|Bru
 /* Brazil has its own page in reais, so its price is exact on Brazilian time. */
 const BRAZIL_TIMEZONE = /^America\/(Araguaina|Bahia|Belem|Boa_Vista|Campo_Grande|Cuiaba|Eirunepe|Fortaleza|Maceio|Manaus|Noronha|Porto_Velho|Recife|Rio_Branco|Santarem|Sao_Paulo)$/;
 
+/* Japan's page quotes yen. */
+const JAPAN_TIMEZONE = /^(Asia\/Tokyo|Japan)$/;
+
 function timeZone() {
   try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }
   catch (e) { return ''; }
@@ -3554,7 +3576,7 @@ function timeZone() {
 
 /* Is the price printed on this page the one the visitor will actually be
    charged? English quotes USD, so only the US; Brazil's page quotes reais, so
-   only Brazil; the euro languages quote €, so
+   only Brazil; Japan's yen, so only Japan; the euro languages quote €, so
    only the euro area. Russian quotes € too: a Russian speaker in the euro area
    is charged that figure, so it drops the hedge there; anywhere else (roubles,
    tenge…) the € figure is a reference and keeps it.
@@ -3568,6 +3590,7 @@ function priceIsExact(lang) {
   const tz = timeZone();
   if (lang === 'en') return US_TIMEZONE.test(tz);
   if (lang === 'pt-BR') return BRAZIL_TIMEZONE.test(tz);
+  if (lang === 'ja') return JAPAN_TIMEZONE.test(tz);
   return EURO_TIMEZONE.test(tz);
 }
 

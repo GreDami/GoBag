@@ -7,16 +7,16 @@
  *   _guides/_layout.html  the <main> every guide is set in, in English
  *   _guides/<lang>/*.html each guide, written whole in its own language
  *   pricing/ faq/ guides/ generated English pages
- *   fr|de|es|it|pt-br|pt|ru/  generated, overwritten on every run, each with
+ *   fr|de|es|it|pt-br|pt|ru|ja/  generated, overwritten on every run, each with
  *                         its own pricing/, faq/ and guides/
  *   sitemap.xml           regenerated with hreflang alternates
  *
  * Hand-edit index.html and _pages/*.html in English, and the matching strings
- * in i18n/translations.json for the other seven, then re-run `npm run build`.
+ * in i18n/translations.json for the other eight, then re-run `npm run build`.
  * The guides are the exception: each language has its own file, see GUIDES.
  * Everything between the <!-- i18n:head --> and <!-- i18n:switcher --> markers
  * is machine-written — including in index.html itself, so English never drifts
- * out of sync with the other seven.
+ * out of sync with the other eight.
  */
 import fs from 'fs';
 import path from 'path';
@@ -25,11 +25,12 @@ import { createHash } from 'crypto';
 
 const ORIGIN = 'https://gobag.gredami.com';
 const APP_STORE = 'https://apps.apple.com/app/id6760232332';
-const LANGS = ['en', 'fr', 'de', 'es', 'it', 'pt-br', 'pt', 'ru'];
-const LANG_CODES = { en: 'EN', fr: 'FR', de: 'DE', es: 'ES', it: 'IT', 'pt-br': 'BR', pt: 'PT', ru: 'RU' };
+const LANGS = ['en', 'fr', 'de', 'es', 'it', 'pt-br', 'pt', 'ru', 'ja'];
+const LANG_CODES = { en: 'EN', fr: 'FR', de: 'DE', es: 'ES', it: 'IT', 'pt-br': 'BR', pt: 'PT', ru: 'RU', ja: 'JA' };
 const LANG_LABELS = {
   en: 'English', fr: 'Français', de: 'Deutsch', es: 'Español',
   it: 'Italiano', 'pt-br': 'Português (Brasil)', pt: 'Português (Portugal)', ru: 'Русский',
+  ja: '日本語',
 };
 
 /* Portuguese is written twice, for Brazil and for Portugal, and they differ in
@@ -50,10 +51,12 @@ const LANG_OFFER = {
   'pt-br': 'Ver esta página em português',
   pt: 'Ver esta página em português',
   ru: 'Открыть эту страницу на русском',
+  ja: 'このページを日本語で見る',
 };
 const LANG_DISMISS = {
   fr: 'Fermer', de: 'Schließen', es: 'Cerrar',
   it: 'Chiudi', 'pt-br': 'Fechar', pt: 'Fechar', ru: 'Закрыть',
+  ja: '閉じる',
 };
 
 const tr = JSON.parse(fs.readFileSync('i18n/translations.json', 'utf8'));
@@ -61,6 +64,10 @@ const tr = JSON.parse(fs.readFileSync('i18n/translations.json', 'utf8'));
    the origin and none of them costs a round trip. Refresh with
    `node tools/fetch-fonts.mjs`, then rebuild. */
 const fontCss = fs.readFileSync('fonts/fonts.css', 'utf8').trimEnd();
+/* Japanese is set in the fonts the reader's device already has, in smaller
+   headlines with more air between the lines. The rules go into the Japanese
+   pages only. */
+const jaCss = fs.readFileSync('i18n/ja.css', 'utf8').trimEnd();
 /* ── pages ────────────────────────────────────────────────────────────────────
 
    The home page is index.html itself. Every other page is only its <main>,
@@ -93,12 +100,14 @@ const fontCss = fs.readFileSync('fonts/fonts.css', 'utf8').trimEnd();
 
    A guide that only makes sense in some places says so: `only` lists the
    languages it is written in, `not` the ones that go without. Brazil has
-   floods and landslides where the others have snow. Such a page names only
+   floods and landslides where the others have snow, and Japan has both, with
+   typhoons, and earthquakes besides. Such a page names only
    its own languages in hreflang and the sitemap, and the switcher leads the
    rest to their guides index. */
 const GUIDES = [
   { id: 'checklist', slug: 'go-bag-checklist' },
-  { id: 'flood', slug: 'flood-landslide-checklist', only: ['pt-br'] },
+  { id: 'flood', slug: 'flood-landslide-checklist', only: ['pt-br', 'ja'] },
+  { id: 'quake', slug: 'earthquake-preparedness-checklist', only: ['ja'] },
   { id: 'kinds', slug: 'go-bag-vs-bug-out-bag' },
   { id: 'start', slug: 'prep-kit-for-beginners' },
   { id: 'storage', slug: 'emergency-water-and-food' },
@@ -237,6 +246,72 @@ function translateAttrs(html, strings, lang) {
   });
   return { html: out, count: n };
 }
+
+/* ── parts of a page that only some languages have ────────────────────────────
+
+   An element with data-only="ja" is kept on those pages and cut from the
+   others; data-not="ja" is the opposite. For the few places where a country
+   counts differently: the calculator's portable toilets, or its sources. */
+function forLang(html, lang) {
+  const open = /<([a-zA-Z][\w-]*)\b([^>]*?)\s+data-(only|not)="([^"]+)"([^>]*)>/;
+  let m;
+  while ((m = open.exec(html)) !== null) {
+    const [full, tag, before, kind, langs, after] = m;
+    const listed = langs.split(' ').includes(lang);
+    const inner = m.index + full.length;
+    if (listed === (kind === 'only')) {
+      html = `${html.slice(0, m.index)}<${tag}${before}${after}>${html.slice(inner)}`;
+    } else {
+      const end = findClose(html, tag, inner);
+      if (end < 0) throw new Error(`unbalanced <${tag} data-${kind}>`);
+      html = html.slice(0, m.index).replace(/[ \t]*$/, '') + html.slice(end + `</${tag}>`.length).replace(/^\n/, '');
+    }
+  }
+  return html;
+}
+
+/* ── Japanese headlines ───────────────────────────────────────────────────────
+
+   Japanese has no spaces, so a browser breaks a line at any character and a
+   headline ends in half a word. i18n/ja.css allows a break in a heading, and
+   in the short texts listed in JA_SHORT (questions, table cells, form labels
+   and centred lines), only where a <wbr> stands, and this puts one at the start of every phrase: at a
+   word boundary where the script turns from hiragana, which is where the
+   particles are, to kanji, katakana, Latin or a digit, and after punctuation. */
+const jaWords = new Intl.Segmenter('ja', { granularity: 'word' });
+const JA_STARTS = /^[\p{Script=Han}\p{Script=Katakana}A-Za-z0-9「（]/u;
+const JA_ENDS = /[\p{Script=Hiragana}、。：？！」）]$/u;
+/* What belongs to the word before it all the same: お知らせ, 1か月, 過ごし方,
+   持ち出し袋, and words made of two verbs, like 買い切り and 取り戻す. */
+const jaGlued = (before, word) => /(^|[^\p{Script=Hiragana}])[おご]$|\dか$/u.test(before)
+  || /(使い|取り|手回し|洗い|痛み|買い|閉じ|飲み|持ち|立ち|読み|切り|置き|組み|引き)$/.test(before)
+  || (word === '方' && !before.endsWith('の')) || word === '袋';
+/* `before` is the heading's text so far, so that a phrase starting in a
+   <span> of its own gets its break as well. */
+function jaPhrases(text, before) {
+  let out = '';
+  for (const { segment } of jaWords.segment(text)) {
+    const all = before + out;
+    if (all && !jaGlued(all, segment)
+      && (segment.startsWith('（') || (JA_STARTS.test(segment) && JA_ENDS.test(all)))) out += '<wbr>';
+    out += segment;
+  }
+  return out;
+}
+/* i18n/ja.css names the same elements. */
+const JA_SHORT = new RegExp('(<(h[1-3]|summary|t[hd]|dt|label)\\b[^>]*>|'
+  + '<(p|div|li)\\b[^>]*(?:class="[^"]*\\b(?:section-sub|pricing-note|pricing-trial|calc-hint|page-head-lead)\\b[^"]*"|'
+  + 'data-i18n="(?:hero_p|cta_p|step[a-z0-9_]+_p|rev\\d_quote|pp_same_[a-z]+)")[^>]*>)([\\s\\S]*?)(</(?:\\2|\\3)>)', 'g');
+const breakShortTexts = (html) => html.replace(JA_SHORT, (m, open, t1, t2, inner, close) => {
+  let before = '';
+  const body = inner.replace(/<br\s*\/?>|<[^>]+>|[^<]+/g, (part) => {
+    if (part.startsWith('<')) { if (/^<br/.test(part)) before = ''; return part; }
+    const out = jaPhrases(part, before.trimEnd());
+    before += part;
+    return out;
+  });
+  return open + body + close;
+});
 
 /* Index of the closing tag that balances an element opened just before `from`. */
 function findClose(html, tag, from) {
@@ -438,7 +513,7 @@ function renderHead(lang, page) {
   }
   if (guideList) blocks.push(guideList);
 
-  /* Root only: a visitor whose browser asks for one of the other seven is offered
+  /* Root only: a visitor whose browser asks for one of the other eight is offered
      that page. It used to call location.replace() and move them, which meant
      someone who chose an English result in Google could land on /fr/ instead —
      a bait-and-switch against the snippet they clicked, and a redirect Google
@@ -510,9 +585,9 @@ ${alternates}
          image for the same early bandwidth. The crossorigin attribute is
          required even same-origin, or the fetch is made twice. No backticks in
          this comment: it lives inside a JS template literal. -->
-    <link rel="preload" as="font" type="font/woff2" crossorigin
+${lang === 'ja' ? '' : `    <link rel="preload" as="font" type="font/woff2" crossorigin
           href="/fonts/alumni-sans-700-900-${lang === 'ru' ? 'cyrillic' : 'latin'}.woff2">
-    <link rel="preload" as="font" type="font/woff2" crossorigin
+`}    <link rel="preload" as="font" type="font/woff2" crossorigin
           href="/fonts/inter-300-900-${lang === 'ru' ? 'cyrillic' : 'latin'}.woff2">
 
     <!-- Safari on iOS turns this into a native App Store banner above the page,
@@ -918,12 +993,13 @@ function pageHash(html) {
 
 for (const page of PAGES) {
   if (has(page, 'en')) {
-    const checked = checkEnglish(page === HOME ? source : mainFor(page, 'en'), page.id);
+    const checked = checkEnglish(forLang(page === HOME ? source : mainFor(page, 'en'), 'en'), page.id);
     report.en.push(`${page.id} ${checked} checked`);
   }
 
   for (const lang of langsOf(page)) {
     let html = navFor(page === HOME ? source : withMain(source, mainFor(page, lang)), page);
+    if (page !== HOME) html = forLang(html, lang);
 
     if (lang !== 'en') {
       const r = translateBody(html, tr[lang].strings, lang);
@@ -938,7 +1014,10 @@ for (const page of PAGES) {
     html = html.replace(/<html lang="[^"]*">/, `<html lang="${tagOf(lang)}">`);
     html = replaceRegion(html, 'head', renderHead(lang, page));
     html = replaceRegion(html, 'switcher', renderSwitcher(lang, page));
-    html = replaceRegion(html, 'fonts', fontCss, 'css');
+    html = replaceRegion(html, 'fonts', lang === 'ja' ? `${fontCss}\n${jaCss}` : fontCss, 'css');
+    if (lang === 'ja') html = breakShortTexts(html);
+    /* The calculator's script picks the plural; without it, fourteen takes the last form. */
+    html = html.replace(/(<span class="calc-plural" data-forms="(?:[^"]*\|)?([^"|]+)"[^>]*>)days(?=<)/g, '$1$2');
 
     /* English home is index.html itself, written back with its regions. */
     const out = path.join(lang === 'en' ? '.' : lang, page.path, 'index.html');
@@ -1023,7 +1102,7 @@ ${entries}
 
 > GoBag+ is an iPhone and iPad app for emergency preparedness: it builds a go bag (bug-out bag, 72-hour kit) in nine categories, tracks a home reserve of water, food and medicine sized to the household, warns before items expire, keeps emergency contacts one tap away offline and stores document copies in a Face ID vault. Made by GreDami. Download: ${APP_STORE}
 
-The site also publishes free, sourced guides to emergency preparedness — checklists and how-tos based on official guidance (Ready.gov, the American Red Cross, Germany's BBK, Brazil's Defesa Civil and other national civil-protection agencies) — in eight languages, with Portuguese written separately for Portugal and for Brazil.
+The site also publishes free, sourced guides to emergency preparedness — checklists and how-tos based on official guidance (Ready.gov, the American Red Cross, Germany's BBK, Brazil's Defesa Civil, Japan's Cabinet Office and other national civil-protection agencies) — in nine languages, with Portuguese written separately for Portugal and for Brazil.
 
 ## App
 

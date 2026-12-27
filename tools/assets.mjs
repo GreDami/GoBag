@@ -29,7 +29,7 @@ import crypto from 'crypto';
 
 const { chromium } = await import(process.env.PLAYWRIGHT ?? 'playwright');
 
-const LANGS = ['en', 'fr', 'de', 'es', 'it', 'pt-br', 'pt', 'ru'];
+const LANGS = ['en', 'fr', 'de', 'es', 'it', 'pt-br', 'pt', 'ru', 'ja'];
 const prefix = (lang) => (lang === 'en' ? '' : `${lang}/`);
 /* Not every guide is written in every language (see `only` and `not` in
    build-i18n.mjs): a guide is drawn in the languages that have its file. */
@@ -62,14 +62,20 @@ function headOf(html) {
   const h1 = html.match(/<section class="page-head">[\s\S]*?<h1[^>]*>([\s\S]*?)<\/h1>/);
   const label = html.match(/<p class="page-head-label">(?:<a[^>]*>)?([^<]*)/);
   if (!h1) throw new Error('no page-head h1');
-  const clean = h1[1].replace(/<br\s*\/?>/g, ' ').replace(/<(?!\/?span\b)[^>]+>/g, '').trim();
+  const clean = h1[1].replace(/<br\s*\/?>/g, ' ').replace(/<(?!\/?span\b|wbr\b)[^>]+>/g, '').trim();
   return { h1: clean, label: label ? label[1].trim() : '' };
 }
 
-function ogPage({ h1, label }) {
+/* Japanese letters are square and come from the machine's own font; a line
+   breaks only at the <wbr>s the build puts between phrases. */
+const JA_OG = `h1 { font-family: 'Inter', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 78px; line-height: 1.28;
+    letter-spacing: 0; word-break: keep-all; }
+  .copy { gap: 22px; } .label { font-family: 'Hiragino Sans', 'Noto Sans JP', sans-serif; letter-spacing: 2px; }`;
+
+function ogPage({ h1, label }, lang) {
   const text = h1.replace(/<[^>]+>/g, '');
   const size = text.length > 44 ? 74 : text.length > 30 ? 86 : 100;
-  return `<!doctype html><html><head><meta charset="utf-8">
+  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <style>
   * { margin: 0; box-sizing: border-box; }
@@ -90,6 +96,7 @@ function ogPage({ h1, label }) {
     letter-spacing: -0.5px; text-wrap: balance; }
   h1 span { color: #79d9a0; }
   .foot { font-size: 24px; color: rgba(255,255,255,0.78); }
+  ${lang === 'ja' ? JA_OG : ''}
 </style></head><body>
   <div class="photo"></div><div class="shade"></div>
   <div class="copy">
@@ -125,7 +132,7 @@ for (const p of pages) {
     if (process.env.OG !== '0') {
       const out = `img/og/${lang}/${p.slug}.jpg`;
       fs.mkdirSync(path.dirname(out), { recursive: true });
-      await tab.route('**/__og', (r) => r.fulfill({ contentType: 'text/html', body: ogPage(headOf(html)) }));
+      await tab.route('**/__og', (r) => r.fulfill({ contentType: 'text/html', body: ogPage(headOf(html), lang) }));
       await tab.goto(`${origin}/__og`, { waitUntil: 'networkidle' });
       await tab.evaluate(() => document.fonts.ready);
       await tab.screenshot({ path: out, type: 'jpeg', quality: 82 });

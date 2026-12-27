@@ -20,6 +20,7 @@
     <link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/pricing/">
     <link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/pricing/">
     <link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/pricing/">
+    <link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/pricing/">
     <link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/pricing/">
 
     <meta name="theme-color" content="#f6f1e6">
@@ -59,6 +60,7 @@
     <meta property="og:locale:alternate" content="it_IT">
     <meta property="og:locale:alternate" content="pt_PT">
     <meta property="og:locale:alternate" content="ru_RU">
+    <meta property="og:locale:alternate" content="ja_JP">
     <meta property="og:image" content="https://gobag.gredami.com/screenshots/og.jpg">
     <meta property="og:image:secure_url" content="https://gobag.gredami.com/screenshots/og.jpg">
     <meta property="og:image:type" content="image/jpeg">
@@ -3052,6 +3054,7 @@
                 <a class="lang-option active" href="/pt-br/pricing/" hreflang="pt-BR" onclick="rememberLang('pt-br')" aria-current="page">Português (Brasil)</a>
                 <a class="lang-option" href="/pt/pricing/" hreflang="pt" onclick="rememberLang('pt')">Português (Portugal)</a>
                 <a class="lang-option" href="/ru/pricing/" hreflang="ru" onclick="rememberLang('ru')">Русский</a>
+                <a class="lang-option" href="/ja/pricing/" hreflang="ja" onclick="rememberLang('ja')">日本語</a>
             </div>
         </div>
 <!-- i18n:switcher:end -->
@@ -3103,7 +3106,7 @@
 <!-- The pricing page's <main>. tools/build-i18n.mjs drops it into index.html
      in place of the home page's own, so the head, styles, bar, footer and
      scripts are the home page's and are never copied here. English is written
-     out below; the other six languages come from i18n/translations.json by the
+     out below; the other eight languages come from i18n/translations.json by the
      data-i18n keys, exactly as on the home page. -->
 
 <!-- PAGE HEAD -->
@@ -3436,6 +3439,9 @@
   var whole = new Intl.NumberFormat(lang, { style: 'currency', currency: currency, minimumFractionDigits: 0, maximumFractionDigits: 0 });
   /* A round share reads "12 €", not "12,00 €"; anything else keeps its cents. */
   var money = { format: function (v) { return Math.round(v * 100) % 100 ? cents.format(v) : whole.format(v); } };
+  /* The yen has no cents, and Japanese sets its sign full width: "￥3,500" here
+     beside "¥3,500" in the cards above. */
+  if (currency === 'JPY') money.format = function (v) { return whole.format(v).replace('￥', '¥'); };
   var plural = new Intl.PluralRules(lang);
   var forms = box.getAttribute('data-forms').split('|');
   var ladder = document.getElementById('ppLadder');
@@ -3444,7 +3450,7 @@
   function people(n) {
     var cat = plural.select(n);
     var word = forms.length === 3 ? forms[cat === 'one' ? 0 : cat === 'few' ? 1 : 2] : forms[cat === 'one' ? 0 : forms.length - 1];
-    return n + ' ' + word;
+    return n + (lang === 'ja' ? '' : ' ') + word;
   }
   function plan() { return box.querySelector('input[name="ppPlan"]:checked').value; }
   function each(p, n) { return p === 'year' ? price.year / 12 / n : price.once / n; }
@@ -3616,6 +3622,9 @@ const EURO_TIMEZONE = /^(Europe\/(Amsterdam|Andorra|Athens|Berlin|Bratislava|Bru
 /* Brazil has its own page in reais, so its price is exact on Brazilian time. */
 const BRAZIL_TIMEZONE = /^America\/(Araguaina|Bahia|Belem|Boa_Vista|Campo_Grande|Cuiaba|Eirunepe|Fortaleza|Maceio|Manaus|Noronha|Porto_Velho|Recife|Rio_Branco|Santarem|Sao_Paulo)$/;
 
+/* Japan's page quotes yen. */
+const JAPAN_TIMEZONE = /^(Asia\/Tokyo|Japan)$/;
+
 function timeZone() {
   try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }
   catch (e) { return ''; }
@@ -3623,7 +3632,7 @@ function timeZone() {
 
 /* Is the price printed on this page the one the visitor will actually be
    charged? English quotes USD, so only the US; Brazil's page quotes reais, so
-   only Brazil; the euro languages quote €, so
+   only Brazil; Japan's yen, so only Japan; the euro languages quote €, so
    only the euro area. Russian quotes € too: a Russian speaker in the euro area
    is charged that figure, so it drops the hedge there; anywhere else (roubles,
    tenge…) the € figure is a reference and keeps it.
@@ -3637,6 +3646,7 @@ function priceIsExact(lang) {
   const tz = timeZone();
   if (lang === 'en') return US_TIMEZONE.test(tz);
   if (lang === 'pt-BR') return BRAZIL_TIMEZONE.test(tz);
+  if (lang === 'ja') return JAPAN_TIMEZONE.test(tz);
   return EURO_TIMEZONE.test(tz);
 }
 

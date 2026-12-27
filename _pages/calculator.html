@@ -5,7 +5,12 @@
      JavaScript the page shows the figures for its default household (two
      adults, two weeks), which the markup already holds. Units that take a
      plural (days) carry their forms in data-forms, one per plural category
-     of the language, separated by |. -->
+     of the language, separated by |.
+
+     Japan counts differently: 3 litres of water a day per person for drinking
+     and cooking together, in 2-litre bottles, and portable toilets and gas
+     canisters on the list. Those parts are marked data-only="ja" and cut from
+     the other pages by the build; data-not="ja" is the reverse. -->
 
 <!-- PAGE HEAD -->
 <section class="page-head">
@@ -99,10 +104,16 @@
 
             <div class="calc-output" aria-live="polite">
                 <p class="calc-legend" data-i18n="calc_result">What to store</p>
-                <div class="calc-figure">
+                <div class="calc-figure" data-not="ja">
                     <p class="calc-figure-label" data-i18n="calc_water">Water</p>
                     <p class="calc-big"><output id="outWater">28</output> <span class="calc-unit" data-i18n="calc_unit_main">gal</span> <span class="calc-alt" id="outWaterAltWrap">≈ <output id="outWaterAlt">106</output> <span data-i18n="calc_unit_l">L</span></span></p>
                     <p class="calc-note"><span data-i18n="calc_water_note">Minimum for drinking and cooking, at 2 liters a day:</span> <output id="outWater2">56</output> <span data-i18n="calc_unit_l">L</span></p>
+                    <p class="calc-note" id="outPetNote" hidden data-i18n="calc_pet_water">Includes water for your pets.</p>
+                </div>
+                <div class="calc-figure" data-only="ja">
+                    <p class="calc-figure-label" data-i18n="calc_water">Water</p>
+                    <p class="calc-big"><output id="outWater">84</output> <span class="calc-unit" data-i18n="calc_unit_main">L</span></p>
+                    <p class="calc-note"><span data-i18n="calc_water_note">In 2-liter bottles:</span> <output id="outWater2">42</output> <span data-i18n="calc_unit_l">bottles</span></p>
                     <p class="calc-note" id="outPetNote" hidden data-i18n="calc_pet_water">Includes water for your pets.</p>
                 </div>
                 <div class="calc-figure">
@@ -115,6 +126,8 @@
                     <div><dt data-i18n="calc_powerbanks">Charged power banks, one per phone</dt><dd><output id="outBanks">2</output></dd></div>
                     <div><dt data-i18n="calc_radio">Battery or hand-crank radio</dt><dd>1</dd></div>
                     <div><dt data-i18n="calc_firstaid">First aid kit</dt><dd>1</dd></div>
+                    <div data-only="ja"><dt data-i18n="calc_toilets">Portable toilet bags, 5 a day per person</dt><dd><output id="outToilets">140</output></dd></div>
+                    <div data-only="ja"><dt data-i18n="calc_gas">Gas canisters for a camping stove, about 6 a week per person</dt><dd><output id="outGas">24</output></dd></div>
                     <div><dt data-i18n="calc_medicine">Prescription medicine, for each person who takes it</dt><dd><output id="outMeds">14</output> <span class="calc-plural" data-forms="day|days" data-i18n-attr="data-forms:calc_days_forms">days</span></dd></div>
                     <div><dt data-i18n="calc_hygiene">Hygiene supplies, toilet paper and garbage bags</dt><dd><output id="outHygiene">14</output> <span class="calc-plural" data-forms="day|days" data-i18n-attr="data-forms:calc_days_forms">days</span></dd></div>
                     <div id="rowBaby" hidden><dt data-i18n="calc_formula">Formula or baby food</dt><dd><output id="outFormula">14</output> <span class="calc-plural" data-forms="day|days" data-i18n-attr="data-forms:calc_days_forms">days</span></dd></div>
@@ -152,7 +165,12 @@
                 <p data-i18n="calc_a3">Three days in a go bag you can carry. At home, Ready.gov and the American Red Cross advise two weeks, and Germany's BBK ten days.</p>
             </div>
 
-            <ul class="calc-sources">
+            <ul class="calc-sources" data-only="ja">
+                <li><a href="https://www.kantei.go.jp/jp/headline/bousai/sonae.html" target="_blank" rel="noopener">首相官邸：災害が起きる前にできること</a></li>
+                <li><a href="https://www.maff.go.jp/j/zyukyu/foodstock/" target="_blank" rel="noopener">農林水産省：家庭備蓄ポータル</a></li>
+                <li><a href="https://www.meti.go.jp/policy/mono_info_service/mono/jyutaku/toirebichiku.html" target="_blank" rel="noopener">経済産業省：トイレ備蓄 忘れていませんか</a></li>
+            </ul>
+            <ul class="calc-sources" data-not="ja">
                 <li><a href="https://www.ready.gov/water" target="_blank" rel="noopener">Ready.gov: Water</a></li>
                 <li><a href="https://www.redcross.org/get-help/how-to-prepare-for-emergencies/survival-kit-supplies.html" target="_blank" rel="noopener">American Red Cross: Survival Kit Supplies</a></li>
                 <li><a href="https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/So-koennen-Sie-sich-vorbereiten/so-koennen-sie-sich-vorbereiten_node.html" target="_blank" rel="noopener">BBK: So können Sie sich vorbereiten</a></li>
@@ -177,12 +195,15 @@
 /* The calculator. Rates are the ones the guides use: Ready.gov's gallon
    (3.785 L) per person per day with hygiene, 2 L for drinking and cooking
    alone, 2,000 kcal per adult and 1,400 per child, 8 diapers per baby. The
-   English page leads with gallons; the others with the 2-litre minimum. */
+   English page leads with gallons; the others with the 2-litre minimum.
+   The Japanese page counts as its government does: 3 L a day per person for
+   drinking and cooking, 5 portable toilets a day, 6 gas canisters a week. */
 (function () {
   var form = document.getElementById('calc');
   if (!form) return;
   var lang = document.documentElement.lang || 'en';
   var en = lang === 'en';
+  var ja = lang === 'ja';
   var GAL = 3.785;
   var num = new Intl.NumberFormat(lang);
   var plural = new Intl.PluralRules(lang);
@@ -199,8 +220,10 @@
 
   /* Germany's BBK counts ten days, so the German page opens on ten. */
   if (lang === 'de') form.querySelector('input[name="days"][value="10"]').checked = true;
+  /* Japan's government advises a week. */
+  if (ja) form.querySelector('input[name="days"][value="7"]').checked = true;
   /* Only the English page shows gallons, with litres beside them. */
-  if (!en) $('outWaterAltWrap').hidden = true;
+  if ($('outWaterAltWrap')) $('outWaterAltWrap').hidden = !en;
 
   function forms(el, n) {
     var list = (el.getAttribute('data-forms') || '').split('|');
@@ -222,6 +245,12 @@
       put('outWater', Math.ceil(people * days + petL / GAL));
       put('outWaterAlt', full);
       put('outWater2', drink);
+    } else if (ja) {
+      var litres = Math.ceil(people * 3 * days + petL);
+      put('outWater', litres);
+      put('outWater2', Math.ceil(litres / 2));
+      put('outToilets', (adults + children) * 5 * days);
+      put('outGas', Math.ceil((adults + children) * 6 * days / 7));
     } else {
       put('outWater', drink);
       put('outWater2', full);

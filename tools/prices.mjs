@@ -40,6 +40,9 @@ const STORES = {
   'pt-br': { country: 'br', sign: 'R$', year: 'GoBag+ Anual', once: 'Vitalício' },
   pt: { country: 'pt', sign: '€', year: 'GoBag+ Anual', once: 'Vitalício' },
   ru: { country: 'fr', sign: '€', year: 'GoBag+ Annuel', once: 'À vie' },
+  /* Yen has no cents. The names are the English ones until Japanese ones are
+     added in App Store Connect; both are known here so that nothing breaks then. */
+  ja: { country: 'jp', sign: '¥', year: ['GoBag+ Yearly', 'GoBag+ 年額プラン'], once: ['Lifetime', '買い切り'] },
 };
 
 /* How long Lifetime takes to pay for itself: [just over n years, under n years]. */
@@ -55,6 +58,7 @@ const PAYBACK = {
     (n) => `Окупается чуть больше чем за ${n} ${n < 5 ? 'года' : 'лет'}`,
     (n) => `Окупается меньше чем за ${n} ${n < 5 ? 'года' : 'лет'}`,
   ],
+  ja: [(n) => `${n}年あまりで元が取れます`, (n) => `${n}年以内に元が取れます`],
 };
 
 const dry = process.argv.includes('--dry');
@@ -85,11 +89,17 @@ function purchases(html) {
     .map(([, name, price]) => ({ name: name.trim(), price: price.replace(/&nbsp;| | /g, ' ').trim() }));
 }
 
-function priceOf(list, name, store) {
+function priceOf(list, names, store) {
   const where = `App Store ${store.country}`;
-  const found = [...new Set(list.filter((p) => p.name === name).map((p) => p.price))];
+  const name = [names].flat().join('" or "');
+  const found = [...new Set(list.filter((p) => [names].flat().includes(p.name)).map((p) => p.price))];
   if (found.length !== 1) {
     throw new Error(`${where}: expected one price for "${name}", the page has ${JSON.stringify(list)}`);
+  }
+  if (store.sign === '¥') {
+    const yen = found[0].match(/^¥(\d{1,3}(?:,\d{3})*)$/);
+    if (!yen) throw new Error(`${where}: "${name}" costs "${found[0]}", expected a price in ¥`);
+    return yen[1].replace(/,/g, '');
   }
   const m = found[0].match(/^((?:R?\$)?) ?(\d+)[.,](\d\d) ?(€?)$/);
   if (!m || (m[1] || m[4]) !== store.sign) {
@@ -122,6 +132,11 @@ function set(lang, key, value) {
 /* Puts a new figure into a string, keeping the words and the sign around it. */
 function setFigure(lang, key, figure) {
   const old = strings[lang].strings[key];
+  if (STORES[lang].sign === '¥') {
+    if (!/\d[\d,]*/.test(old)) throw new Error(`${lang}.${key}: no price in "${old}"`);
+    set(lang, key, old.replace(/\d[\d,]*/, Math.round(figure).toLocaleString('en-US')));
+    return;
+  }
   if (!/\d+[.,]\d\d/.test(old)) throw new Error(`${lang}.${key}: no price in "${old}"`);
   set(lang, key, old.replace(/\d+[.,]\d\d/, lang === 'en' ? figure : figure.replace('.', ',')));
 }

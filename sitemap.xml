@@ -11,6 +11,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/"/>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -26,6 +27,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/"/>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -41,6 +43,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/"/>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -56,6 +59,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/"/>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -71,6 +75,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/"/>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -86,8 +91,9 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/"/>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -101,6 +107,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/"/>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -116,6 +123,23 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/"/>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://gobag.gredami.com/ja/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gobag.gredami.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gobag.gredami.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gobag.gredami.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gobag.gredami.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gobag.gredami.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/"/>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -131,6 +155,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/pricing/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/pricing/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/pricing/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/pricing/"/>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -146,6 +171,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/pricing/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/pricing/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/pricing/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/pricing/"/>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -161,6 +187,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/pricing/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/pricing/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/pricing/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/pricing/"/>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -176,6 +203,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/pricing/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/pricing/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/pricing/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/pricing/"/>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -191,6 +219,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/pricing/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/pricing/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/pricing/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/pricing/"/>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -206,6 +235,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/pricing/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/pricing/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/pricing/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/pricing/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -221,6 +251,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/pricing/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/pricing/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/pricing/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/pricing/"/>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -236,6 +267,23 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/pricing/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/pricing/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/pricing/"/>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gobag.gredami.com/ja/pricing/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gobag.gredami.com/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gobag.gredami.com/fr/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gobag.gredami.com/de/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gobag.gredami.com/es/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gobag.gredami.com/it/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/pricing/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/pricing/"/>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -251,6 +299,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/faq/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/faq/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/faq/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/faq/"/>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -266,6 +315,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/faq/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/faq/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/faq/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/faq/"/>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -281,6 +331,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/faq/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/faq/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/faq/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/faq/"/>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -296,6 +347,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/faq/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/faq/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/faq/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/faq/"/>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -311,6 +363,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/faq/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/faq/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/faq/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/faq/"/>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -326,6 +379,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/faq/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/faq/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/faq/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/faq/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -341,6 +395,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/faq/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/faq/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/faq/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/faq/"/>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -356,6 +411,23 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/faq/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/faq/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/faq/"/>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gobag.gredami.com/ja/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gobag.gredami.com/faq/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gobag.gredami.com/fr/faq/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gobag.gredami.com/de/faq/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gobag.gredami.com/es/faq/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gobag.gredami.com/it/faq/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/faq/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/faq/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/faq/"/>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -371,6 +443,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -386,6 +459,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -401,6 +475,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -416,6 +491,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -431,6 +507,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -446,6 +523,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -461,6 +539,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -476,8 +555,25 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/"/>
     <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gobag.gredami.com/ja/guides/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gobag.gredami.com/guides/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gobag.gredami.com/fr/guides/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gobag.gredami.com/de/guides/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gobag.gredami.com/es/guides/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gobag.gredami.com/it/guides/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/"/>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -491,6 +587,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/supply-calculator/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/supply-calculator/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/supply-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/supply-calculator/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/supply-calculator/"/>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -506,8 +603,9 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/supply-calculator/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/supply-calculator/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/supply-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/supply-calculator/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/supply-calculator/"/>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -521,8 +619,9 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/supply-calculator/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/supply-calculator/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/supply-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/supply-calculator/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/supply-calculator/"/>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -536,8 +635,9 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/supply-calculator/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/supply-calculator/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/supply-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/supply-calculator/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/supply-calculator/"/>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -551,8 +651,9 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/supply-calculator/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/supply-calculator/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/supply-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/supply-calculator/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/supply-calculator/"/>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -566,8 +667,9 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/supply-calculator/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/supply-calculator/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/supply-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/supply-calculator/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/supply-calculator/"/>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -581,8 +683,9 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/supply-calculator/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/supply-calculator/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/supply-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/supply-calculator/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/supply-calculator/"/>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -596,8 +699,25 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/supply-calculator/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/supply-calculator/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/supply-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/supply-calculator/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/supply-calculator/"/>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gobag.gredami.com/ja/supply-calculator/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gobag.gredami.com/supply-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gobag.gredami.com/fr/supply-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gobag.gredami.com/de/supply-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gobag.gredami.com/es/supply-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gobag.gredami.com/it/supply-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/supply-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/supply-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/supply-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/supply-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/supply-calculator/"/>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -611,6 +731,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/go-bag-checklist/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/go-bag-checklist/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/go-bag-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/go-bag-checklist/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/go-bag-checklist/"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -626,6 +747,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/go-bag-checklist/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/go-bag-checklist/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/go-bag-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/go-bag-checklist/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/go-bag-checklist/"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -641,6 +763,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/go-bag-checklist/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/go-bag-checklist/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/go-bag-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/go-bag-checklist/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/go-bag-checklist/"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -656,6 +779,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/go-bag-checklist/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/go-bag-checklist/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/go-bag-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/go-bag-checklist/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/go-bag-checklist/"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -671,6 +795,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/go-bag-checklist/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/go-bag-checklist/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/go-bag-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/go-bag-checklist/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/go-bag-checklist/"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -686,6 +811,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/go-bag-checklist/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/go-bag-checklist/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/go-bag-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/go-bag-checklist/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/go-bag-checklist/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -701,6 +827,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/go-bag-checklist/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/go-bag-checklist/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/go-bag-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/go-bag-checklist/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/go-bag-checklist/"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -716,15 +843,48 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/go-bag-checklist/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/go-bag-checklist/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/go-bag-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/go-bag-checklist/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/go-bag-checklist/"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://gobag.gredami.com/ja/guides/go-bag-checklist/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gobag.gredami.com/guides/go-bag-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gobag.gredami.com/fr/guides/go-bag-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gobag.gredami.com/de/guides/go-bag-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gobag.gredami.com/es/guides/go-bag-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gobag.gredami.com/it/guides/go-bag-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/go-bag-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/go-bag-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/go-bag-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/go-bag-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/go-bag-checklist/"/>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://gobag.gredami.com/pt-br/guides/flood-landslide-checklist/</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/flood-landslide-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/flood-landslide-checklist/"/>
     <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gobag.gredami.com/ja/guides/flood-landslide-checklist/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/flood-landslide-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/flood-landslide-checklist/"/>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gobag.gredami.com/ja/guides/earthquake-preparedness-checklist/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/earthquake-preparedness-checklist/"/>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -738,6 +898,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/go-bag-vs-bug-out-bag/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/go-bag-vs-bug-out-bag/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/go-bag-vs-bug-out-bag/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/go-bag-vs-bug-out-bag/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/go-bag-vs-bug-out-bag/"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -753,6 +914,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/go-bag-vs-bug-out-bag/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/go-bag-vs-bug-out-bag/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/go-bag-vs-bug-out-bag/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/go-bag-vs-bug-out-bag/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/go-bag-vs-bug-out-bag/"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -768,6 +930,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/go-bag-vs-bug-out-bag/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/go-bag-vs-bug-out-bag/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/go-bag-vs-bug-out-bag/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/go-bag-vs-bug-out-bag/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/go-bag-vs-bug-out-bag/"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -783,6 +946,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/go-bag-vs-bug-out-bag/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/go-bag-vs-bug-out-bag/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/go-bag-vs-bug-out-bag/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/go-bag-vs-bug-out-bag/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/go-bag-vs-bug-out-bag/"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -798,6 +962,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/go-bag-vs-bug-out-bag/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/go-bag-vs-bug-out-bag/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/go-bag-vs-bug-out-bag/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/go-bag-vs-bug-out-bag/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/go-bag-vs-bug-out-bag/"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -813,6 +978,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/go-bag-vs-bug-out-bag/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/go-bag-vs-bug-out-bag/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/go-bag-vs-bug-out-bag/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/go-bag-vs-bug-out-bag/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/go-bag-vs-bug-out-bag/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -828,6 +994,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/go-bag-vs-bug-out-bag/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/go-bag-vs-bug-out-bag/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/go-bag-vs-bug-out-bag/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/go-bag-vs-bug-out-bag/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/go-bag-vs-bug-out-bag/"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -843,8 +1010,25 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/go-bag-vs-bug-out-bag/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/go-bag-vs-bug-out-bag/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/go-bag-vs-bug-out-bag/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/go-bag-vs-bug-out-bag/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/go-bag-vs-bug-out-bag/"/>
     <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gobag.gredami.com/ja/guides/go-bag-vs-bug-out-bag/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gobag.gredami.com/guides/go-bag-vs-bug-out-bag/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gobag.gredami.com/fr/guides/go-bag-vs-bug-out-bag/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gobag.gredami.com/de/guides/go-bag-vs-bug-out-bag/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gobag.gredami.com/es/guides/go-bag-vs-bug-out-bag/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gobag.gredami.com/it/guides/go-bag-vs-bug-out-bag/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/go-bag-vs-bug-out-bag/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/go-bag-vs-bug-out-bag/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/go-bag-vs-bug-out-bag/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/go-bag-vs-bug-out-bag/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/go-bag-vs-bug-out-bag/"/>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -858,6 +1042,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/prep-kit-for-beginners/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/prep-kit-for-beginners/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/prep-kit-for-beginners/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/prep-kit-for-beginners/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/prep-kit-for-beginners/"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -873,6 +1058,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/prep-kit-for-beginners/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/prep-kit-for-beginners/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/prep-kit-for-beginners/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/prep-kit-for-beginners/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/prep-kit-for-beginners/"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -888,6 +1074,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/prep-kit-for-beginners/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/prep-kit-for-beginners/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/prep-kit-for-beginners/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/prep-kit-for-beginners/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/prep-kit-for-beginners/"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -903,6 +1090,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/prep-kit-for-beginners/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/prep-kit-for-beginners/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/prep-kit-for-beginners/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/prep-kit-for-beginners/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/prep-kit-for-beginners/"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -918,6 +1106,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/prep-kit-for-beginners/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/prep-kit-for-beginners/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/prep-kit-for-beginners/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/prep-kit-for-beginners/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/prep-kit-for-beginners/"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -933,6 +1122,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/prep-kit-for-beginners/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/prep-kit-for-beginners/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/prep-kit-for-beginners/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/prep-kit-for-beginners/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/prep-kit-for-beginners/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -948,6 +1138,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/prep-kit-for-beginners/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/prep-kit-for-beginners/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/prep-kit-for-beginners/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/prep-kit-for-beginners/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/prep-kit-for-beginners/"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -963,8 +1154,25 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/prep-kit-for-beginners/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/prep-kit-for-beginners/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/prep-kit-for-beginners/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/prep-kit-for-beginners/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/prep-kit-for-beginners/"/>
     <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gobag.gredami.com/ja/guides/prep-kit-for-beginners/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gobag.gredami.com/guides/prep-kit-for-beginners/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gobag.gredami.com/fr/guides/prep-kit-for-beginners/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gobag.gredami.com/de/guides/prep-kit-for-beginners/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gobag.gredami.com/es/guides/prep-kit-for-beginners/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gobag.gredami.com/it/guides/prep-kit-for-beginners/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/prep-kit-for-beginners/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/prep-kit-for-beginners/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/prep-kit-for-beginners/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/prep-kit-for-beginners/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/prep-kit-for-beginners/"/>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -978,6 +1186,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/emergency-water-and-food/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/emergency-water-and-food/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/emergency-water-and-food/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/emergency-water-and-food/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/emergency-water-and-food/"/>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -993,6 +1202,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/emergency-water-and-food/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/emergency-water-and-food/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/emergency-water-and-food/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/emergency-water-and-food/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/emergency-water-and-food/"/>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -1008,6 +1218,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/emergency-water-and-food/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/emergency-water-and-food/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/emergency-water-and-food/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/emergency-water-and-food/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/emergency-water-and-food/"/>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -1023,6 +1234,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/emergency-water-and-food/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/emergency-water-and-food/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/emergency-water-and-food/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/emergency-water-and-food/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/emergency-water-and-food/"/>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -1038,6 +1250,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/emergency-water-and-food/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/emergency-water-and-food/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/emergency-water-and-food/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/emergency-water-and-food/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/emergency-water-and-food/"/>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -1053,6 +1266,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/emergency-water-and-food/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/emergency-water-and-food/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/emergency-water-and-food/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/emergency-water-and-food/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/emergency-water-and-food/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -1068,6 +1282,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/emergency-water-and-food/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/emergency-water-and-food/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/emergency-water-and-food/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/emergency-water-and-food/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/emergency-water-and-food/"/>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -1083,6 +1298,23 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/emergency-water-and-food/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/emergency-water-and-food/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/emergency-water-and-food/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/emergency-water-and-food/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/emergency-water-and-food/"/>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gobag.gredami.com/ja/guides/emergency-water-and-food/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gobag.gredami.com/guides/emergency-water-and-food/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gobag.gredami.com/fr/guides/emergency-water-and-food/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gobag.gredami.com/de/guides/emergency-water-and-food/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gobag.gredami.com/es/guides/emergency-water-and-food/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gobag.gredami.com/it/guides/emergency-water-and-food/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/emergency-water-and-food/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/emergency-water-and-food/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/emergency-water-and-food/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/emergency-water-and-food/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/emergency-water-and-food/"/>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -1098,6 +1330,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/emergency-documents/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/emergency-documents/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/emergency-documents/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/emergency-documents/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/emergency-documents/"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -1113,6 +1346,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/emergency-documents/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/emergency-documents/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/emergency-documents/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/emergency-documents/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/emergency-documents/"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -1128,6 +1362,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/emergency-documents/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/emergency-documents/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/emergency-documents/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/emergency-documents/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/emergency-documents/"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -1143,6 +1378,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/emergency-documents/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/emergency-documents/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/emergency-documents/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/emergency-documents/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/emergency-documents/"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -1158,6 +1394,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/emergency-documents/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/emergency-documents/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/emergency-documents/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/emergency-documents/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/emergency-documents/"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -1173,6 +1410,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/emergency-documents/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/emergency-documents/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/emergency-documents/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/emergency-documents/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/emergency-documents/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -1188,6 +1426,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/emergency-documents/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/emergency-documents/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/emergency-documents/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/emergency-documents/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/emergency-documents/"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -1203,8 +1442,25 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/emergency-documents/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/emergency-documents/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/emergency-documents/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/emergency-documents/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/emergency-documents/"/>
     <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gobag.gredami.com/ja/guides/emergency-documents/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gobag.gredami.com/guides/emergency-documents/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gobag.gredami.com/fr/guides/emergency-documents/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gobag.gredami.com/de/guides/emergency-documents/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gobag.gredami.com/es/guides/emergency-documents/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gobag.gredami.com/it/guides/emergency-documents/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/emergency-documents/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/emergency-documents/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/emergency-documents/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/emergency-documents/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/emergency-documents/"/>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1218,6 +1474,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/emergency-kit-maintenance/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/emergency-kit-maintenance/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/emergency-kit-maintenance/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/emergency-kit-maintenance/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/emergency-kit-maintenance/"/>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -1233,6 +1490,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/emergency-kit-maintenance/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/emergency-kit-maintenance/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/emergency-kit-maintenance/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/emergency-kit-maintenance/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/emergency-kit-maintenance/"/>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -1248,6 +1506,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/emergency-kit-maintenance/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/emergency-kit-maintenance/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/emergency-kit-maintenance/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/emergency-kit-maintenance/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/emergency-kit-maintenance/"/>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -1263,6 +1522,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/emergency-kit-maintenance/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/emergency-kit-maintenance/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/emergency-kit-maintenance/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/emergency-kit-maintenance/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/emergency-kit-maintenance/"/>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -1278,6 +1538,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/emergency-kit-maintenance/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/emergency-kit-maintenance/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/emergency-kit-maintenance/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/emergency-kit-maintenance/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/emergency-kit-maintenance/"/>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -1293,6 +1554,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/emergency-kit-maintenance/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/emergency-kit-maintenance/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/emergency-kit-maintenance/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/emergency-kit-maintenance/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/emergency-kit-maintenance/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -1308,6 +1570,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/emergency-kit-maintenance/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/emergency-kit-maintenance/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/emergency-kit-maintenance/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/emergency-kit-maintenance/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/emergency-kit-maintenance/"/>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -1323,6 +1586,23 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/emergency-kit-maintenance/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/emergency-kit-maintenance/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/emergency-kit-maintenance/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/emergency-kit-maintenance/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/emergency-kit-maintenance/"/>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gobag.gredami.com/ja/guides/emergency-kit-maintenance/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gobag.gredami.com/guides/emergency-kit-maintenance/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gobag.gredami.com/fr/guides/emergency-kit-maintenance/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gobag.gredami.com/de/guides/emergency-kit-maintenance/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gobag.gredami.com/es/guides/emergency-kit-maintenance/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gobag.gredami.com/it/guides/emergency-kit-maintenance/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/emergency-kit-maintenance/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/emergency-kit-maintenance/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/emergency-kit-maintenance/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/emergency-kit-maintenance/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/emergency-kit-maintenance/"/>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -1338,6 +1618,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/track-expiration-dates/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/track-expiration-dates/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/track-expiration-dates/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/track-expiration-dates/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/track-expiration-dates/"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -1353,6 +1634,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/track-expiration-dates/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/track-expiration-dates/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/track-expiration-dates/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/track-expiration-dates/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/track-expiration-dates/"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -1368,6 +1650,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/track-expiration-dates/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/track-expiration-dates/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/track-expiration-dates/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/track-expiration-dates/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/track-expiration-dates/"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -1383,6 +1666,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/track-expiration-dates/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/track-expiration-dates/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/track-expiration-dates/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/track-expiration-dates/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/track-expiration-dates/"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -1398,6 +1682,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/track-expiration-dates/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/track-expiration-dates/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/track-expiration-dates/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/track-expiration-dates/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/track-expiration-dates/"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -1413,6 +1698,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/track-expiration-dates/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/track-expiration-dates/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/track-expiration-dates/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/track-expiration-dates/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/track-expiration-dates/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -1428,6 +1714,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/track-expiration-dates/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/track-expiration-dates/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/track-expiration-dates/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/track-expiration-dates/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/track-expiration-dates/"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -1443,8 +1730,25 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/track-expiration-dates/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/track-expiration-dates/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/track-expiration-dates/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/track-expiration-dates/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/track-expiration-dates/"/>
     <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gobag.gredami.com/ja/guides/track-expiration-dates/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gobag.gredami.com/guides/track-expiration-dates/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gobag.gredami.com/fr/guides/track-expiration-dates/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gobag.gredami.com/de/guides/track-expiration-dates/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gobag.gredami.com/es/guides/track-expiration-dates/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gobag.gredami.com/it/guides/track-expiration-dates/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/track-expiration-dates/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/track-expiration-dates/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/track-expiration-dates/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/track-expiration-dates/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/track-expiration-dates/"/>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1458,6 +1762,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/power-outage-checklist/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/power-outage-checklist/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/power-outage-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/power-outage-checklist/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/power-outage-checklist/"/>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
@@ -1473,6 +1778,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/power-outage-checklist/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/power-outage-checklist/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/power-outage-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/power-outage-checklist/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/power-outage-checklist/"/>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
@@ -1488,6 +1794,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/power-outage-checklist/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/power-outage-checklist/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/power-outage-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/power-outage-checklist/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/power-outage-checklist/"/>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
@@ -1503,6 +1810,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/power-outage-checklist/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/power-outage-checklist/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/power-outage-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/power-outage-checklist/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/power-outage-checklist/"/>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
@@ -1518,6 +1826,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/power-outage-checklist/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/power-outage-checklist/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/power-outage-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/power-outage-checklist/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/power-outage-checklist/"/>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
@@ -1533,6 +1842,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/power-outage-checklist/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/power-outage-checklist/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/power-outage-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/power-outage-checklist/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/power-outage-checklist/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -1548,6 +1858,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/power-outage-checklist/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/power-outage-checklist/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/power-outage-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/power-outage-checklist/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/power-outage-checklist/"/>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
@@ -1563,8 +1874,25 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/power-outage-checklist/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/power-outage-checklist/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/power-outage-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/power-outage-checklist/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/power-outage-checklist/"/>
     <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gobag.gredami.com/ja/guides/power-outage-checklist/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gobag.gredami.com/guides/power-outage-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gobag.gredami.com/fr/guides/power-outage-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gobag.gredami.com/de/guides/power-outage-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gobag.gredami.com/es/guides/power-outage-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gobag.gredami.com/it/guides/power-outage-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/power-outage-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/power-outage-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/power-outage-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/power-outage-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/power-outage-checklist/"/>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1577,6 +1905,7 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://gobag.gredami.com/it/guides/winter-storm-checklist/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/winter-storm-checklist/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/winter-storm-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/winter-storm-checklist/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/winter-storm-checklist/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -1591,6 +1920,7 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://gobag.gredami.com/it/guides/winter-storm-checklist/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/winter-storm-checklist/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/winter-storm-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/winter-storm-checklist/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/winter-storm-checklist/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -1605,6 +1935,7 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://gobag.gredami.com/it/guides/winter-storm-checklist/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/winter-storm-checklist/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/winter-storm-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/winter-storm-checklist/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/winter-storm-checklist/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -1619,6 +1950,7 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://gobag.gredami.com/it/guides/winter-storm-checklist/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/winter-storm-checklist/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/winter-storm-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/winter-storm-checklist/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/winter-storm-checklist/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -1633,6 +1965,7 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://gobag.gredami.com/it/guides/winter-storm-checklist/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/winter-storm-checklist/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/winter-storm-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/winter-storm-checklist/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/winter-storm-checklist/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -1647,6 +1980,7 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://gobag.gredami.com/it/guides/winter-storm-checklist/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/winter-storm-checklist/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/winter-storm-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/winter-storm-checklist/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/winter-storm-checklist/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -1661,8 +1995,24 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://gobag.gredami.com/it/guides/winter-storm-checklist/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/winter-storm-checklist/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/winter-storm-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/winter-storm-checklist/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/winter-storm-checklist/"/>
     <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gobag.gredami.com/ja/guides/winter-storm-checklist/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gobag.gredami.com/guides/winter-storm-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gobag.gredami.com/fr/guides/winter-storm-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gobag.gredami.com/de/guides/winter-storm-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gobag.gredami.com/es/guides/winter-storm-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gobag.gredami.com/it/guides/winter-storm-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/winter-storm-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/winter-storm-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/winter-storm-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/winter-storm-checklist/"/>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1676,6 +2026,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/car-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/car-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/car-emergency-kit/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/car-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/car-emergency-kit/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -1691,6 +2042,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/car-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/car-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/car-emergency-kit/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/car-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/car-emergency-kit/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -1706,6 +2058,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/car-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/car-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/car-emergency-kit/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/car-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/car-emergency-kit/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -1721,6 +2074,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/car-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/car-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/car-emergency-kit/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/car-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/car-emergency-kit/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -1736,6 +2090,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/car-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/car-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/car-emergency-kit/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/car-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/car-emergency-kit/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -1751,6 +2106,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/car-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/car-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/car-emergency-kit/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/car-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/car-emergency-kit/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -1766,6 +2122,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/car-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/car-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/car-emergency-kit/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/car-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/car-emergency-kit/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -1781,8 +2138,25 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/car-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/car-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/car-emergency-kit/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/car-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/car-emergency-kit/"/>
     <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gobag.gredami.com/ja/guides/car-emergency-kit/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gobag.gredami.com/guides/car-emergency-kit/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gobag.gredami.com/fr/guides/car-emergency-kit/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gobag.gredami.com/de/guides/car-emergency-kit/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gobag.gredami.com/es/guides/car-emergency-kit/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gobag.gredami.com/it/guides/car-emergency-kit/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/car-emergency-kit/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/car-emergency-kit/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/car-emergency-kit/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/car-emergency-kit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/car-emergency-kit/"/>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1796,6 +2170,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/pet-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/pet-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/pet-emergency-kit/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/pet-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/pet-emergency-kit/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -1811,6 +2186,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/pet-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/pet-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/pet-emergency-kit/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/pet-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/pet-emergency-kit/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -1826,6 +2202,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/pet-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/pet-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/pet-emergency-kit/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/pet-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/pet-emergency-kit/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -1841,6 +2218,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/pet-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/pet-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/pet-emergency-kit/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/pet-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/pet-emergency-kit/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -1856,6 +2234,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/pet-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/pet-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/pet-emergency-kit/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/pet-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/pet-emergency-kit/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -1871,6 +2250,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/pet-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/pet-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/pet-emergency-kit/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/pet-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/pet-emergency-kit/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -1886,6 +2266,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/pet-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/pet-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/pet-emergency-kit/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/pet-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/pet-emergency-kit/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -1901,8 +2282,25 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/pet-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/pet-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/pet-emergency-kit/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/pet-emergency-kit/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/pet-emergency-kit/"/>
     <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gobag.gredami.com/ja/guides/pet-emergency-kit/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gobag.gredami.com/guides/pet-emergency-kit/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gobag.gredami.com/fr/guides/pet-emergency-kit/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gobag.gredami.com/de/guides/pet-emergency-kit/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gobag.gredami.com/es/guides/pet-emergency-kit/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gobag.gredami.com/it/guides/pet-emergency-kit/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/pet-emergency-kit/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/pet-emergency-kit/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/pet-emergency-kit/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/pet-emergency-kit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/pet-emergency-kit/"/>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1916,6 +2314,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/go-bag-for-kids/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/go-bag-for-kids/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/go-bag-for-kids/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/go-bag-for-kids/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/go-bag-for-kids/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -1931,6 +2330,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/go-bag-for-kids/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/go-bag-for-kids/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/go-bag-for-kids/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/go-bag-for-kids/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/go-bag-for-kids/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -1946,6 +2346,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/go-bag-for-kids/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/go-bag-for-kids/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/go-bag-for-kids/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/go-bag-for-kids/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/go-bag-for-kids/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -1961,6 +2362,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/go-bag-for-kids/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/go-bag-for-kids/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/go-bag-for-kids/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/go-bag-for-kids/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/go-bag-for-kids/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -1976,6 +2378,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/go-bag-for-kids/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/go-bag-for-kids/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/go-bag-for-kids/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/go-bag-for-kids/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/go-bag-for-kids/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -1991,6 +2394,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/go-bag-for-kids/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/go-bag-for-kids/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/go-bag-for-kids/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/go-bag-for-kids/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/go-bag-for-kids/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -2006,6 +2410,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/go-bag-for-kids/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/go-bag-for-kids/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/go-bag-for-kids/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/go-bag-for-kids/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/go-bag-for-kids/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -2021,8 +2426,25 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/go-bag-for-kids/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/go-bag-for-kids/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/go-bag-for-kids/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/go-bag-for-kids/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/go-bag-for-kids/"/>
     <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gobag.gredami.com/ja/guides/go-bag-for-kids/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gobag.gredami.com/guides/go-bag-for-kids/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gobag.gredami.com/fr/guides/go-bag-for-kids/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gobag.gredami.com/de/guides/go-bag-for-kids/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gobag.gredami.com/es/guides/go-bag-for-kids/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gobag.gredami.com/it/guides/go-bag-for-kids/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/go-bag-for-kids/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/go-bag-for-kids/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/go-bag-for-kids/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/go-bag-for-kids/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/go-bag-for-kids/"/>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2036,6 +2458,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/first-aid-kit-checklist/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/first-aid-kit-checklist/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/first-aid-kit-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/first-aid-kit-checklist/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/first-aid-kit-checklist/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -2051,6 +2474,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/first-aid-kit-checklist/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/first-aid-kit-checklist/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/first-aid-kit-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/first-aid-kit-checklist/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/first-aid-kit-checklist/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -2066,6 +2490,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/first-aid-kit-checklist/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/first-aid-kit-checklist/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/first-aid-kit-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/first-aid-kit-checklist/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/first-aid-kit-checklist/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -2081,6 +2506,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/first-aid-kit-checklist/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/first-aid-kit-checklist/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/first-aid-kit-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/first-aid-kit-checklist/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/first-aid-kit-checklist/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -2096,6 +2522,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/first-aid-kit-checklist/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/first-aid-kit-checklist/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/first-aid-kit-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/first-aid-kit-checklist/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/first-aid-kit-checklist/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -2111,6 +2538,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/first-aid-kit-checklist/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/first-aid-kit-checklist/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/first-aid-kit-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/first-aid-kit-checklist/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/first-aid-kit-checklist/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -2126,6 +2554,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/first-aid-kit-checklist/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/first-aid-kit-checklist/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/first-aid-kit-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/first-aid-kit-checklist/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/first-aid-kit-checklist/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -2141,8 +2570,25 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/first-aid-kit-checklist/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/first-aid-kit-checklist/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/first-aid-kit-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/first-aid-kit-checklist/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/first-aid-kit-checklist/"/>
     <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gobag.gredami.com/ja/guides/first-aid-kit-checklist/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gobag.gredami.com/guides/first-aid-kit-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gobag.gredami.com/fr/guides/first-aid-kit-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gobag.gredami.com/de/guides/first-aid-kit-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gobag.gredami.com/es/guides/first-aid-kit-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gobag.gredami.com/it/guides/first-aid-kit-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/first-aid-kit-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/first-aid-kit-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/first-aid-kit-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/first-aid-kit-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/first-aid-kit-checklist/"/>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2156,6 +2602,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/family-emergency-plan/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/family-emergency-plan/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/family-emergency-plan/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/family-emergency-plan/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/family-emergency-plan/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -2171,6 +2618,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/family-emergency-plan/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/family-emergency-plan/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/family-emergency-plan/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/family-emergency-plan/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/family-emergency-plan/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -2186,6 +2634,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/family-emergency-plan/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/family-emergency-plan/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/family-emergency-plan/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/family-emergency-plan/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/family-emergency-plan/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -2201,6 +2650,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/family-emergency-plan/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/family-emergency-plan/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/family-emergency-plan/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/family-emergency-plan/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/family-emergency-plan/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -2216,6 +2666,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/family-emergency-plan/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/family-emergency-plan/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/family-emergency-plan/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/family-emergency-plan/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/family-emergency-plan/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -2231,6 +2682,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/family-emergency-plan/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/family-emergency-plan/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/family-emergency-plan/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/family-emergency-plan/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/family-emergency-plan/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -2246,6 +2698,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/family-emergency-plan/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/family-emergency-plan/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/family-emergency-plan/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/family-emergency-plan/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/family-emergency-plan/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -2261,8 +2714,25 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/family-emergency-plan/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/family-emergency-plan/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/family-emergency-plan/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/family-emergency-plan/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/family-emergency-plan/"/>
     <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gobag.gredami.com/ja/guides/family-emergency-plan/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gobag.gredami.com/guides/family-emergency-plan/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gobag.gredami.com/fr/guides/family-emergency-plan/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gobag.gredami.com/de/guides/family-emergency-plan/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gobag.gredami.com/es/guides/family-emergency-plan/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gobag.gredami.com/it/guides/family-emergency-plan/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/family-emergency-plan/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/family-emergency-plan/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/family-emergency-plan/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/family-emergency-plan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/family-emergency-plan/"/>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2276,6 +2746,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/tell-family-you-are-safe/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/tell-family-you-are-safe/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/tell-family-you-are-safe/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/tell-family-you-are-safe/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/tell-family-you-are-safe/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -2291,6 +2762,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/tell-family-you-are-safe/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/tell-family-you-are-safe/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/tell-family-you-are-safe/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/tell-family-you-are-safe/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/tell-family-you-are-safe/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -2306,6 +2778,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/tell-family-you-are-safe/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/tell-family-you-are-safe/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/tell-family-you-are-safe/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/tell-family-you-are-safe/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/tell-family-you-are-safe/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -2321,6 +2794,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/tell-family-you-are-safe/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/tell-family-you-are-safe/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/tell-family-you-are-safe/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/tell-family-you-are-safe/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/tell-family-you-are-safe/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -2336,6 +2810,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/tell-family-you-are-safe/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/tell-family-you-are-safe/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/tell-family-you-are-safe/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/tell-family-you-are-safe/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/tell-family-you-are-safe/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -2351,6 +2826,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/tell-family-you-are-safe/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/tell-family-you-are-safe/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/tell-family-you-are-safe/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/tell-family-you-are-safe/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/tell-family-you-are-safe/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -2366,6 +2842,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/tell-family-you-are-safe/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/tell-family-you-are-safe/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/tell-family-you-are-safe/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/tell-family-you-are-safe/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/tell-family-you-are-safe/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -2381,8 +2858,25 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/tell-family-you-are-safe/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/tell-family-you-are-safe/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/tell-family-you-are-safe/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/tell-family-you-are-safe/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/tell-family-you-are-safe/"/>
     <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gobag.gredami.com/ja/guides/tell-family-you-are-safe/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gobag.gredami.com/guides/tell-family-you-are-safe/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gobag.gredami.com/fr/guides/tell-family-you-are-safe/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gobag.gredami.com/de/guides/tell-family-you-are-safe/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gobag.gredami.com/es/guides/tell-family-you-are-safe/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gobag.gredami.com/it/guides/tell-family-you-are-safe/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/tell-family-you-are-safe/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/tell-family-you-are-safe/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/tell-family-you-are-safe/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/tell-family-you-are-safe/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/tell-family-you-are-safe/"/>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2396,6 +2890,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/go-bag-hacks/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/go-bag-hacks/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/go-bag-hacks/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/go-bag-hacks/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/go-bag-hacks/"/>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
@@ -2411,6 +2906,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/go-bag-hacks/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/go-bag-hacks/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/go-bag-hacks/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/go-bag-hacks/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/go-bag-hacks/"/>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
@@ -2426,6 +2922,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/go-bag-hacks/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/go-bag-hacks/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/go-bag-hacks/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/go-bag-hacks/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/go-bag-hacks/"/>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
@@ -2441,6 +2938,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/go-bag-hacks/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/go-bag-hacks/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/go-bag-hacks/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/go-bag-hacks/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/go-bag-hacks/"/>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
@@ -2456,6 +2954,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/go-bag-hacks/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/go-bag-hacks/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/go-bag-hacks/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/go-bag-hacks/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/go-bag-hacks/"/>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
@@ -2471,6 +2970,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/go-bag-hacks/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/go-bag-hacks/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/go-bag-hacks/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/go-bag-hacks/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/go-bag-hacks/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -2486,6 +2986,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/go-bag-hacks/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/go-bag-hacks/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/go-bag-hacks/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/go-bag-hacks/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/go-bag-hacks/"/>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
@@ -2501,8 +3002,25 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/go-bag-hacks/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/go-bag-hacks/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/go-bag-hacks/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/go-bag-hacks/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/go-bag-hacks/"/>
     <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gobag.gredami.com/ja/guides/go-bag-hacks/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gobag.gredami.com/guides/go-bag-hacks/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gobag.gredami.com/fr/guides/go-bag-hacks/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gobag.gredami.com/de/guides/go-bag-hacks/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gobag.gredami.com/es/guides/go-bag-hacks/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gobag.gredami.com/it/guides/go-bag-hacks/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/go-bag-hacks/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/go-bag-hacks/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/go-bag-hacks/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/go-bag-hacks/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/go-bag-hacks/"/>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2516,6 +3034,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/gobag-app-guide/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/gobag-app-guide/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/gobag-app-guide/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/gobag-app-guide/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/gobag-app-guide/"/>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -2531,6 +3050,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/gobag-app-guide/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/gobag-app-guide/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/gobag-app-guide/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/gobag-app-guide/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/gobag-app-guide/"/>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -2546,6 +3066,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/gobag-app-guide/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/gobag-app-guide/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/gobag-app-guide/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/gobag-app-guide/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/gobag-app-guide/"/>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -2561,6 +3082,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/gobag-app-guide/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/gobag-app-guide/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/gobag-app-guide/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/gobag-app-guide/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/gobag-app-guide/"/>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -2576,6 +3098,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/gobag-app-guide/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/gobag-app-guide/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/gobag-app-guide/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/gobag-app-guide/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/gobag-app-guide/"/>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -2591,6 +3114,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/gobag-app-guide/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/gobag-app-guide/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/gobag-app-guide/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/gobag-app-guide/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/gobag-app-guide/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -2606,6 +3130,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/gobag-app-guide/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/gobag-app-guide/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/gobag-app-guide/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/gobag-app-guide/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/gobag-app-guide/"/>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -2621,6 +3146,23 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/gobag-app-guide/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/gobag-app-guide/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/gobag-app-guide/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/gobag-app-guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/gobag-app-guide/"/>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gobag.gredami.com/ja/guides/gobag-app-guide/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gobag.gredami.com/guides/gobag-app-guide/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gobag.gredami.com/fr/guides/gobag-app-guide/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gobag.gredami.com/de/guides/gobag-app-guide/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gobag.gredami.com/es/guides/gobag-app-guide/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gobag.gredami.com/it/guides/gobag-app-guide/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/gobag-app-guide/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/gobag-app-guide/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/gobag-app-guide/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/gobag-app-guide/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/gobag-app-guide/"/>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>

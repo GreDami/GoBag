@@ -20,6 +20,7 @@
     <link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/prep-kit-for-beginners/">
     <link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/prep-kit-for-beginners/">
     <link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/prep-kit-for-beginners/">
+    <link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/prep-kit-for-beginners/">
     <link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/prep-kit-for-beginners/">
 
     <meta name="theme-color" content="#f6f1e6">
@@ -59,6 +60,7 @@
     <meta property="og:locale:alternate" content="it_IT">
     <meta property="og:locale:alternate" content="pt_BR">
     <meta property="og:locale:alternate" content="ru_RU">
+    <meta property="og:locale:alternate" content="ja_JP">
     <meta property="og:image" content="https://gobag.gredami.com/img/og/pt/prep-kit-for-beginners.jpg">
     <meta property="og:image:secure_url" content="https://gobag.gredami.com/img/og/pt/prep-kit-for-beginners.jpg">
     <meta property="og:image:type" content="image/jpeg">
@@ -3158,6 +3160,7 @@
                 <a class="lang-option" href="/pt-br/guides/prep-kit-for-beginners/" hreflang="pt-BR" onclick="rememberLang('pt-br')">Português (Brasil)</a>
                 <a class="lang-option active" href="/pt/guides/prep-kit-for-beginners/" hreflang="pt" onclick="rememberLang('pt')" aria-current="page">Português (Portugal)</a>
                 <a class="lang-option" href="/ru/guides/prep-kit-for-beginners/" hreflang="ru" onclick="rememberLang('ru')">Русский</a>
+                <a class="lang-option" href="/ja/guides/prep-kit-for-beginners/" hreflang="ja" onclick="rememberLang('ja')">日本語</a>
             </div>
         </div>
 <!-- i18n:switcher:end -->
@@ -3527,6 +3530,9 @@ const EURO_TIMEZONE = /^(Europe\/(Amsterdam|Andorra|Athens|Berlin|Bratislava|Bru
 /* Brazil has its own page in reais, so its price is exact on Brazilian time. */
 const BRAZIL_TIMEZONE = /^America\/(Araguaina|Bahia|Belem|Boa_Vista|Campo_Grande|Cuiaba|Eirunepe|Fortaleza|Maceio|Manaus|Noronha|Porto_Velho|Recife|Rio_Branco|Santarem|Sao_Paulo)$/;
 
+/* Japan's page quotes yen. */
+const JAPAN_TIMEZONE = /^(Asia\/Tokyo|Japan)$/;
+
 function timeZone() {
   try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }
   catch (e) { return ''; }
@@ -3534,7 +3540,7 @@ function timeZone() {
 
 /* Is the price printed on this page the one the visitor will actually be
    charged? English quotes USD, so only the US; Brazil's page quotes reais, so
-   only Brazil; the euro languages quote €, so
+   only Brazil; Japan's yen, so only Japan; the euro languages quote €, so
    only the euro area. Russian quotes € too: a Russian speaker in the euro area
    is charged that figure, so it drops the hedge there; anywhere else (roubles,
    tenge…) the € figure is a reference and keeps it.
@@ -3548,6 +3554,7 @@ function priceIsExact(lang) {
   const tz = timeZone();
   if (lang === 'en') return US_TIMEZONE.test(tz);
   if (lang === 'pt-BR') return BRAZIL_TIMEZONE.test(tz);
+  if (lang === 'ja') return JAPAN_TIMEZONE.test(tz);
   return EURO_TIMEZONE.test(tz);
 }
 

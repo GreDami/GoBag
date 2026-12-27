@@ -10,8 +10,8 @@
     (function () {
       var p = location.pathname;
       if (p !== '/' && p !== '/index.html') return;
-      var OFFER = {"fr":"Voir cette page en français","de":"Diese Seite auf Deutsch ansehen","es":"Ver esta página en español","it":"Vedi questa pagina in italiano","pt-br":"Ver esta página em português","pt":"Ver esta página em português","ru":"Открыть эту страницу на русском"};
-      var DISMISS = {"fr":"Fermer","de":"Schließen","es":"Cerrar","it":"Chiudi","pt-br":"Fechar","pt":"Fechar","ru":"Закрыть"};
+      var OFFER = {"fr":"Voir cette page en français","de":"Diese Seite auf Deutsch ansehen","es":"Ver esta página en español","it":"Vedi questa pagina in italiano","pt-br":"Ver esta página em português","pt":"Ver esta página em português","ru":"Открыть эту страницу на русском","ja":"このページを日本語で見る"};
+      var DISMISS = {"fr":"Fermer","de":"Schließen","es":"Cerrar","it":"Chiudi","pt-br":"Fechar","pt":"Fechar","ru":"Закрыть","ja":"閉じる"};
       var read = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
       var write = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
       if (read('gobag_lang_offer') === 'dismissed') return;
@@ -59,6 +59,7 @@
     <link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/">
     <link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/">
     <link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/">
+    <link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/">
     <link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/">
 
     <meta name="theme-color" content="#f6f1e6">
@@ -98,6 +99,7 @@
     <meta property="og:locale:alternate" content="pt_BR">
     <meta property="og:locale:alternate" content="pt_PT">
     <meta property="og:locale:alternate" content="ru_RU">
+    <meta property="og:locale:alternate" content="ja_JP">
     <meta property="og:image" content="https://gobag.gredami.com/screenshots/og.jpg">
     <meta property="og:image:secure_url" content="https://gobag.gredami.com/screenshots/og.jpg">
     <meta property="og:image:type" content="image/jpeg">
@@ -3126,6 +3128,7 @@
                 <a class="lang-option" href="/pt-br/" hreflang="pt-BR" onclick="rememberLang('pt-br')">Português (Brasil)</a>
                 <a class="lang-option" href="/pt/" hreflang="pt" onclick="rememberLang('pt')">Português (Portugal)</a>
                 <a class="lang-option" href="/ru/" hreflang="ru" onclick="rememberLang('ru')">Русский</a>
+                <a class="lang-option" href="/ja/" hreflang="ja" onclick="rememberLang('ja')">日本語</a>
             </div>
         </div>
 <!-- i18n:switcher:end -->
@@ -3521,7 +3524,7 @@
             <li><b data-i18n="about_f2_t">No tracking</b><span data-i18n="about_f2">No analytics, no ads, no tracking. Your data stays on your device and in your own iCloud.</span></li>
             <li><b data-i18n="about_f3_t">The whole family</b><span data-i18n="about_f3">Apple Family Sharing covers up to 6 people on one subscription, in sync on iPhone and iPad.</span></li>
             <li><b data-i18n="about_f4_t">Scan instead of typing</b><span data-i18n="about_f4">Scan a label to fill in the name and expiry date, or a barcode to update the count.</span></li>
-            <li><b data-i18n="about_f5_t">Eight languages</b><span data-i18n="about_f5">English, French, German, Spanish, Italian, Russian, and Portuguese for Portugal and for Brazil.</span></li>
+            <li><b data-i18n="about_f5_t">Nine languages</b><span data-i18n="about_f5">English, French, German, Spanish, Italian, Russian, Japanese, and Portuguese for Portugal and for Brazil.</span></li>
             <li><b data-i18n="about_f6_t">Free guides</b><span data-i18n-html="about_f6">Printable <a href="/guides/">checklists</a> for every kind of emergency, and a <a href="/supply-calculator/">supply calculator</a> for your household.</span></li>
         </ul>
     </div>
@@ -3739,6 +3742,9 @@ const EURO_TIMEZONE = /^(Europe\/(Amsterdam|Andorra|Athens|Berlin|Bratislava|Bru
 /* Brazil has its own page in reais, so its price is exact on Brazilian time. */
 const BRAZIL_TIMEZONE = /^America\/(Araguaina|Bahia|Belem|Boa_Vista|Campo_Grande|Cuiaba|Eirunepe|Fortaleza|Maceio|Manaus|Noronha|Porto_Velho|Recife|Rio_Branco|Santarem|Sao_Paulo)$/;
 
+/* Japan's page quotes yen. */
+const JAPAN_TIMEZONE = /^(Asia\/Tokyo|Japan)$/;
+
 function timeZone() {
   try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }
   catch (e) { return ''; }
@@ -3746,7 +3752,7 @@ function timeZone() {
 
 /* Is the price printed on this page the one the visitor will actually be
    charged? English quotes USD, so only the US; Brazil's page quotes reais, so
-   only Brazil; the euro languages quote €, so
+   only Brazil; Japan's yen, so only Japan; the euro languages quote €, so
    only the euro area. Russian quotes € too: a Russian speaker in the euro area
    is charged that figure, so it drops the hedge there; anywhere else (roubles,
    tenge…) the € figure is a reference and keeps it.
@@ -3760,6 +3766,7 @@ function priceIsExact(lang) {
   const tz = timeZone();
   if (lang === 'en') return US_TIMEZONE.test(tz);
   if (lang === 'pt-BR') return BRAZIL_TIMEZONE.test(tz);
+  if (lang === 'ja') return JAPAN_TIMEZONE.test(tz);
   return EURO_TIMEZONE.test(tz);
 }
 
