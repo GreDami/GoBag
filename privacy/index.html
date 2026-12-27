@@ -340,7 +340,8 @@
             border-radius: 14px;
             margin-bottom: 48px;
         }
-        .page section { margin-bottom: 34px; }
+        /* A link to a section stops it below the bar, not under it. */
+        .page section { margin-bottom: 34px; scroll-margin-top: 104px; }
         .page h2 {
             font-size: 1.02rem;
             font-weight: 700;
@@ -522,7 +523,7 @@
 
 <main class="page">
     <h1>Privacy <span>Policy</span></h1>
-    <p class="updated">Last updated: March 2026</p>
+    <p class="updated">Last updated: December 2026</p>
 
     <p class="lede">GoBag+ keeps everything on your device. The app does not collect, sell, or share your personal data with third parties — there are no analytics SDKs, no ad networks, and no tracking of any kind. This website is separate: it loads Google Analytics only if you accept it in the cookie banner, and nothing it measures is linked to your data in the app. See <a href="#analytics">Analytics &amp; Tracking</a>.</p>
 
@@ -546,21 +547,26 @@
         <p>The App may send local push notifications to remind you about expiring items or to check your go bag. These notifications are generated entirely on your device. No data is sent to any server.</p>
     </section>
 
+    <section id="location">
+        <h2><span class="num">05</span> Location</h2>
+        <p>Location is optional: the App uses it only if you allow it. From version 9.0, when you tap "I'm OK" or "I need help", or ask Siri for one of them, the App looks up where you are at that moment and adds the place to the message it prepares for you. It never looks up your location at any other time, does not store it, and never sends it to us. The message goes only to the people you choose, and only when you send it, through Messages or another app you pick. That app handles the message under its own privacy policy.</p>
+    </section>
+
     <section>
-        <h2><span class="num">05</span> Subscriptions</h2>
+        <h2><span class="num">06</span> Subscriptions</h2>
         <p>Subscription purchases are processed by Apple through the App Store. GoBag+ does not collect or store any payment information. Purchase history is managed by Apple and governed by their privacy policy.</p>
     </section>
 
     <section id="analytics">
-        <h2><span class="num">06</span> Analytics &amp; Tracking</h2>
+        <h2><span class="num">07</span> Analytics &amp; Tracking</h2>
         <p>The App does not use any analytics SDKs, advertising networks, or tracking tools, and does not track you across apps or websites. This website uses Google Analytics to measure aggregate visits, and only after you accept it in the cookie banner — decline and no analytics cookies are set at all. It is not connected to any data in the App.</p>
     </section>
 
     <section>
-        <h2><span class="num">07</span> Data We Do Not Collect</h2>
+        <h2><span class="num">08</span> Data We Do Not Collect</h2>
         <ul>
             <li>Name, email, or contact information</li>
-            <li>Location data</li>
+            <li>Location data (see <a href="#location">Location</a>)</li>
             <li>Device identifiers</li>
             <li>Usage analytics</li>
             <li>Crash reports sent to third parties</li>
@@ -568,17 +574,17 @@
     </section>
 
     <section>
-        <h2><span class="num">08</span> Children's Privacy</h2>
+        <h2><span class="num">09</span> Children's Privacy</h2>
         <p>The App does not knowingly collect data from children under 13.</p>
     </section>
 
     <section>
-        <h2><span class="num">09</span> Changes to This Policy</h2>
+        <h2><span class="num">10</span> Changes to This Policy</h2>
         <p>We may update this policy occasionally. Continued use of the App after changes constitutes acceptance of the new policy.</p>
     </section>
 
     <section>
-        <h2><span class="num">10</span> Contact</h2>
+        <h2><span class="num">11</span> Contact</h2>
         <p>If you have questions about this privacy policy, email us at <a href="mailto:contact@gredami.com">contact@gredami.com</a>.</p>
     </section>
 </main>
