@@ -5,14 +5,14 @@ Static site for <https://gobag.gredami.com>, served from GitHub Pages.
 ## Pages and languages
 
 Home, pricing, FAQ, the supply calculator and the guides — an index and seventeen to
-nineteen articles — in nine languages, Brazil's Portuguese (`pt-br`) and Portugal's (`pt`) apart. Each language is its
+nineteen articles — in ten languages, Brazil's Portuguese (`pt-br`) and Portugal's (`pt`) apart. Each language is its
 own URL, with the copy already in the HTML — no runtime translation. That is
 what lets Google index and rank them all separately; before, they shared
 one URL and only English was ever indexed.
 
 ```
 /            /pricing/        /faq/          /guides/      /guides/<slug>/      en
-/fr/         /fr/pricing/     /fr/faq/       /fr/guides/   /fr/guides/<slug>/   … and de es it pt-br pt ru ja
+/fr/         /fr/pricing/     /fr/faq/       /fr/guides/   /fr/guides/<slug>/   … and de es it pt-br pt ru ja fi
 ```
 
 You edit, by hand, in English:
@@ -24,7 +24,7 @@ You edit, by hand, in English:
   style, the bar or a script exists once and reaches every page. The
   underscore keeps these sources off the published site.
 
-Everything else — `pricing/`, `faq/`, `guides/` and the eight language directories — is
+Everything else — `pricing/`, `faq/`, `guides/` and the nine language directories — is
 generated and overwritten on every build. Never edit it.
 
 Links between pages are written in English form (`/pricing/`, `/#features`,
@@ -36,7 +36,7 @@ elsewhere; the key for the page being shown is lit and gets
 ## Changing copy
 
 1. Edit the English text in `index.html` or `_pages/*.html`.
-2. Edit the matching key in `i18n/translations.json` — for the other eight, and
+2. Edit the matching key in `i18n/translations.json` — for the other nine, and
    for English too: the English block feeds the titles and the structured
    data, so the build fails if it says something different from the page.
    Elements are paired to keys by their `data-i18n` / `data-i18n-html`
@@ -187,7 +187,8 @@ gear for a household and a number of days. It is a page like pricing, with
 its words in `calc_*` strings; the script at its foot does the arithmetic with
 the rates the guides use (Ready.gov's gallon with hygiene, 2 L for drinking
 and cooking, 2,000 / 1,400 kcal). English leads with gallons, the others with
-the 2-litre minimum; the German page opens on BBK's ten days. Units that take
+the 2-litre minimum; the German page opens on BBK's ten days, the Finnish
+one counts Suomi.fi's 3 litres and opens on three days. Units that take
 a plural carry their forms in `calc_days_forms` (`день|дня|дней` in Russian,
 one form per plural category). The bar lights Guides on it, and its
 structured data is a `WebApplication` plus the `FAQPage` of its three
@@ -217,7 +218,7 @@ Titles and meta descriptions are `seo.<id>Title` / `seo.<id>Description` in
 `i18n/translations.json`, as for any page; `guide_<id>_title` and
 `guide_<id>_desc` are the card in the guides index and under every other
 guide. To add a guide, add `{ id, slug }` to `GUIDES` in
-`tools/build-i18n.mjs`, write `_guides/<lang>/<slug>.html` for all nine
+`tools/build-i18n.mjs`, write `_guides/<lang>/<slug>.html` for all ten
 languages, add those four strings to every language, and build. The slug is
 the same in every language, as `/fr/pricing/` is.
 
@@ -253,6 +254,21 @@ No native reader has checked them yet.
 - **Prices** are in yen, without decimals. `STORES` in `tools/prices.mjs` knows
   both the English purchase names the Japanese App Store shows today and the
   Japanese ones, for when they are added in App Store Connect.
+
+## Finnish
+
+The Finnish guides are written for Finland, from Finnish sources (Suomi.fi,
+72tuntia.fi, Martat, the Red Cross, the weather institute, Liikenneturva):
+3 litres of water a day, three days at least, one number (112), iodine tablets
+at home only and only when the authorities say so. No native reader has checked
+them yet.
+
+- **Words.** Go bag *hätäreppu*, home supplies *kotivara*, document vault
+  *asiakirjaholvi*, emergency contacts *hätäyhteystiedot*, the same as in the app.
+- **Typing.** Quotes are ”…” on both sides, times 14.32, prices 24,99 €, a space
+  before %.
+- **The 72 tuntia advice** is due to be renewed in February 2027: check the
+  figures in the guides and the calculator again then.
 
 ## Adding a page
 

@@ -10,7 +10,8 @@
      Japan counts differently: 3 litres of water a day per person for drinking
      and cooking together, in 2-litre bottles, and portable toilets and gas
      canisters on the list. Those parts are marked data-only="ja" and cut from
-     the other pages by the build; data-not="ja" is the reverse. -->
+     the other pages by the build; data-not="ja" is the reverse. Finland also
+     counts 3 litres a day, from three days on; only its sources differ. -->
 
 <!-- PAGE HEAD -->
 <section class="page-head">
@@ -170,7 +171,13 @@
                 <li><a href="https://www.maff.go.jp/j/zyukyu/foodstock/" target="_blank" rel="noopener">農林水産省：家庭備蓄ポータル</a></li>
                 <li><a href="https://www.meti.go.jp/policy/mono_info_service/mono/jyutaku/toirebichiku.html" target="_blank" rel="noopener">経済産業省：トイレ備蓄 忘れていませんか</a></li>
             </ul>
-            <ul class="calc-sources" data-not="ja">
+            <ul class="calc-sources" data-only="fi">
+                <li><a href="https://www.suomi.fi/oppaat/varautuminen/nain-varaudut-hairio-ja-kriisitilanteisiin/yleisohjeet-varautumiseen-kotivaraan-ja-eri-tilanteissa-toimimiseen" target="_blank" rel="noopener">Suomi.fi: Yleisohjeet varautumiseen</a></li>
+                <li><a href="https://72tuntia.fi/kotivara/" target="_blank" rel="noopener">72tuntia.fi: Kotivara</a></li>
+                <li><a href="https://www.martat.fi/teemat/varautuminen/kotivara/" target="_blank" rel="noopener">Martat: Kotivara</a></li>
+                <li><a href="https://www.ready.gov/water" target="_blank" rel="noopener">Ready.gov: Water</a></li>
+            </ul>
+            <ul class="calc-sources" data-not="ja fi">
                 <li><a href="https://www.ready.gov/water" target="_blank" rel="noopener">Ready.gov: Water</a></li>
                 <li><a href="https://www.redcross.org/get-help/how-to-prepare-for-emergencies/survival-kit-supplies.html" target="_blank" rel="noopener">American Red Cross: Survival Kit Supplies</a></li>
                 <li><a href="https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/So-koennen-Sie-sich-vorbereiten/so-koennen-sie-sich-vorbereiten_node.html" target="_blank" rel="noopener">BBK: So können Sie sich vorbereiten</a></li>
@@ -197,13 +204,15 @@
    alone, 2,000 kcal per adult and 1,400 per child, 8 diapers per baby. The
    English page leads with gallons; the others with the 2-litre minimum.
    The Japanese page counts as its government does: 3 L a day per person for
-   drinking and cooking, 5 portable toilets a day, 6 gas canisters a week. */
+   drinking and cooking, 5 portable toilets a day, 6 gas canisters a week.
+   The Finnish page does too: Suomi.fi's 3 L a day, and 2,300 kcal per adult. */
 (function () {
   var form = document.getElementById('calc');
   if (!form) return;
   var lang = document.documentElement.lang || 'en';
   var en = lang === 'en';
   var ja = lang === 'ja';
+  var fi = lang === 'fi';
   var GAL = 3.785;
   var num = new Intl.NumberFormat(lang);
   var plural = new Intl.PluralRules(lang);
@@ -222,6 +231,8 @@
   if (lang === 'de') form.querySelector('input[name="days"][value="10"]').checked = true;
   /* Japan's government advises a week. */
   if (ja) form.querySelector('input[name="days"][value="7"]').checked = true;
+  /* Finland's advice is three days at least. */
+  if (fi) form.querySelector('input[name="days"][value="3"]').checked = true;
   /* Only the English page shows gallons, with litres beside them. */
   if ($('outWaterAltWrap')) $('outWaterAltWrap').hidden = !en;
 
@@ -252,11 +263,11 @@
       put('outToilets', (adults + children) * 5 * days);
       put('outGas', Math.ceil((adults + children) * 6 * days / 7));
     } else {
-      put('outWater', drink);
+      put('outWater', fi ? Math.ceil(people * 3 * days + petL) : drink);
       put('outWater2', full);
     }
     $('outPetNote').hidden = !(dogs + cats);
-    put('outKcal', (adults * 2000 + children * 1400) * days);
+    put('outKcal', (adults * (fi ? 2300 : 2000) + children * 1400) * days);
     put('outMeals', (adults + children) * 3 * days);
     put('outLights', adults + children);
     put('outBanks', adults);

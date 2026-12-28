@@ -7,16 +7,16 @@
  *   _guides/_layout.html  the <main> every guide is set in, in English
  *   _guides/<lang>/*.html each guide, written whole in its own language
  *   pricing/ faq/ guides/ generated English pages
- *   fr|de|es|it|pt-br|pt|ru|ja/  generated, overwritten on every run, each with
+ *   fr|de|es|it|pt-br|pt|ru|ja|fi/  generated, overwritten on every run, each with
  *                         its own pricing/, faq/ and guides/
  *   sitemap.xml           regenerated with hreflang alternates
  *
  * Hand-edit index.html and _pages/*.html in English, and the matching strings
- * in i18n/translations.json for the other eight, then re-run `npm run build`.
+ * in i18n/translations.json for the other nine, then re-run `npm run build`.
  * The guides are the exception: each language has its own file, see GUIDES.
  * Everything between the <!-- i18n:head --> and <!-- i18n:switcher --> markers
  * is machine-written — including in index.html itself, so English never drifts
- * out of sync with the other eight.
+ * out of sync with the other nine.
  */
 import fs from 'fs';
 import path from 'path';
@@ -25,12 +25,12 @@ import { createHash } from 'crypto';
 
 const ORIGIN = 'https://gobag.gredami.com';
 const APP_STORE = 'https://apps.apple.com/app/id6760232332';
-const LANGS = ['en', 'fr', 'de', 'es', 'it', 'pt-br', 'pt', 'ru', 'ja'];
-const LANG_CODES = { en: 'EN', fr: 'FR', de: 'DE', es: 'ES', it: 'IT', 'pt-br': 'BR', pt: 'PT', ru: 'RU', ja: 'JA' };
+const LANGS = ['en', 'fr', 'de', 'es', 'it', 'pt-br', 'pt', 'ru', 'ja', 'fi'];
+const LANG_CODES = { en: 'EN', fr: 'FR', de: 'DE', es: 'ES', it: 'IT', 'pt-br': 'BR', pt: 'PT', ru: 'RU', ja: 'JA', fi: 'FI' };
 const LANG_LABELS = {
   en: 'English', fr: 'Français', de: 'Deutsch', es: 'Español',
   it: 'Italiano', 'pt-br': 'Português (Brasil)', pt: 'Português (Portugal)', ru: 'Русский',
-  ja: '日本語',
+  ja: '日本語', fi: 'Suomi',
 };
 
 /* Portuguese is written twice, for Brazil and for Portugal, and they differ in
@@ -52,11 +52,12 @@ const LANG_OFFER = {
   pt: 'Ver esta página em português',
   ru: 'Открыть эту страницу на русском',
   ja: 'このページを日本語で見る',
+  fi: 'Katso tämä sivu suomeksi',
 };
 const LANG_DISMISS = {
   fr: 'Fermer', de: 'Schließen', es: 'Cerrar',
   it: 'Chiudi', 'pt-br': 'Fechar', pt: 'Fechar', ru: 'Закрыть',
-  ja: '閉じる',
+  ja: '閉じる', fi: 'Sulje',
 };
 
 const tr = JSON.parse(fs.readFileSync('i18n/translations.json', 'utf8'));

@@ -43,6 +43,8 @@ const STORES = {
   /* Yen has no cents. The names are the English ones until Japanese ones are
      added in App Store Connect; both are known here so that nothing breaks then. */
   ja: { country: 'jp', sign: '¥', year: ['GoBag+ Yearly', 'GoBag+ 年額プラン'], once: ['Lifetime', '買い切り'] },
+  /* The same goes for Finnish. */
+  fi: { country: 'fi', sign: '€', year: ['GoBag+ Yearly', 'GoBag+ Vuositilaus'], once: ['Lifetime', 'Elinikäinen'] },
 };
 
 /* How long Lifetime takes to pay for itself: [just over n years, under n years]. */
@@ -59,6 +61,7 @@ const PAYBACK = {
     (n) => `Окупается меньше чем за ${n} ${n < 5 ? 'года' : 'лет'}`,
   ],
   ja: [(n) => `${n}年あまりで元が取れます`, (n) => `${n}年以内に元が取れます`],
+  fi: [(n) => `Maksaa itsensä takaisin reilussa ${n} vuodessa`, (n) => `Maksaa itsensä takaisin alle ${n} vuodessa`],
 };
 
 const dry = process.argv.includes('--dry');
