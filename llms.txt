@@ -2,7 +2,7 @@
 
 > GoBag+ is an iPhone and iPad app for emergency preparedness: it builds a go bag (bug-out bag, 72-hour kit) in nine categories, tracks a home reserve of water, food and medicine sized to the household, warns before items expire, keeps emergency contacts one tap away offline and stores document copies in a Face ID vault. Made by GreDami. Download: https://apps.apple.com/app/id6760232332
 
-The site also publishes free, sourced guides to emergency preparedness — checklists and how-tos based on official guidance (Ready.gov, the American Red Cross, Germany's BBK, Brazil's Defesa Civil, Japan's Cabinet Office and other national civil-protection agencies) — in nine languages, with Portuguese written separately for Portugal and for Brazil.
+The site also publishes free, sourced guides to emergency preparedness — checklists and how-tos based on official guidance (Ready.gov, the American Red Cross, Germany's BBK, Brazil's Defesa Civil, Japan's Cabinet Office, Sweden's MCF and other national civil-protection agencies) — in ten languages, with Portuguese written separately for Portugal and for Brazil.
 
 ## App
 
@@ -61,3 +61,4 @@ The site also publishes free, sourced guides to emergency preparedness — check
 - Português (Portugal): https://gobag.gredami.com/pt/ (guides: https://gobag.gredami.com/pt/guides/)
 - Русский: https://gobag.gredami.com/ru/ (guides: https://gobag.gredami.com/ru/guides/)
 - 日本語: https://gobag.gredami.com/ja/ (guides: https://gobag.gredami.com/ja/guides/)
+- Svenska: https://gobag.gredami.com/sv/ (guides: https://gobag.gredami.com/sv/guides/)

@@ -5,14 +5,14 @@ Static site for <https://gobag.gredami.com>, served from GitHub Pages.
 ## Pages and languages
 
 Home, pricing, FAQ, the supply calculator and the guides — an index and seventeen to
-nineteen articles — in nine languages, Brazil's Portuguese (`pt-br`) and Portugal's (`pt`) apart. Each language is its
+nineteen articles — in ten languages, Brazil's Portuguese (`pt-br`) and Portugal's (`pt`) apart. Each language is its
 own URL, with the copy already in the HTML — no runtime translation. That is
 what lets Google index and rank them all separately; before, they shared
 one URL and only English was ever indexed.
 
 ```
 /            /pricing/        /faq/          /guides/      /guides/<slug>/      en
-/fr/         /fr/pricing/     /fr/faq/       /fr/guides/   /fr/guides/<slug>/   … and de es it pt-br pt ru ja
+/fr/         /fr/pricing/     /fr/faq/       /fr/guides/   /fr/guides/<slug>/   … and de es it pt-br pt ru ja sv
 ```
 
 You edit, by hand, in English:
@@ -24,7 +24,7 @@ You edit, by hand, in English:
   style, the bar or a script exists once and reaches every page. The
   underscore keeps these sources off the published site.
 
-Everything else — `pricing/`, `faq/`, `guides/` and the eight language directories — is
+Everything else — `pricing/`, `faq/`, `guides/` and the nine language directories — is
 generated and overwritten on every build. Never edit it.
 
 Links between pages are written in English form (`/pricing/`, `/#features`,
@@ -36,7 +36,7 @@ elsewhere; the key for the page being shown is lit and gets
 ## Changing copy
 
 1. Edit the English text in `index.html` or `_pages/*.html`.
-2. Edit the matching key in `i18n/translations.json` — for the other eight, and
+2. Edit the matching key in `i18n/translations.json` — for the other nine, and
    for English too: the English block feeds the titles and the structured
    data, so the build fails if it says something different from the page.
    Elements are paired to keys by their `data-i18n` / `data-i18n-html`
@@ -217,7 +217,7 @@ Titles and meta descriptions are `seo.<id>Title` / `seo.<id>Description` in
 `i18n/translations.json`, as for any page; `guide_<id>_title` and
 `guide_<id>_desc` are the card in the guides index and under every other
 guide. To add a guide, add `{ id, slug }` to `GUIDES` in
-`tools/build-i18n.mjs`, write `_guides/<lang>/<slug>.html` for all nine
+`tools/build-i18n.mjs`, write `_guides/<lang>/<slug>.html` for all ten
 languages, add those four strings to every language, and build. The slug is
 the same in every language, as `/fr/pricing/` is.
 
@@ -253,6 +253,25 @@ No native reader has checked them yet.
 - **Prices** are in yen, without decimals. `STORES` in `tools/prices.mjs` knows
   both the English purchase names the Japanese App Store shows today and the
   Japanese ones, for when they are added in App Store Connect.
+
+## Swedish
+
+The Swedish guides are written for Sweden, from Swedish official sources (MCF,
+Krisinformation.se, Livsmedelsverket, Energimyndigheten, SMHI, Trafikverket,
+1177, Röda Korset, Svenska Blå Stjärnan): a week of supplies, 3–5 litres of
+water a day, 112/113 13, Radio Sweden's P4. No native reader has checked them
+yet, and like the app they never speak of war: many of the official pages do.
+
+- **Words.** The go bag is `krisväska`, the household supplies `förråd`, the
+  emergency contacts `nödkontakter` (« SOS » would read as SOS Alarm, which
+  answers 112).
+- **Calculator.** Starts on one week and 3 litres a person a day, with its own
+  list of sources (`data-only="sv"`).
+- **Prices** are in kronor (`299 kr`), exact only in Sweden's time zone.
+  `STORES` knows the English purchase names the Swedish App Store shows today
+  and the Swedish ones, for when they are added in App Store Connect.
+- **Screens.** Until the app is photographed in Swedish, `/sv/` shows the
+  English set. Add `screenshots/sv/` and the build picks it up (`screensOf`).
 
 ## Adding a page
 

@@ -43,6 +43,9 @@ const STORES = {
   /* Yen has no cents. The names are the English ones until Japanese ones are
      added in App Store Connect; both are known here so that nothing breaks then. */
   ja: { country: 'jp', sign: '¥', year: ['GoBag+ Yearly', 'GoBag+ 年額プラン'], once: ['Lifetime', '買い切り'] },
+  /* Kronor are written without öre when there are none: "299 kr". The names are the
+     English ones until Swedish ones are added in App Store Connect; both are known. */
+  sv: { country: 'se', sign: 'kr', year: ['GoBag+ Yearly', 'GoBag+ per år'], once: ['Lifetime', 'För alltid'] },
 };
 
 /* How long Lifetime takes to pay for itself: [just over n years, under n years]. */
@@ -59,6 +62,7 @@ const PAYBACK = {
     (n) => `Окупается меньше чем за ${n} ${n < 5 ? 'года' : 'лет'}`,
   ],
   ja: [(n) => `${n}年あまりで元が取れます`, (n) => `${n}年以内に元が取れます`],
+  sv: [(n) => `Betalar sig på drygt ${n} år`, (n) => `Betalar sig på mindre än ${n} år`],
 };
 
 const dry = process.argv.includes('--dry');
@@ -101,6 +105,11 @@ function priceOf(list, names, store) {
     if (!yen) throw new Error(`${where}: "${name}" costs "${found[0]}", expected a price in ¥`);
     return yen[1].replace(/,/g, '');
   }
+  if (store.sign === 'kr') {
+    const kronor = found[0].match(/^(\d{1,3}(?: ?\d{3})*),(\d\d) kr$/);
+    if (!kronor) throw new Error(`${where}: "${name}" costs "${found[0]}", expected a price in kr`);
+    return `${kronor[1].replace(/ /g, '')}.${kronor[2]}`;
+  }
   const m = found[0].match(/^((?:R?\$)?) ?(\d+)[.,](\d\d) ?(€?)$/);
   if (!m || (m[1] || m[4]) !== store.sign) {
     throw new Error(`${where}: "${name}" costs "${found[0]}", expected a price in ${store.sign}`);
@@ -135,6 +144,13 @@ function setFigure(lang, key, figure) {
   if (STORES[lang].sign === '¥') {
     if (!/\d[\d,]*/.test(old)) throw new Error(`${lang}.${key}: no price in "${old}"`);
     set(lang, key, old.replace(/\d[\d,]*/, Math.round(figure).toLocaleString('en-US')));
+    return;
+  }
+  if (STORES[lang].sign === 'kr') {
+    const kr = /\d[\d\u00a0]*(?:,\d\d)?(?=\u00a0kr)/;
+    if (!kr.test(old)) throw new Error(`${lang}.${key}: no price in "${old}"`);
+    const text = Number(figure).toLocaleString('sv-SE', { minimumFractionDigits: 2 }).replace(/,00$/, '');
+    set(lang, key, old.replace(kr, text));
     return;
   }
   if (!/\d+[.,]\d\d/.test(old)) throw new Error(`${lang}.${key}: no price in "${old}"`);

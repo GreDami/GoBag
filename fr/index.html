@@ -21,6 +21,7 @@
     <link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/">
     <link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/">
     <link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/">
+    <link rel="alternate" hreflang="sv" href="https://gobag.gredami.com/sv/">
     <link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/">
 
     <meta name="theme-color" content="#f6f1e6">
@@ -61,6 +62,7 @@
     <meta property="og:locale:alternate" content="pt_PT">
     <meta property="og:locale:alternate" content="ru_RU">
     <meta property="og:locale:alternate" content="ja_JP">
+    <meta property="og:locale:alternate" content="sv_SE">
     <meta property="og:image" content="https://gobag.gredami.com/screenshots/og.jpg">
     <meta property="og:image:secure_url" content="https://gobag.gredami.com/screenshots/og.jpg">
     <meta property="og:image:type" content="image/jpeg">
@@ -3090,6 +3092,7 @@
                 <a class="lang-option" href="/pt/" hreflang="pt" onclick="rememberLang('pt')">Português (Portugal)</a>
                 <a class="lang-option" href="/ru/" hreflang="ru" onclick="rememberLang('ru')">Русский</a>
                 <a class="lang-option" href="/ja/" hreflang="ja" onclick="rememberLang('ja')">日本語</a>
+                <a class="lang-option" href="/sv/" hreflang="sv" onclick="rememberLang('sv')">Svenska</a>
             </div>
         </div>
 <!-- i18n:switcher:end -->
@@ -3485,7 +3488,7 @@
             <li><b data-i18n="about_f2_t">Aucun pistage</b><span data-i18n="about_f2">Ni statistiques, ni publicité, ni pistage. Vos données restent sur votre appareil et dans votre propre iCloud.</span></li>
             <li><b data-i18n="about_f3_t">Toute la famille</b><span data-i18n="about_f3">Le partage familial d'Apple couvre jusqu'à 6 personnes avec un seul abonnement, synchronisé sur iPhone et iPad.</span></li>
             <li><b data-i18n="about_f4_t">Scanner plutôt que saisir</b><span data-i18n="about_f4">Scannez une étiquette pour remplir le nom et la date de péremption, ou un code-barres pour mettre à jour la quantité.</span></li>
-            <li><b data-i18n="about_f5_t">Neuf langues</b><span data-i18n="about_f5">Français, anglais, allemand, espagnol, italien, russe, japonais et portugais (Portugal et Brésil).</span></li>
+            <li><b data-i18n="about_f5_t">Dix langues</b><span data-i18n="about_f5">Français, anglais, allemand, espagnol, italien, russe, japonais, suédois et portugais (Portugal et Brésil).</span></li>
             <li><b data-i18n="about_f6_t">Des guides gratuits</b><span data-i18n-html="about_f6">Des <a href="/fr/guides/">listes à imprimer</a> pour chaque type d'urgence, et un <a href="/fr/supply-calculator/">calculateur de réserves</a> pour votre foyer.</span></li>
         </ul>
     </div>
@@ -3706,6 +3709,9 @@ const BRAZIL_TIMEZONE = /^America\/(Araguaina|Bahia|Belem|Boa_Vista|Campo_Grande
 /* Japan's page quotes yen. */
 const JAPAN_TIMEZONE = /^(Asia\/Tokyo|Japan)$/;
 
+/* Sweden's page quotes kronor. */
+const SWEDEN_TIMEZONE = /^Europe\/Stockholm$/;
+
 function timeZone() {
   try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }
   catch (e) { return ''; }
@@ -3713,8 +3719,8 @@ function timeZone() {
 
 /* Is the price printed on this page the one the visitor will actually be
    charged? English quotes USD, so only the US; Brazil's page quotes reais, so
-   only Brazil; Japan's yen, so only Japan; the euro languages quote €, so
-   only the euro area. Russian quotes € too: a Russian speaker in the euro area
+   only Brazil; Japan's yen, so only Japan; Sweden's kronor, so only Sweden;
+   the euro languages quote €, so only the euro area. Russian quotes € too: a Russian speaker in the euro area
    is charged that figure, so it drops the hedge there; anywhere else (roubles,
    tenge…) the € figure is a reference and keeps it.
 
@@ -3728,6 +3734,7 @@ function priceIsExact(lang) {
   if (lang === 'en') return US_TIMEZONE.test(tz);
   if (lang === 'pt-BR') return BRAZIL_TIMEZONE.test(tz);
   if (lang === 'ja') return JAPAN_TIMEZONE.test(tz);
+  if (lang === 'sv') return SWEDEN_TIMEZONE.test(tz);
   return EURO_TIMEZONE.test(tz);
 }
 
