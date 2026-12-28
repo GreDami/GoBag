@@ -9,7 +9,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
 
 concurrency:
   group: prices
@@ -48,18 +47,12 @@ jobs:
           git commit -m "$message"
           git push
 
-      # A push made by a workflow does not start a Pages build by itself.
-      - name: Publish
-        if: steps.push.outputs.prices == 'yes'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
-
+      # The push itself starts the deploy: Cloudflare Workers Builds watches main.
       - name: Wait until it is live, then tell the search engines
         if: steps.push.outputs.prices == 'yes' && github.ref == 'refs/heads/main'
         run: |
           for attempt in $(seq 1 40); do
-            if curl -fsS "https://gobag.gredami.com/pricing/?v=$GITHUB_RUN_ID-$attempt" -o /tmp/live.html && cmp -s /tmp/live.html pricing/index.html; then
+            if curl -fsS "https://gobagplus.com/pricing/?v=$GITHUB_RUN_ID-$attempt" -o /tmp/live.html && cmp -s /tmp/live.html pricing/index.html; then
               npm run indexnow -- --since "$(date -u +%F)" || echo "IndexNow did not answer; the site itself is published."
               exit 0
             fi

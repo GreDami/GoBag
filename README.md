@@ -1,6 +1,6 @@
 # GoBag+ site
 
-Static site for <https://gobag.gredami.com>, served from GitHub Pages.
+Static site for <https://gobagplus.com>, served from Cloudflare Workers: a push to `main` deploys it (see `wrangler.jsonc`).
 
 ## Pages and languages
 

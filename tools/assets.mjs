@@ -103,7 +103,7 @@ function ogPage({ h1, label }, lang) {
     <div class="brand"><img src="/img/logo-64.png" alt="">GoBag+</div>
     ${label ? `<div class="label">${esc(label)}</div>` : ''}
     <h1>${h1}</h1>
-    <div class="foot">gobag.gredami.com</div>
+    <div class="foot">gobagplus.com</div>
   </div>
 </body></html>`;
 }
@@ -152,7 +152,7 @@ for (const p of pages) {
         margin: { top: '16mm', bottom: '18mm', left: '16mm', right: '16mm' },
         displayHeaderFooter: true,
         headerTemplate: '<span></span>',
-        footerTemplate: `<div style="width:100%;font:8px Helvetica,Arial,sans-serif;color:#666;padding:0 16mm;display:flex;justify-content:space-between"><span>GoBag+ · gobag.gredami.com/${prefix(lang)}${p.dir}/</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`,
+        footerTemplate: `<div style="width:100%;font:8px Helvetica,Arial,sans-serif;color:#666;padding:0 16mm;display:flex;justify-content:space-between"><span>GoBag+ · gobagplus.com/${prefix(lang)}${p.dir}/</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`,
         printBackground: false,
       });
       await tab.emulateMedia({ media: 'screen' });

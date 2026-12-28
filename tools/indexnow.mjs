@@ -3,19 +3,19 @@
  * pages changed, so new and updated guides are crawled in hours rather than
  * weeks. Brave and DuckDuckGo draw partly on Bing's index, so they benefit too.
  *
- * Run it after a push to main has been published by GitHub Pages:
+ * Run it after a push to main has been published by Cloudflare:
  *
  *   npm run indexnow            every URL in sitemap.xml
  *   npm run indexnow -- --since 2026-11-13   only URLs whose lastmod is that day or later
  *
  * The key is the name of the <key>.txt file at the site root; IndexNow fetches
- * https://gobag.gredami.com/<key>.txt to check that the submission is ours.
+ * https://gobagplus.com/<key>.txt to check that the submission is ours.
  * Google does not take part in IndexNow: for it, the sitemap in Search Console
  * is the channel.
  */
 import fs from 'fs';
 
-const HOST = 'gobag.gredami.com';
+const HOST = 'gobagplus.com';
 const keyFile = fs.readdirSync('.').find((f) => /^[0-9a-f]{32}\.txt$/.test(f));
 if (!keyFile) throw new Error('no IndexNow key file (<32 hex>.txt) at the site root');
 const key = keyFile.slice(0, -4);

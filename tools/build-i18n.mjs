@@ -23,7 +23,7 @@ import path from 'path';
 import { execSync } from 'child_process';
 import { createHash } from 'crypto';
 
-const ORIGIN = 'https://gobag.gredami.com';
+const ORIGIN = 'https://gobagplus.com';
 const APP_STORE = 'https://apps.apple.com/app/id6760232332';
 const LANGS = ['en', 'fr', 'de', 'es', 'it', 'pt-br', 'pt', 'ru', 'ja', 'sv', 'no', 'da', 'fi'];
 const LANG_CODES = { en: 'EN', fr: 'FR', de: 'DE', es: 'ES', it: 'IT', 'pt-br': 'BR', pt: 'PT', ru: 'RU', ja: 'JA', sv: 'SV', no: 'NO', da: 'DA', fi: 'FI' };
@@ -82,7 +82,7 @@ const jaCss = fs.readFileSync('i18n/ja.css', 'utf8').trimEnd();
    kept in _pages/ and dropped into the shell in place of the home page's — so
    the styles, the bar and the scripts exist once, and a fix to any of them
    reaches every page on the next build. The underscore keeps the sources off
-   the published site: GitHub Pages leaves underscore folders out.
+   the published site: .assetsignore leaves these folders out.
 
    `key` is the page's own key in the bar: on that page it is lit and marked
    as the current page. */

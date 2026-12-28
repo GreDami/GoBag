@@ -1,4 +1,4 @@
-# GoBag+ — https://gobag.gredami.com
+# GoBag+ — https://gobagplus.com
 # Search + AI crawlers are welcome to index and reference this site.
 
 User-agent: *
@@ -40,4 +40,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://gobag.gredami.com/sitemap.xml
+Sitemap: https://gobagplus.com/sitemap.xml

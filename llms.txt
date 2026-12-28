@@ -6,32 +6,32 @@ The site also publishes free, sourced guides to emergency preparedness — check
 
 ## App
 
-- [Home](https://gobag.gredami.com/): Build your go bag and emergency kit with GoBag+: track supplies with expiry alerts, store SOS contacts, and secure vital documents. Free to download.
-- [Pricing](https://gobag.gredami.com/pricing/): Try GoBag+ free for a month, no card needed. Then compare Premium Yearly and Lifetime: go bags, home reserve tracking, alerts and Family Sharing.
-- [FAQ](https://gobag.gredami.com/faq/): Answers about go bags, emergency prep kits and GoBag+: what to pack, sizing for your household, expiry alerts, the document vault, family sync and privacy.
-- [Supply calculator](https://gobag.gredami.com/supply-calculator/): Work out how much water, food and gear your household needs for 3 days, two weeks or a month, for adults, children, babies and pets, from official guidance.
+- [Home](https://gobagplus.com/): Build your go bag and emergency kit with GoBag+: track supplies with expiry alerts, store SOS contacts, and secure vital documents. Free to download.
+- [Pricing](https://gobagplus.com/pricing/): Try GoBag+ free for a month, no card needed. Then compare Premium Yearly and Lifetime: go bags, home reserve tracking, alerts and Family Sharing.
+- [FAQ](https://gobagplus.com/faq/): Answers about go bags, emergency prep kits and GoBag+: what to pack, sizing for your household, expiry alerts, the document vault, family sync and privacy.
+- [Supply calculator](https://gobagplus.com/supply-calculator/): Work out how much water, food and gear your household needs for 3 days, two weeks or a month, for adults, children, babies and pets, from official guidance.
 - [App Store](https://apps.apple.com/app/id6760232332): GoBag+ on the App Store
 
 ## Guides
 
-- [All guides](https://gobag.gredami.com/guides/): Free go bag and emergency prep guides: printable checklists for go bags, cars, pets, kids and first aid, power outage tips, family plans and water storage.
-- [Go Bag Checklist: What to Pack (Printable List)](https://gobag.gredami.com/guides/go-bag-checklist/): What to put in a go bag: a printable emergency bag checklist in nine categories, from water and first aid to documents and tools, based on Ready.gov advice.
-- [Go Bag vs Bug-Out Bag vs 72-Hour Kit: The Difference](https://gobag.gredami.com/guides/go-bag-vs-bug-out-bag/): Go bag, bug-out bag, 72-hour kit, get-home bag or home kit? What each emergency kit is for, how they differ, and which ones your household actually needs.
-- [Emergency Prep Kit for Beginners: Where to Start](https://gobag.gredami.com/guides/prep-kit-for-beginners/): New to emergency preparedness? Six steps to your first prep kit: know your risks, make a family plan, pack a go bag, stock home supplies and keep it ready.
-- [How Much Water and Food to Store for an Emergency](https://gobag.gredami.com/guides/emergency-water-and-food/): How much emergency water and food to store per person: one gallon a day, a two-week home supply, what to buy, and how to rotate it before it expires.
-- [Important Documents for Your Go Bag: What to Copy](https://gobag.gredami.com/guides/emergency-documents/): Which important documents to keep in your emergency kit (IDs, insurance, medical and property records) and how to store paper and digital copies safely.
-- [Emergency Kit Maintenance: Expiry Dates and Checks](https://gobag.gredami.com/guides/emergency-kit-maintenance/): How often to check your emergency kit, how long water, food, batteries and medicine last, and a simple six-month routine to keep your go bag ready.
-- [Expiration Date Tracker for Emergency Kits: 4 Ways](https://gobag.gredami.com/guides/track-expiration-dates/): How to keep track of expiration dates in a go bag or emergency kit: paper list, calendar, spreadsheet or app compared, and what the dates on labels mean.
-- [Power Outage Checklist: How to Prepare and What to Do](https://gobag.gredami.com/guides/power-outage-checklist/): How to prepare for a power outage and what to do when the lights go out: a printable checklist, how long food lasts in the fridge, and generator safety.
-- [Winter Storm Checklist: Prepare for Snow and Extreme Cold](https://gobag.gredami.com/guides/winter-storm-checklist/): How to prepare for a winter storm: a printable checklist for your home and car, what to do in snow and extreme cold, and how to spot frostbite and hypothermia.
-- [Car Emergency Kit Checklist: What to Keep in Your Car](https://gobag.gredami.com/guides/car-emergency-kit/): What to keep in your car for emergencies: a printable car emergency kit checklist, winter and summer extras, and what to do if you are stranded.
-- [Pet Emergency Kit: Go Bag Checklist for Dogs and Cats](https://gobag.gredami.com/guides/pet-emergency-kit/): What to pack in a pet emergency kit for dogs and cats: food, water, medicine, documents and carrier, plus how to plan an evacuation with your pets.
-- [Go Bag for Kids and Babies: What to Pack](https://gobag.gredami.com/guides/go-bag-for-kids/): How to pack an emergency go bag for babies, toddlers and school-age kids: printable checklists, an ID card for your child, and how to prepare them calmly.
-- [First Aid Kit Checklist: What to Put in Your Kit](https://gobag.gredami.com/guides/first-aid-kit-checklist/): A printable first aid kit checklist based on the Red Cross list for a family of four, what to add for your household, where to keep it and how to check it.
-- [Family Emergency Plan: Template and Checklist](https://gobag.gredami.com/guides/family-emergency-plan/): How to make a family emergency plan: the five questions to answer, meeting places, an out-of-area contact, evacuation routes and a printable checklist.
-- [How to Tell Your Family You're Safe in an Emergency](https://gobag.gredami.com/guides/tell-family-you-are-safe/): How to let your family know you're safe after a disaster: why texts get through when calls fail, what to write, who to message and what to agree beforehand.
-- [20 Go Bag Hacks: Lighter, Drier, Cheaper](https://gobag.gredami.com/guides/go-bag-hacks/): Twenty practical go bag hacks: how to waterproof and lighten your emergency bag, a last-minute grab list, and how to build a go bag on a budget.
-- [How to Use GoBag+: Set Up Your Go Bag in 10 Minutes](https://gobag.gredami.com/guides/gobag-app-guide/): A step-by-step guide to GoBag+ for iPhone and iPad: build your go bag, set up your home reserve, add SOS contacts, use the document vault and expiry alerts.
+- [All guides](https://gobagplus.com/guides/): Free go bag and emergency prep guides: printable checklists for go bags, cars, pets, kids and first aid, power outage tips, family plans and water storage.
+- [Go Bag Checklist: What to Pack (Printable List)](https://gobagplus.com/guides/go-bag-checklist/): What to put in a go bag: a printable emergency bag checklist in nine categories, from water and first aid to documents and tools, based on Ready.gov advice.
+- [Go Bag vs Bug-Out Bag vs 72-Hour Kit: The Difference](https://gobagplus.com/guides/go-bag-vs-bug-out-bag/): Go bag, bug-out bag, 72-hour kit, get-home bag or home kit? What each emergency kit is for, how they differ, and which ones your household actually needs.
+- [Emergency Prep Kit for Beginners: Where to Start](https://gobagplus.com/guides/prep-kit-for-beginners/): New to emergency preparedness? Six steps to your first prep kit: know your risks, make a family plan, pack a go bag, stock home supplies and keep it ready.
+- [How Much Water and Food to Store for an Emergency](https://gobagplus.com/guides/emergency-water-and-food/): How much emergency water and food to store per person: one gallon a day, a two-week home supply, what to buy, and how to rotate it before it expires.
+- [Important Documents for Your Go Bag: What to Copy](https://gobagplus.com/guides/emergency-documents/): Which important documents to keep in your emergency kit (IDs, insurance, medical and property records) and how to store paper and digital copies safely.
+- [Emergency Kit Maintenance: Expiry Dates and Checks](https://gobagplus.com/guides/emergency-kit-maintenance/): How often to check your emergency kit, how long water, food, batteries and medicine last, and a simple six-month routine to keep your go bag ready.
+- [Expiration Date Tracker for Emergency Kits: 4 Ways](https://gobagplus.com/guides/track-expiration-dates/): How to keep track of expiration dates in a go bag or emergency kit: paper list, calendar, spreadsheet or app compared, and what the dates on labels mean.
+- [Power Outage Checklist: How to Prepare and What to Do](https://gobagplus.com/guides/power-outage-checklist/): How to prepare for a power outage and what to do when the lights go out: a printable checklist, how long food lasts in the fridge, and generator safety.
+- [Winter Storm Checklist: Prepare for Snow and Extreme Cold](https://gobagplus.com/guides/winter-storm-checklist/): How to prepare for a winter storm: a printable checklist for your home and car, what to do in snow and extreme cold, and how to spot frostbite and hypothermia.
+- [Car Emergency Kit Checklist: What to Keep in Your Car](https://gobagplus.com/guides/car-emergency-kit/): What to keep in your car for emergencies: a printable car emergency kit checklist, winter and summer extras, and what to do if you are stranded.
+- [Pet Emergency Kit: Go Bag Checklist for Dogs and Cats](https://gobagplus.com/guides/pet-emergency-kit/): What to pack in a pet emergency kit for dogs and cats: food, water, medicine, documents and carrier, plus how to plan an evacuation with your pets.
+- [Go Bag for Kids and Babies: What to Pack](https://gobagplus.com/guides/go-bag-for-kids/): How to pack an emergency go bag for babies, toddlers and school-age kids: printable checklists, an ID card for your child, and how to prepare them calmly.
+- [First Aid Kit Checklist: What to Put in Your Kit](https://gobagplus.com/guides/first-aid-kit-checklist/): A printable first aid kit checklist based on the Red Cross list for a family of four, what to add for your household, where to keep it and how to check it.
+- [Family Emergency Plan: Template and Checklist](https://gobagplus.com/guides/family-emergency-plan/): How to make a family emergency plan: the five questions to answer, meeting places, an out-of-area contact, evacuation routes and a printable checklist.
+- [How to Tell Your Family You're Safe in an Emergency](https://gobagplus.com/guides/tell-family-you-are-safe/): How to let your family know you're safe after a disaster: why texts get through when calls fail, what to write, who to message and what to agree beforehand.
+- [20 Go Bag Hacks: Lighter, Drier, Cheaper](https://gobagplus.com/guides/go-bag-hacks/): Twenty practical go bag hacks: how to waterproof and lighten your emergency bag, a last-minute grab list, and how to build a go bag on a budget.
+- [How to Use GoBag+: Set Up Your Go Bag in 10 Minutes](https://gobagplus.com/guides/gobag-app-guide/): A step-by-step guide to GoBag+ for iPhone and iPad: build your go bag, set up your home reserve, add SOS contacts, use the document vault and expiry alerts.
 
 ## Facts about the app
 
@@ -53,15 +53,15 @@ The site also publishes free, sourced guides to emergency preparedness — check
 
 ## Other languages
 
-- Français: https://gobag.gredami.com/fr/ (guides: https://gobag.gredami.com/fr/guides/)
-- Deutsch: https://gobag.gredami.com/de/ (guides: https://gobag.gredami.com/de/guides/)
-- Español: https://gobag.gredami.com/es/ (guides: https://gobag.gredami.com/es/guides/)
-- Italiano: https://gobag.gredami.com/it/ (guides: https://gobag.gredami.com/it/guides/)
-- Português (Brasil): https://gobag.gredami.com/pt-br/ (guides: https://gobag.gredami.com/pt-br/guides/)
-- Português (Portugal): https://gobag.gredami.com/pt/ (guides: https://gobag.gredami.com/pt/guides/)
-- Русский: https://gobag.gredami.com/ru/ (guides: https://gobag.gredami.com/ru/guides/)
-- 日本語: https://gobag.gredami.com/ja/ (guides: https://gobag.gredami.com/ja/guides/)
-- Svenska: https://gobag.gredami.com/sv/ (guides: https://gobag.gredami.com/sv/guides/)
-- Norsk: https://gobag.gredami.com/no/ (guides: https://gobag.gredami.com/no/guides/)
-- Dansk: https://gobag.gredami.com/da/ (guides: https://gobag.gredami.com/da/guides/)
-- Suomi: https://gobag.gredami.com/fi/ (guides: https://gobag.gredami.com/fi/guides/)
+- Français: https://gobagplus.com/fr/ (guides: https://gobagplus.com/fr/guides/)
+- Deutsch: https://gobagplus.com/de/ (guides: https://gobagplus.com/de/guides/)
+- Español: https://gobagplus.com/es/ (guides: https://gobagplus.com/es/guides/)
+- Italiano: https://gobagplus.com/it/ (guides: https://gobagplus.com/it/guides/)
+- Português (Brasil): https://gobagplus.com/pt-br/ (guides: https://gobagplus.com/pt-br/guides/)
+- Português (Portugal): https://gobagplus.com/pt/ (guides: https://gobagplus.com/pt/guides/)
+- Русский: https://gobagplus.com/ru/ (guides: https://gobagplus.com/ru/guides/)
+- 日本語: https://gobagplus.com/ja/ (guides: https://gobagplus.com/ja/guides/)
+- Svenska: https://gobagplus.com/sv/ (guides: https://gobagplus.com/sv/guides/)
+- Norsk: https://gobagplus.com/no/ (guides: https://gobagplus.com/no/guides/)
+- Dansk: https://gobagplus.com/da/ (guides: https://gobagplus.com/da/guides/)
+- Suomi: https://gobagplus.com/fi/ (guides: https://gobagplus.com/fi/guides/)
