@@ -161,6 +161,8 @@ const urlFor = (lang, page = HOME) => ORIGIN + pathFor(lang, page);
 /* The picture a shared page shows. Each guide and the calculator have their
    own, in their own language, drawn by tools/assets.mjs; until it has been
    run for a page, the page falls back to the site's picture. */
+/* The app's own screens in a language, or the English ones until they are shot. */
+const screensOf = (lang) => (fs.existsSync(`screenshots/${lang}/gobag.jpg`) ? lang : 'en');
 const OG_DEFAULT = `${ORIGIN}/screenshots/og.jpg`;
 const ogSlug = (page) => (page.guide ? page.guide.slug : page.inGuides ? page.path.replace(/\/$/, '') : null);
 const ogMissing = new Set();
@@ -322,6 +324,15 @@ const breakShortTexts = (html) => html.replace(JA_SHORT, (m, open, t1, t2, inner
   });
   return open + body + close;
 });
+
+/* ── Danish numbers ───────────────────────────────────────────────────────────
+
+   Danish writes its emergency number 1-1-2 and its ranges 10-15, and a browser
+   ends a line at such a hyphen. This holds them together, in the page's own
+   text only: not in scripts, attributes or titles. */
+const holdNumbers = (html) => html.replace(/<(script|style|head|title|svg|textarea)\b[\s\S]*?<\/\1>|<[^>]+>|[^<]+/g,
+  (part) => (part.startsWith('<') ? part
+    : part.replace(/(?<![\w-])\d+(?:-\d+)+(?![\w-])/g, '<span class="nb">$&</span>')));
 
 /* Index of the closing tag that balances an element opened just before `from`. */
 function findClose(html, tag, from) {
@@ -1029,6 +1040,7 @@ for (const page of PAGES) {
     html = replaceRegion(html, 'switcher', renderSwitcher(lang, page));
     html = replaceRegion(html, 'fonts', lang === 'ja' ? `${fontCss}\n${jaCss}` : fontCss, 'css');
     if (lang === 'ja') html = breakShortTexts(html);
+    if (lang === 'da') html = holdNumbers(html);
     /* The calculator's script picks the plural; without it, fourteen takes the last form. */
     html = html.replace(/(<span class="calc-plural" data-forms="(?:[^"]*\|)?([^"|]+)"[^>]*>)days(?=<)/g, '$1$2');
 
