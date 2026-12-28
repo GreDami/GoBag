@@ -4301,8 +4301,19 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
     if (next !== -1) play(v[next]);
   }
   function rest() { v[0].pause(); v[1].pause(); }
-  load(0);
-  play(v[0]);
+  // The clip is fetched whole and played from memory: Cloudflare answers a
+  // Range request with the entire file, and Safari will not play a video from
+  // a server that does that.
+  function start() { load(0); resume(); }
+  if (window.fetch && window.URL && URL.createObjectURL) {
+    fetch(sky).then(function (r) {
+      if (!r.ok) throw new Error('film');
+      return r.blob();
+    }).then(function (b) {
+      var url = URL.createObjectURL(b);
+      src = [url, url];
+    }).catch(function () {}).then(start);
+  } else start();
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) {
       seen = es[0].isIntersecting;
