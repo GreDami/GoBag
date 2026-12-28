@@ -1565,8 +1565,8 @@
             filter: drop-shadow(0 6px 14px rgba(0,0,0,0.25));
         }
 
-        /* I'm OK: the app's round key in its socket, and the text it opens. The
-           key goes down when the card is hovered. */
+        /* I'm OK and I need help: the app's two round keys in their sockets, and
+           the text they open. The keys go down when the card is hovered. */
         .kf-ok {
             grid-area: ok;
             flex-direction: row;
@@ -1579,17 +1579,17 @@
         .kf-ok .kf-text { flex: 1; min-width: 0; }
         .kf-ok h3 { font-family: var(--display); font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 900; line-height: 1; letter-spacing: -0.2px; margin-bottom: 12px; }
         .kf-ok .kf-ok-siri { margin-top: 12px; font-weight: 600; color: var(--green-ink); }
-        .kf-ok-art { flex: 0 0 210px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+        .kf-ok-art { flex: 0 0 236px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
         .kf-ok-btn {
             position: relative;
-            width: 132px; height: 132px;
+            width: 104px; height: 104px;
             border-radius: 50%;
             background: linear-gradient(#c9c9c6, #ececea);
             box-shadow: inset 0 3px 7px rgba(22,33,61,0.28), 0 1px 0 #fff;
         }
         .kf-ok-btn i {
             position: absolute;
-            left: 9px; right: 9px; top: 1px; height: 114px;
+            left: 7px; right: 7px; top: 1px; height: 90px;
             border-radius: 50%;
             display: grid; place-items: center;
             color: #fff;
@@ -1600,7 +1600,16 @@
             transition: transform 0.18s ease, box-shadow 0.18s ease;
         }
         .kf-ok:hover .kf-ok-btn i { transform: translateY(8px); box-shadow: 0 1px 0 #218a3c, 0 2px 0 #1d7a35, 0 3px 0 #196c2e, 0 4px 0 #155c27, 0 6px 6px rgba(0,0,0,0.28); }
-        .kf-ok-btn svg { width: 62px; height: 62px; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.25)); }
+        .kf-ok-btn svg { width: 48px; height: 48px; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.25)); }
+        .kf-ok-keys { display: flex; gap: 22px; }
+        .kf-help-btn i {
+            background:
+                radial-gradient(42% 28% at 36% 20%, rgba(255,255,255,0.5), transparent 100%),
+                linear-gradient(#ff5b52, #e2342b);
+            box-shadow: 0 3px 0 #b92a22, 0 6px 0 #a5241d, 0 9px 0 #951f19, 0 12px 0 #831a15, 0 16px 12px rgba(0,0,0,0.28);
+        }
+        .kf-ok:hover .kf-help-btn i { box-shadow: 0 1px 0 #b92a22, 0 2px 0 #a5241d, 0 3px 0 #951f19, 0 4px 0 #831a15, 0 6px 6px rgba(0,0,0,0.28); }
+        .kf-ok-link { text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
         .kf-ok-msg {
             position: relative;
             padding: 10px 15px;
@@ -1665,6 +1674,7 @@
             .kf-ring { display: none; }
             .kf-ok { flex-direction: column; align-items: flex-start; gap: 26px; }
             .kf-ok-art { flex: none; align-self: center; max-width: 260px; }
+            .kf-ok .kf-text { width: 100%; }
             .kf-phone { width: min(280px, 80%); aspect-ratio: 660 / 760; margin: 26px auto 0; border-width: 7px; border-radius: 38px 38px 0 0; }
             .kf-family { padding-bottom: 92px; }
             .kf-family::after { left: 22px; bottom: 28px; }
@@ -2271,7 +2281,7 @@
         .step-dot.active::before { background: var(--green-ink); width: 26px; }
         .step-dot:hover::before { background: rgba(22,33,61,0.45); }
         .step-dot.active:hover::before { background: var(--green-ink); }
-        /* Ten 28px dots and the three 42px buttons need about 460px. Narrower
+        /* Eleven 28px dots and the three 42px buttons need about 490px. Narrower
            than that the dots take a row of their own above the buttons, and
            under 380px they shrink to 24px so the row still fits. */
         @media (max-width: 380px) {
@@ -3248,14 +3258,28 @@
             </div>
             <div class="how-step-card">
                 <div class="step-card-header">
-                    <h3 data-i18n="step3_h">Dites à vos proches que vous allez bien</h3>
-                    <p data-i18n="step3_p">Vos contacts d'urgence sont à portée d'un geste, tout comme un message déjà écrit pour votre famille. Il ne reste qu'à toucher Envoyer.</p>
+                    <h3 data-i18n="step3_h">« Je vais bien » ou « J'ai besoin d'aide »</h3>
+                    <p data-i18n="step3_p">Un geste ouvre un message déjà écrit pour votre famille, avec votre position si vous l'activez. Il ne reste qu'à toucher Envoyer.</p>
                 </div>
                 <div class="phone-mock">
                     <div class="phone-screen">
                         <picture>
                             <source srcset="/screenshots/fr/contacts.webp" type="image/webp">
                             <img src="/screenshots/fr/contacts.jpg" alt="" width="660" height="1434" loading="lazy" decoding="async">
+                        </picture>
+                    </div>
+                </div>
+            </div>
+            <div class="how-step-card">
+                <div class="step-card-header">
+                    <h3 data-i18n="step_disasters_h">Que peut-il arriver là où vous habitez ?</h3>
+                    <p data-i18n="step_disasters_p">Choisissez séisme, inondation, tempête ou feu de forêt : GoBag+ propose quoi ajouter à votre sac.</p>
+                </div>
+                <div class="phone-mock">
+                    <div class="phone-screen">
+                        <picture>
+                            <source srcset="/screenshots/fr/disasters.webp" type="image/webp">
+                            <img src="/screenshots/fr/disasters.jpg" alt="" width="660" height="1434" loading="lazy" decoding="async">
                         </picture>
                     </div>
                 </div>
@@ -3304,8 +3328,8 @@
             </div>
             <div class="how-step-card">
                 <div class="step-card-header">
-                    <h3 data-i18n="step2_h">Synchronisé sur tous vos appareils</h3>
-                    <p data-i18n="step2_p">Votre sac et votre réserve restent à jour sur iPhone et iPad via iCloud.</p>
+                    <h3 data-i18n="step2_h">Voyez où en est chaque sac</h3>
+                    <p data-i18n="step2_p">Chaque sac se remplit à mesure que vous le préparez et reste à jour sur iPhone et iPad via iCloud.</p>
                 </div>
                 <div class="phone-mock">
                     <div class="phone-screen">
@@ -3383,15 +3407,16 @@
                  text. -->
             <div class="steps-dots" id="stepsDots">
                 <button class="step-dot active" data-i="0" aria-label="Suivez vos réserves" data-i18n-attr="aria-label:step1_h"></button>
-                <button class="step-dot" data-i="1" aria-label="Dites à vos proches que vous allez bien" data-i18n-attr="aria-label:step3_h"></button>
-                <button class="step-dot" data-i="2" aria-label="Toutes les dates de péremption d'un coup d'œil" data-i18n-attr="aria-label:step_expiry_h"></button>
-                <button class="step-dot" data-i="3" aria-label="Scannez une étiquette" data-i18n-attr="aria-label:step_label_h"></button>
-                <button class="step-dot" data-i="4" aria-label="Scannez un code-barres" data-i18n-attr="aria-label:step_barcode_h"></button>
-                <button class="step-dot" data-i="5" aria-label="Synchronisé sur tous vos appareils" data-i18n-attr="aria-label:step2_h"></button>
-                <button class="step-dot" data-i="6" aria-label="Stockez vos documents importants" data-i18n-attr="aria-label:step4_h"></button>
-                <button class="step-dot" data-i="7" aria-label="Adaptez-le à votre foyer" data-i18n-attr="aria-label:step5_h"></button>
-                <button class="step-dot" data-i="8" aria-label="Votre niveau de préparation en un coup d'œil" data-i18n-attr="aria-label:step6_h"></button>
-                <button class="step-dot" data-i="9" aria-label="Tout au même endroit" data-i18n-attr="aria-label:step7_h"></button>
+                <button class="step-dot" data-i="1" aria-label="« Je vais bien » ou « J'ai besoin d'aide »" data-i18n-attr="aria-label:step3_h"></button>
+                <button class="step-dot" data-i="2" aria-label="Que peut-il arriver là où vous habitez ?" data-i18n-attr="aria-label:step_disasters_h"></button>
+                <button class="step-dot" data-i="3" aria-label="Toutes les dates de péremption d'un coup d'œil" data-i18n-attr="aria-label:step_expiry_h"></button>
+                <button class="step-dot" data-i="4" aria-label="Scannez une étiquette" data-i18n-attr="aria-label:step_label_h"></button>
+                <button class="step-dot" data-i="5" aria-label="Scannez un code-barres" data-i18n-attr="aria-label:step_barcode_h"></button>
+                <button class="step-dot" data-i="6" aria-label="Voyez où en est chaque sac" data-i18n-attr="aria-label:step2_h"></button>
+                <button class="step-dot" data-i="7" aria-label="Stockez vos documents importants" data-i18n-attr="aria-label:step4_h"></button>
+                <button class="step-dot" data-i="8" aria-label="Adaptez-le à votre foyer" data-i18n-attr="aria-label:step5_h"></button>
+                <button class="step-dot" data-i="9" aria-label="Votre niveau de préparation en un coup d'œil" data-i18n-attr="aria-label:step6_h"></button>
+                <button class="step-dot" data-i="10" aria-label="Tout au même endroit" data-i18n-attr="aria-label:step7_h"></button>
             </div>
             <button class="steps-btn" id="stepsNext" aria-label="Suivant" data-i18n-attr="aria-label:nav_next">&#8250;</button>
             <!-- WCAG 2.2.2 wants a way to stop anything that moves by itself
@@ -3418,7 +3443,7 @@
             <article class="kf kf-main reveal d1">
                 <div class="kf-text">
                     <h3 data-i18n="kfeat1_title">Sacs de survie &amp; réserve maison</h3>
-                    <p data-i18n="kfeat1_p">Organisez vos kits d'urgence par catégorie et suivez vos provisions avec les niveaux de stock et dates d'expiration — tout en un.</p>
+                    <p data-i18n="kfeat1_p">Organisez vos kits d'urgence par catégorie et suivez vos provisions avec les niveaux de stock et dates d'expiration — tout en un. Choisissez ce qui peut arriver là où vous habitez, et GoBag+ propose quoi ajouter.</p>
                 </div>
                 <div class="kf-ring" aria-hidden="true">
                     <picture>
@@ -3460,13 +3485,16 @@
             </article>
             <article class="kf kf-ok reveal d5">
                 <div class="kf-ok-art" aria-hidden="true">
-                    <span class="kf-ok-btn"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.8l4 4.2 8-10"/></svg></i></span>
-                    <span class="kf-ok-msg" data-i18n="kfeat6_msg">Je vais bien, je suis en lieu sûr. (14:32)</span>
+                    <span class="kf-ok-keys">
+                        <span class="kf-ok-btn"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.8l4 4.2 8-10"/></svg></i></span>
+                        <span class="kf-ok-btn kf-help-btn"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M12 5.2v8.4M12 18.8v.01"/></svg></i></span>
+                    </span>
+                    <span class="kf-ok-msg"><span data-i18n="kfeat6_msg">Je vais bien, je suis en lieu sûr. (14:32)</span><br><span data-i18n="kfeat6_place">Je suis ici :</span> <span class="kf-ok-link">maps.apple.com/…</span></span>
                 </div>
                 <div class="kf-text">
-                    <h3 data-i18n="kfeat6_title">« Je vais bien », en un geste</h3>
-                    <p data-i18n="kfeat6_p">Dans vos contacts d'urgence, le bouton vert ouvre un message déjà écrit, avec l'heure, uniquement pour vos contacts « Famille ». Il ne reste qu'à toucher Envoyer. C'est gratuit, avec ou sans Premium.</p>
-                    <p class="kf-ok-siri" data-i18n="kfeat6_siri">Ou dites à Siri : « Je vais bien avec GoBag »</p>
+                    <h3 data-i18n="kfeat6_title">« Je vais bien » ou « J'ai besoin d'aide », en un geste</h3>
+                    <p data-i18n="kfeat6_p">Dans vos contacts d'urgence, deux boutons ouvrent un message déjà écrit, avec l'heure et, si vous l'activez, votre position. Il est destiné à vos contacts « Famille » dans Messages, ou part par WhatsApp, Telegram ou une autre app. Il ne reste qu'à toucher Envoyer. C'est gratuit, avec ou sans Premium. Ces boutons n'appellent pas les secours.</p>
+                    <p class="kf-ok-siri" data-i18n="kfeat6_siri">Ou dites à Siri : « Je vais bien avec GoBag », « J'ai besoin d'aide avec GoBag »</p>
                 </div>
             </article>
             <article class="kf kf-family reveal d5">

@@ -133,7 +133,7 @@
       "name": "Comment GoBag+ m'aide-t-il à constituer mon kit ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "GoBag+ vous permet de créer des sacs de survie personnalisés selon 9 catégories et de suivre chaque article, avec votre niveau de préparation en un coup d'œil. Les objectifs s'ajustent automatiquement à la taille de votre foyer, pour toujours savoir ce qui est prêt et ce qui manque."
+        "text": "GoBag+ vous permet de créer des sacs de survie personnalisés selon 9 catégories et de suivre chaque article, avec votre niveau de préparation en un coup d'œil. Les objectifs s'ajustent automatiquement à la taille de votre foyer, pour toujours savoir ce qui est prêt et ce qui manque. Choisissez ce qui peut arriver là où vous habitez, par exemple un séisme, une inondation ou une tempête, et l'app propose quoi ajouter."
       }
     },
     {
@@ -149,7 +149,7 @@
       "name": "Puis-je avoir plusieurs sacs d'urgence ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Oui. Avec Premium — et pendant le mois offert — vous pouvez en avoir jusqu'à six, un par personne ou par voiture, chacun organisé par catégorie."
+        "text": "Oui. Avec Premium — et pendant le mois offert — vous pouvez en avoir jusqu'à six, un par personne ou par voiture, chacun organisé par catégorie. Dans la liste, chaque sac se remplit à mesure que vous le préparez."
       }
     },
     {
@@ -165,15 +165,15 @@
       "name": "À quoi sert le bouton SOS ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Il garde vos contacts d'urgence à portée d'un geste, pour les appeler instantanément — même sans internet. Vous y trouvez aussi le bouton « Je vais bien », qui prépare un message pour votre famille."
+        "text": "Il garde vos contacts d'urgence à portée d'un geste, pour les appeler instantanément — même sans internet. Vous y trouvez aussi les boutons « Je vais bien » et « J'ai besoin d'aide », qui préparent un message pour votre famille. Ils n'appellent pas les secours."
       }
     },
     {
       "@type": "Question",
-      "name": "Comment dire à ma famille que je suis en sécurité ?",
+      "name": "Comment dire à ma famille que je suis en sécurité, ou que j'ai besoin d'aide ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ouvrez vos contacts d'urgence et touchez le bouton vert « Je vais bien ». GoBag+ ouvre un message déjà écrit, avec l'heure, adressé uniquement à vos contacts « Famille ». Vous le vérifiez et touchez Envoyer : l'app n'envoie jamais rien toute seule, et le message a besoin d'un réseau pour partir. Vous pouvez aussi dire à Siri : « Je vais bien avec GoBag ». Le bouton est gratuit, avec ou sans Premium."
+        "text": "Ouvrez vos contacts d'urgence et touchez le bouton vert « Je vais bien » ou le rouge « J'ai besoin d'aide ». GoBag+ ouvre un message déjà écrit, avec l'heure et, si vous activez la localisation, un lien vers la carte qui montre où vous êtes. Dans Messages, il est adressé uniquement à vos contacts « Famille » ; « Envoyer avec une autre app » l'emporte dans WhatsApp, Telegram ou une autre app, et vous choisissez à qui l'envoyer. Vous le vérifiez et touchez Envoyer : l'app n'envoie jamais rien toute seule, et le message a besoin d'un réseau pour partir. Vous pouvez aussi dire à Siri : « Je vais bien avec GoBag » ou « J'ai besoin d'aide avec GoBag ». Les deux boutons sont gratuits, avec ou sans Premium. Ils écrivent à votre famille et n'appellent pas les secours : en cas de danger, appelez d'abord les urgences."
       }
     },
     {
@@ -213,7 +213,7 @@
       "name": "GoBag+ collecte-t-il ou vend-il mes données ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Non. L'app n'a ni outil d'analyse, ni régie publicitaire, ni suivi d'aucune sorte, et ne vend jamais vos informations. Les achats sont gérés par Apple : nous ne voyons jamais vos données de paiement."
+        "text": "Non. L'app n'a ni outil d'analyse, ni régie publicitaire, ni suivi d'aucune sorte, et ne vend jamais vos informations. Les achats sont gérés par Apple : nous ne voyons jamais vos données de paiement. Votre position n'est cherchée que si vous l'activez et touchez « Je vais bien » ou « J'ai besoin d'aide » : elle va dans votre message, n'est jamais conservée et ne nous parvient jamais."
       }
     },
     {
@@ -1659,8 +1659,8 @@
             filter: drop-shadow(0 6px 14px rgba(0,0,0,0.25));
         }
 
-        /* I'm OK: the app's round key in its socket, and the text it opens. The
-           key goes down when the card is hovered. */
+        /* I'm OK and I need help: the app's two round keys in their sockets, and
+           the text they open. The keys go down when the card is hovered. */
         .kf-ok {
             grid-area: ok;
             flex-direction: row;
@@ -1673,17 +1673,17 @@
         .kf-ok .kf-text { flex: 1; min-width: 0; }
         .kf-ok h3 { font-family: var(--display); font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 900; line-height: 1; letter-spacing: -0.2px; margin-bottom: 12px; }
         .kf-ok .kf-ok-siri { margin-top: 12px; font-weight: 600; color: var(--green-ink); }
-        .kf-ok-art { flex: 0 0 210px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+        .kf-ok-art { flex: 0 0 236px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
         .kf-ok-btn {
             position: relative;
-            width: 132px; height: 132px;
+            width: 104px; height: 104px;
             border-radius: 50%;
             background: linear-gradient(#c9c9c6, #ececea);
             box-shadow: inset 0 3px 7px rgba(22,33,61,0.28), 0 1px 0 #fff;
         }
         .kf-ok-btn i {
             position: absolute;
-            left: 9px; right: 9px; top: 1px; height: 114px;
+            left: 7px; right: 7px; top: 1px; height: 90px;
             border-radius: 50%;
             display: grid; place-items: center;
             color: #fff;
@@ -1694,7 +1694,16 @@
             transition: transform 0.18s ease, box-shadow 0.18s ease;
         }
         .kf-ok:hover .kf-ok-btn i { transform: translateY(8px); box-shadow: 0 1px 0 #218a3c, 0 2px 0 #1d7a35, 0 3px 0 #196c2e, 0 4px 0 #155c27, 0 6px 6px rgba(0,0,0,0.28); }
-        .kf-ok-btn svg { width: 62px; height: 62px; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.25)); }
+        .kf-ok-btn svg { width: 48px; height: 48px; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.25)); }
+        .kf-ok-keys { display: flex; gap: 22px; }
+        .kf-help-btn i {
+            background:
+                radial-gradient(42% 28% at 36% 20%, rgba(255,255,255,0.5), transparent 100%),
+                linear-gradient(#ff5b52, #e2342b);
+            box-shadow: 0 3px 0 #b92a22, 0 6px 0 #a5241d, 0 9px 0 #951f19, 0 12px 0 #831a15, 0 16px 12px rgba(0,0,0,0.28);
+        }
+        .kf-ok:hover .kf-help-btn i { box-shadow: 0 1px 0 #b92a22, 0 2px 0 #a5241d, 0 3px 0 #951f19, 0 4px 0 #831a15, 0 6px 6px rgba(0,0,0,0.28); }
+        .kf-ok-link { text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
         .kf-ok-msg {
             position: relative;
             padding: 10px 15px;
@@ -1759,6 +1768,7 @@
             .kf-ring { display: none; }
             .kf-ok { flex-direction: column; align-items: flex-start; gap: 26px; }
             .kf-ok-art { flex: none; align-self: center; max-width: 260px; }
+            .kf-ok .kf-text { width: 100%; }
             .kf-phone { width: min(280px, 80%); aspect-ratio: 660 / 760; margin: 26px auto 0; border-width: 7px; border-radius: 38px 38px 0 0; }
             .kf-family { padding-bottom: 92px; }
             .kf-family::after { left: 22px; bottom: 28px; }
@@ -2365,7 +2375,7 @@
         .step-dot.active::before { background: var(--green-ink); width: 26px; }
         .step-dot:hover::before { background: rgba(22,33,61,0.45); }
         .step-dot.active:hover::before { background: var(--green-ink); }
-        /* Ten 28px dots and the three 42px buttons need about 460px. Narrower
+        /* Eleven 28px dots and the three 42px buttons need about 490px. Narrower
            than that the dots take a row of their own above the buttons, and
            under 380px they shrink to 24px so the row still fits. */
         @media (max-width: 380px) {
@@ -3321,7 +3331,7 @@
                         <summary><span data-i18n="faq_q3">Comment GoBag+ m'aide-t-il à constituer mon kit ?</span>
                             <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                         </summary>
-                        <div class="faq-answer"><p data-i18n="faq_a3">GoBag+ vous permet de créer des sacs de survie personnalisés selon 9 catégories et de suivre chaque article, avec votre niveau de préparation en un coup d'œil. Les objectifs s'ajustent automatiquement à la taille de votre foyer, pour toujours savoir ce qui est prêt et ce qui manque.</p></div>
+                        <div class="faq-answer"><p data-i18n="faq_a3">GoBag+ vous permet de créer des sacs de survie personnalisés selon 9 catégories et de suivre chaque article, avec votre niveau de préparation en un coup d'œil. Les objectifs s'ajustent automatiquement à la taille de votre foyer, pour toujours savoir ce qui est prêt et ce qui manque. Choisissez ce qui peut arriver là où vous habitez, par exemple un séisme, une inondation ou une tempête, et l'app propose quoi ajouter.</p></div>
                     </details>
                     <details class="faq-item reveal">
                         <summary><span data-i18n="faq_q4">Puis-je suivre mes réserves à domicile et recevoir des alertes de péremption ?</span>
@@ -3333,7 +3343,7 @@
                         <summary><span data-i18n="faq_q8">Puis-je avoir plusieurs sacs d'urgence ?</span>
                             <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                         </summary>
-                        <div class="faq-answer"><p data-i18n="faq_a8">Oui. Avec Premium — et pendant le mois offert — vous pouvez en avoir jusqu'à six, un par personne ou par voiture, chacun organisé par catégorie.</p></div>
+                        <div class="faq-answer"><p data-i18n="faq_a8">Oui. Avec Premium — et pendant le mois offert — vous pouvez en avoir jusqu'à six, un par personne ou par voiture, chacun organisé par catégorie. Dans la liste, chaque sac se remplit à mesure que vous le préparez.</p></div>
                     </details>
                     <details class="faq-item reveal">
                         <summary><span data-i18n="faq_q9">Où ranger des copies de mes documents ?</span>
@@ -3345,13 +3355,13 @@
                         <summary><span data-i18n="faq_q10">À quoi sert le bouton SOS ?</span>
                             <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                         </summary>
-                        <div class="faq-answer"><p data-i18n="faq_a10">Il garde vos contacts d'urgence à portée d'un geste, pour les appeler instantanément — même sans internet. Vous y trouvez aussi le bouton « Je vais bien », qui prépare un message pour votre famille.</p></div>
+                        <div class="faq-answer"><p data-i18n="faq_a10">Il garde vos contacts d'urgence à portée d'un geste, pour les appeler instantanément — même sans internet. Vous y trouvez aussi les boutons « Je vais bien » et « J'ai besoin d'aide », qui préparent un message pour votre famille. Ils n'appellent pas les secours.</p></div>
                     </details>
                     <details class="faq-item reveal">
-                        <summary><span data-i18n="faq_q15">Comment dire à ma famille que je suis en sécurité ?</span>
+                        <summary><span data-i18n="faq_q15">Comment dire à ma famille que je suis en sécurité, ou que j'ai besoin d'aide ?</span>
                             <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                         </summary>
-                        <div class="faq-answer"><p data-i18n="faq_a15">Ouvrez vos contacts d'urgence et touchez le bouton vert « Je vais bien ». GoBag+ ouvre un message déjà écrit, avec l'heure, adressé uniquement à vos contacts « Famille ». Vous le vérifiez et touchez Envoyer : l'app n'envoie jamais rien toute seule, et le message a besoin d'un réseau pour partir. Vous pouvez aussi dire à Siri : « Je vais bien avec GoBag ». Le bouton est gratuit, avec ou sans Premium.</p></div>
+                        <div class="faq-answer"><p data-i18n="faq_a15">Ouvrez vos contacts d'urgence et touchez le bouton vert « Je vais bien » ou le rouge « J'ai besoin d'aide ». GoBag+ ouvre un message déjà écrit, avec l'heure et, si vous activez la localisation, un lien vers la carte qui montre où vous êtes. Dans Messages, il est adressé uniquement à vos contacts « Famille » ; « Envoyer avec une autre app » l'emporte dans WhatsApp, Telegram ou une autre app, et vous choisissez à qui l'envoyer. Vous le vérifiez et touchez Envoyer : l'app n'envoie jamais rien toute seule, et le message a besoin d'un réseau pour partir. Vous pouvez aussi dire à Siri : « Je vais bien avec GoBag » ou « J'ai besoin d'aide avec GoBag ». Les deux boutons sont gratuits, avec ou sans Premium. Ils écrivent à votre famille et n'appellent pas les secours : en cas de danger, appelez d'abord les urgences.</p></div>
                     </details>
                     <details class="faq-item reveal">
                         <summary><span data-i18n="faq_q11">Y a-t-il un widget pour l'écran d'accueil ?</span>
@@ -3391,7 +3401,7 @@
                         <summary><span data-i18n="faq_q14">GoBag+ collecte-t-il ou vend-il mes données ?</span>
                             <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                         </summary>
-                        <div class="faq-answer"><p data-i18n="faq_a14">Non. L'app n'a ni outil d'analyse, ni régie publicitaire, ni suivi d'aucune sorte, et ne vend jamais vos informations. Les achats sont gérés par Apple : nous ne voyons jamais vos données de paiement.</p></div>
+                        <div class="faq-answer"><p data-i18n="faq_a14">Non. L'app n'a ni outil d'analyse, ni régie publicitaire, ni suivi d'aucune sorte, et ne vend jamais vos informations. Les achats sont gérés par Apple : nous ne voyons jamais vos données de paiement. Votre position n'est cherchée que si vous l'activez et touchez « Je vais bien » ou « J'ai besoin d'aide » : elle va dans votre message, n'est jamais conservée et ne nous parvient jamais.</p></div>
                     </details>
                 </div>
             </div>
