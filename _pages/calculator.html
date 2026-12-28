@@ -219,6 +219,7 @@
   var lang = document.documentElement.lang || 'en';
   var en = lang === 'en';
   var ja = lang === 'ja';
+  var fi = lang === 'fi';
   var GAL = 3.785;
   /* Litres a day per person: the least, and with more for washing. */
   var rate = lang === 'sv' ? [3, 5] : [2, GAL];
@@ -269,11 +270,11 @@
       put('outToilets', (adults + children) * 5 * days);
       put('outGas', Math.ceil((adults + children) * 6 * days / 7));
     } else {
-      put('outWater', drink);
+      put('outWater', fi ? Math.ceil(people * 3 * days + petL) : drink);
       put('outWater2', full);
     }
     $('outPetNote').hidden = !(dogs + cats);
-    put('outKcal', (adults * 2000 + children * 1400) * days);
+    put('outKcal', (adults * (fi ? 2300 : 2000) + children * 1400) * days);
     put('outMeals', (adults + children) * 3 * days);
     put('outLights', adults + children);
     put('outBanks', adults);

@@ -187,7 +187,8 @@ gear for a household and a number of days. It is a page like pricing, with
 its words in `calc_*` strings; the script at its foot does the arithmetic with
 the rates the guides use (Ready.gov's gallon with hygiene, 2 L for drinking
 and cooking, 2,000 / 1,400 kcal). English leads with gallons, the others with
-the 2-litre minimum; the German page opens on BBK's ten days. Units that take
+the 2-litre minimum; the German page opens on BBK's ten days, the Finnish
+one counts Suomi.fi's 3 litres and opens on three days. Units that take
 a plural carry their forms in `calc_days_forms` (`день|дня|дней` in Russian,
 one form per plural category). The bar lights Guides on it, and its
 structured data is a `WebApplication` plus the `FAQPage` of its three
