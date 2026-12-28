@@ -1762,6 +1762,8 @@
         .rv-quote p { max-width: 54ch; font-size: clamp(1.15rem, 2.3vw, 1.6rem); line-height: 1.5; color: var(--text); font-weight: 500; letter-spacing: -0.012em; text-wrap: pretty; }
         .rv-quote .rv-title { font-family: var(--display); font-weight: 900; font-size: clamp(2.1rem, 4vw, 3rem); line-height: 1; letter-spacing: -0.2px; margin-bottom: 16px; }
         .rv-title:empty, .rv-note:empty { display: none; }
+        /* Siri speaks no Polish, so that line is empty there. */
+        .kf-ok-siri:empty { display: none; }
         .rv-note { margin-top: 14px; font-size: 0.82rem; color: var(--muted); font-style: italic; }
         .rv-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 16px; margin-top: clamp(26px, 3.5vw, 38px); padding-top: 24px; border-top: 1px solid rgba(22,33,61,0.08); }
         .rv-avatar {
