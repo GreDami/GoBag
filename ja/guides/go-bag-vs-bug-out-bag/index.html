@@ -1677,8 +1677,8 @@
             filter: drop-shadow(0 6px 14px rgba(0,0,0,0.25));
         }
 
-        /* I'm OK: the app's round key in its socket, and the text it opens. The
-           key goes down when the card is hovered. */
+        /* I'm OK and I need help: the app's two round keys in their sockets, and
+           the text they open. The keys go down when the card is hovered. */
         .kf-ok {
             grid-area: ok;
             flex-direction: row;
@@ -1691,17 +1691,17 @@
         .kf-ok .kf-text { flex: 1; min-width: 0; }
         .kf-ok h3 { font-family: var(--display); font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 900; line-height: 1; letter-spacing: -0.2px; margin-bottom: 12px; }
         .kf-ok .kf-ok-siri { margin-top: 12px; font-weight: 600; color: var(--green-ink); }
-        .kf-ok-art { flex: 0 0 210px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+        .kf-ok-art { flex: 0 0 236px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
         .kf-ok-btn {
             position: relative;
-            width: 132px; height: 132px;
+            width: 104px; height: 104px;
             border-radius: 50%;
             background: linear-gradient(#c9c9c6, #ececea);
             box-shadow: inset 0 3px 7px rgba(22,33,61,0.28), 0 1px 0 #fff;
         }
         .kf-ok-btn i {
             position: absolute;
-            left: 9px; right: 9px; top: 1px; height: 114px;
+            left: 7px; right: 7px; top: 1px; height: 90px;
             border-radius: 50%;
             display: grid; place-items: center;
             color: #fff;
@@ -1712,7 +1712,16 @@
             transition: transform 0.18s ease, box-shadow 0.18s ease;
         }
         .kf-ok:hover .kf-ok-btn i { transform: translateY(8px); box-shadow: 0 1px 0 #218a3c, 0 2px 0 #1d7a35, 0 3px 0 #196c2e, 0 4px 0 #155c27, 0 6px 6px rgba(0,0,0,0.28); }
-        .kf-ok-btn svg { width: 62px; height: 62px; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.25)); }
+        .kf-ok-btn svg { width: 48px; height: 48px; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.25)); }
+        .kf-ok-keys { display: flex; gap: 22px; }
+        .kf-help-btn i {
+            background:
+                radial-gradient(42% 28% at 36% 20%, rgba(255,255,255,0.5), transparent 100%),
+                linear-gradient(#ff5b52, #e2342b);
+            box-shadow: 0 3px 0 #b92a22, 0 6px 0 #a5241d, 0 9px 0 #951f19, 0 12px 0 #831a15, 0 16px 12px rgba(0,0,0,0.28);
+        }
+        .kf-ok:hover .kf-help-btn i { box-shadow: 0 1px 0 #b92a22, 0 2px 0 #a5241d, 0 3px 0 #951f19, 0 4px 0 #831a15, 0 6px 6px rgba(0,0,0,0.28); }
+        .kf-ok-link { text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
         .kf-ok-msg {
             position: relative;
             padding: 10px 15px;
@@ -1777,6 +1786,7 @@
             .kf-ring { display: none; }
             .kf-ok { flex-direction: column; align-items: flex-start; gap: 26px; }
             .kf-ok-art { flex: none; align-self: center; max-width: 260px; }
+            .kf-ok .kf-text { width: 100%; }
             .kf-phone { width: min(280px, 80%); aspect-ratio: 660 / 760; margin: 26px auto 0; border-width: 7px; border-radius: 38px 38px 0 0; }
             .kf-family { padding-bottom: 92px; }
             .kf-family::after { left: 22px; bottom: 28px; }
@@ -2383,7 +2393,7 @@
         .step-dot.active::before { background: var(--green-ink); width: 26px; }
         .step-dot:hover::before { background: rgba(22,33,61,0.45); }
         .step-dot.active:hover::before { background: var(--green-ink); }
-        /* Ten 28px dots and the three 42px buttons need about 460px. Narrower
+        /* Eleven 28px dots and the three 42px buttons need about 490px. Narrower
            than that the dots take a row of their own above the buttons, and
            under 380px they shrink to 24px so the row still fits. */
         @media (max-width: 380px) {
@@ -3370,7 +3380,7 @@
 <div class="guide-faq">
     <h3>防災リュックと<wbr>非常用持ち出し袋は<wbr>同じ<wbr>物ですか？</h3>
     <p>はい、どちらも避難するときに持ち出す物をまとめた袋のことです。両手が空き、体への負担が少ないリュックが向いています。</p>
-    <h3>「一次の<wbr>備え」<wbr>「二次の<wbr>備え」とは<wbr>何ですか？</h3>
+    <h3>「一次の備え」<wbr>「二次の備え」とは<wbr>何ですか？</h3>
     <p>避難するときにすぐ持ち出す物を一次、災害の後に自宅などで生活を続けるための備蓄を二次と呼ぶことがあります。防災リュックが一次、家の備蓄が二次にあたります。</p>
     <h3>マンションでも<wbr>防災リュックは<wbr>必要ですか？</h3>
     <p>必要です。自宅で過ごす場合が多くても、火災や建物の損傷で離れなければならないことがあります。エレベーターが止まると水を運ぶのが大変なので、家の備蓄も多めにしておきましょう。</p>

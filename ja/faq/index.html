@@ -129,7 +129,7 @@
       "name": "GoBag+は防災リュックの準備にどう役立ちますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "9つのカテゴリの基本リストから始めて、入れた物にチェックを付けるだけです。準備の進み具合がひと目でわかり、自分のアイテムやカテゴリも追加できます。備蓄品の目標は、家族の人数に合わせて自動で計算されます。"
+        "text": "9つのカテゴリの基本リストから始めて、入れた物にチェックを付けるだけです。準備の進み具合がひと目でわかり、自分のアイテムやカテゴリも追加できます。備蓄品の目標は、家族の人数に合わせて自動で計算されます。お住まいの地域で起こりうる災害（地震、洪水、台風など）を選ぶと、追加するとよい物も提案されます。"
       }
     },
     {
@@ -145,7 +145,7 @@
       "name": "防災リュックを複数作れますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "はい。プレミアムと最初の無料の1か月では、6個まで作れます。家族1人に1つ、車に1つなど、それぞれカテゴリごとに整理できます。"
+        "text": "はい。プレミアムと最初の無料の1か月では、6個まで作れます。家族1人に1つ、車に1つなど、それぞれカテゴリごとに整理できます。一覧では、物を入れるほどリュックの絵に色が満ちていきます。"
       }
     },
     {
@@ -161,15 +161,15 @@
       "name": "緊急連絡先のボタンでは何ができますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "登録した緊急連絡先に、ワンタップで電話をかけられます。連絡先はインターネットにつながっていなくても見られます。家族へのメッセージを用意する「無事です」ボタンもここにあります。GoBag+から119番や110番に通報されることはありません。"
+        "text": "登録した緊急連絡先に、ワンタップで電話をかけられます。連絡先はインターネットにつながっていなくても見られます。家族へのメッセージを用意する「無事です」ボタンと「助けが必要です」ボタンもここにあります。GoBag+から119番や110番に通報されることはありません。"
       }
     },
     {
       "@type": "Question",
-      "name": "家族に無事を伝えるにはどうすればよいですか？",
+      "name": "家族に無事を伝えたり、助けを求めたりするにはどうすればよいですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "緊急連絡先を開き、緑の「無事です」ボタンをタップしてください。時刻入りのメッセージが、「家族」の連絡先だけを宛先にして開きます。内容を確認して「送信」をタップします。アプリが勝手に送信することはなく、送信には通信環境が必要です。Siriに「GoBagで無事を伝える」と話しかけることもできます。このボタンは、プレミアムに登録していなくても無料で使えます。"
+        "text": "緊急連絡先を開き、緑の「無事です」ボタンか、赤の「助けが必要です」ボタンをタップしてください。時刻入りのメッセージが、書かれた状態で開きます。位置情報をオンにしていれば、現在地の地図へのリンクも入ります。「メッセージ」では「家族」の連絡先だけが宛先になります。「別のアプリで送信」を選ぶと、LINEなどのアプリで、送る相手をその場で選んで送れます。内容を確認して「送信」をタップします。アプリが勝手に送信することはなく、送信には通信環境が必要です。Siriに「GoBagで無事を伝える」「GoBagで助けを求める」と話しかけることもできます。どちらのボタンも、プレミアムに登録していなくても無料で使えます。メッセージの送信先は家族で、119番や110番には通報されません。危険が迫っているときは、まず119番か110番に電話してください。"
       }
     },
     {
@@ -209,7 +209,7 @@
       "name": "データを収集したり販売したりしますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "いいえ。アプリには分析ツールも広告も追跡機能もなく、データを販売することもありません。購入の手続きはAppleが行うため、当社がお支払い情報を見ることもありません。"
+        "text": "いいえ。アプリには分析ツールも広告も追跡機能もなく、データを販売することもありません。購入の手続きはAppleが行うため、当社がお支払い情報を見ることもありません。位置情報は、オンにしたうえで「無事です」か「助けが必要です」をタップしたときだけ調べ、メッセージに入れます。保存されることも、当社に送られることもありません。"
       }
     },
     {
@@ -1700,8 +1700,8 @@
             filter: drop-shadow(0 6px 14px rgba(0,0,0,0.25));
         }
 
-        /* I'm OK: the app's round key in its socket, and the text it opens. The
-           key goes down when the card is hovered. */
+        /* I'm OK and I need help: the app's two round keys in their sockets, and
+           the text they open. The keys go down when the card is hovered. */
         .kf-ok {
             grid-area: ok;
             flex-direction: row;
@@ -1714,17 +1714,17 @@
         .kf-ok .kf-text { flex: 1; min-width: 0; }
         .kf-ok h3 { font-family: var(--display); font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 900; line-height: 1; letter-spacing: -0.2px; margin-bottom: 12px; }
         .kf-ok .kf-ok-siri { margin-top: 12px; font-weight: 600; color: var(--green-ink); }
-        .kf-ok-art { flex: 0 0 210px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+        .kf-ok-art { flex: 0 0 236px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
         .kf-ok-btn {
             position: relative;
-            width: 132px; height: 132px;
+            width: 104px; height: 104px;
             border-radius: 50%;
             background: linear-gradient(#c9c9c6, #ececea);
             box-shadow: inset 0 3px 7px rgba(22,33,61,0.28), 0 1px 0 #fff;
         }
         .kf-ok-btn i {
             position: absolute;
-            left: 9px; right: 9px; top: 1px; height: 114px;
+            left: 7px; right: 7px; top: 1px; height: 90px;
             border-radius: 50%;
             display: grid; place-items: center;
             color: #fff;
@@ -1735,7 +1735,16 @@
             transition: transform 0.18s ease, box-shadow 0.18s ease;
         }
         .kf-ok:hover .kf-ok-btn i { transform: translateY(8px); box-shadow: 0 1px 0 #218a3c, 0 2px 0 #1d7a35, 0 3px 0 #196c2e, 0 4px 0 #155c27, 0 6px 6px rgba(0,0,0,0.28); }
-        .kf-ok-btn svg { width: 62px; height: 62px; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.25)); }
+        .kf-ok-btn svg { width: 48px; height: 48px; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.25)); }
+        .kf-ok-keys { display: flex; gap: 22px; }
+        .kf-help-btn i {
+            background:
+                radial-gradient(42% 28% at 36% 20%, rgba(255,255,255,0.5), transparent 100%),
+                linear-gradient(#ff5b52, #e2342b);
+            box-shadow: 0 3px 0 #b92a22, 0 6px 0 #a5241d, 0 9px 0 #951f19, 0 12px 0 #831a15, 0 16px 12px rgba(0,0,0,0.28);
+        }
+        .kf-ok:hover .kf-help-btn i { box-shadow: 0 1px 0 #b92a22, 0 2px 0 #a5241d, 0 3px 0 #951f19, 0 4px 0 #831a15, 0 6px 6px rgba(0,0,0,0.28); }
+        .kf-ok-link { text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
         .kf-ok-msg {
             position: relative;
             padding: 10px 15px;
@@ -1800,6 +1809,7 @@
             .kf-ring { display: none; }
             .kf-ok { flex-direction: column; align-items: flex-start; gap: 26px; }
             .kf-ok-art { flex: none; align-self: center; max-width: 260px; }
+            .kf-ok .kf-text { width: 100%; }
             .kf-phone { width: min(280px, 80%); aspect-ratio: 660 / 760; margin: 26px auto 0; border-width: 7px; border-radius: 38px 38px 0 0; }
             .kf-family { padding-bottom: 92px; }
             .kf-family::after { left: 22px; bottom: 28px; }
@@ -2406,7 +2416,7 @@
         .step-dot.active::before { background: var(--green-ink); width: 26px; }
         .step-dot:hover::before { background: rgba(22,33,61,0.45); }
         .step-dot.active:hover::before { background: var(--green-ink); }
-        /* Ten 28px dots and the three 42px buttons need about 460px. Narrower
+        /* Eleven 28px dots and the three 42px buttons need about 490px. Narrower
            than that the dots take a row of their own above the buttons, and
            under 380px they shrink to 24px so the row still fits. */
         @media (max-width: 380px) {
@@ -3361,7 +3371,7 @@
                         <summary><span data-i18n="faq_q3">GoBag+は<wbr>防災リュックの<wbr>準備にどう<wbr>役立ちますか？</span>
                             <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                         </summary>
-                        <div class="faq-answer"><p data-i18n="faq_a3">9つのカテゴリの基本リストから始めて、入れた物にチェックを付けるだけです。準備の進み具合がひと目でわかり、自分のアイテムやカテゴリも追加できます。備蓄品の目標は、家族の人数に合わせて自動で計算されます。</p></div>
+                        <div class="faq-answer"><p data-i18n="faq_a3">9つのカテゴリの基本リストから始めて、入れた物にチェックを付けるだけです。準備の進み具合がひと目でわかり、自分のアイテムやカテゴリも追加できます。備蓄品の目標は、家族の人数に合わせて自動で計算されます。お住まいの地域で起こりうる災害（地震、洪水、台風など）を選ぶと、追加するとよい物も提案されます。</p></div>
                     </details>
                     <details class="faq-item reveal">
                         <summary><span data-i18n="faq_q4">家の<wbr>備蓄や<wbr>賞味期限も<wbr>管理できますか？</span>
@@ -3373,7 +3383,7 @@
                         <summary><span data-i18n="faq_q8">防災リュックを<wbr>複数作れますか？</span>
                             <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                         </summary>
-                        <div class="faq-answer"><p data-i18n="faq_a8">はい。プレミアムと最初の無料の1か月では、6個まで作れます。家族1人に1つ、車に1つなど、それぞれカテゴリごとに整理できます。</p></div>
+                        <div class="faq-answer"><p data-i18n="faq_a8">はい。プレミアムと最初の無料の1か月では、6個まで作れます。家族1人に1つ、車に1つなど、それぞれカテゴリごとに整理できます。一覧では、物を入れるほどリュックの絵に色が満ちていきます。</p></div>
                     </details>
                     <details class="faq-item reveal">
                         <summary><span data-i18n="faq_q9">書類の<wbr>控えはどこに<wbr>保管しますか？</span>
@@ -3385,13 +3395,13 @@
                         <summary><span data-i18n="faq_q10">緊急連絡先の<wbr>ボタンでは<wbr>何ができますか？</span>
                             <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                         </summary>
-                        <div class="faq-answer"><p data-i18n="faq_a10">登録した緊急連絡先に、ワンタップで電話をかけられます。連絡先はインターネットにつながっていなくても見られます。家族へのメッセージを用意する「無事です」ボタンもここにあります。GoBag+から119番や110番に通報されることはありません。</p></div>
+                        <div class="faq-answer"><p data-i18n="faq_a10">登録した緊急連絡先に、ワンタップで電話をかけられます。連絡先はインターネットにつながっていなくても見られます。家族へのメッセージを用意する「無事です」ボタンと「助けが必要です」ボタンもここにあります。GoBag+から119番や110番に通報されることはありません。</p></div>
                     </details>
                     <details class="faq-item reveal">
-                        <summary><span data-i18n="faq_q15">家族に<wbr>無事を<wbr>伝えるにはどうすればよいですか？</span>
+                        <summary><span data-i18n="faq_q15">家族に<wbr>無事を<wbr>伝えたり、<wbr>助けを<wbr>求めたりするにはどうすればよいですか？</span>
                             <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                         </summary>
-                        <div class="faq-answer"><p data-i18n="faq_a15">緊急連絡先を開き、緑の「無事です」ボタンをタップしてください。時刻入りのメッセージが、「家族」の連絡先だけを宛先にして開きます。内容を確認して「送信」をタップします。アプリが勝手に送信することはなく、送信には通信環境が必要です。Siriに「GoBagで無事を伝える」と話しかけることもできます。このボタンは、プレミアムに登録していなくても無料で使えます。</p></div>
+                        <div class="faq-answer"><p data-i18n="faq_a15">緊急連絡先を開き、緑の「無事です」ボタンか、赤の「助けが必要です」ボタンをタップしてください。時刻入りのメッセージが、書かれた状態で開きます。位置情報をオンにしていれば、現在地の地図へのリンクも入ります。「メッセージ」では「家族」の連絡先だけが宛先になります。「別のアプリで送信」を選ぶと、LINEなどのアプリで、送る相手をその場で選んで送れます。内容を確認して「送信」をタップします。アプリが勝手に送信することはなく、送信には通信環境が必要です。Siriに「GoBagで無事を伝える」「GoBagで助けを求める」と話しかけることもできます。どちらのボタンも、プレミアムに登録していなくても無料で使えます。メッセージの送信先は家族で、119番や110番には通報されません。危険が迫っているときは、まず119番か110番に電話してください。</p></div>
                     </details>
                     <details class="faq-item reveal">
                         <summary><span data-i18n="faq_q11">ホーム画面の<wbr>ウィジェットはありますか？</span>
@@ -3431,7 +3441,7 @@
                         <summary><span data-i18n="faq_q14">データを<wbr>収集したり<wbr>販売したりしますか？</span>
                             <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                         </summary>
-                        <div class="faq-answer"><p data-i18n="faq_a14">いいえ。アプリには分析ツールも広告も追跡機能もなく、データを販売することもありません。購入の手続きはAppleが行うため、当社がお支払い情報を見ることもありません。</p></div>
+                        <div class="faq-answer"><p data-i18n="faq_a14">いいえ。アプリには分析ツールも広告も追跡機能もなく、データを販売することもありません。購入の手続きはAppleが行うため、当社がお支払い情報を見ることもありません。位置情報は、オンにしたうえで「無事です」か「助けが必要です」をタップしたときだけ調べ、メッセージに入れます。保存されることも、当社に送られることもありません。</p></div>
                     </details>
                 </div>
             </div>

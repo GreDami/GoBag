@@ -113,7 +113,7 @@
   "mainEntityOfPage": "https://gobag.gredami.com/es/guides/tell-family-you-are-safe/",
   "image": "https://gobag.gredami.com/img/og/es/tell-family-you-are-safe.jpg",
   "datePublished": "2026-12-23",
-  "dateModified": "2026-12-23",
+  "dateModified": "2026-12-27",
   "articleSection": "Guías",
   "isPartOf": {
     "@type": "WebSite",
@@ -1631,8 +1631,8 @@
             filter: drop-shadow(0 6px 14px rgba(0,0,0,0.25));
         }
 
-        /* I'm OK: the app's round key in its socket, and the text it opens. The
-           key goes down when the card is hovered. */
+        /* I'm OK and I need help: the app's two round keys in their sockets, and
+           the text they open. The keys go down when the card is hovered. */
         .kf-ok {
             grid-area: ok;
             flex-direction: row;
@@ -1645,17 +1645,17 @@
         .kf-ok .kf-text { flex: 1; min-width: 0; }
         .kf-ok h3 { font-family: var(--display); font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 900; line-height: 1; letter-spacing: -0.2px; margin-bottom: 12px; }
         .kf-ok .kf-ok-siri { margin-top: 12px; font-weight: 600; color: var(--green-ink); }
-        .kf-ok-art { flex: 0 0 210px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+        .kf-ok-art { flex: 0 0 236px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
         .kf-ok-btn {
             position: relative;
-            width: 132px; height: 132px;
+            width: 104px; height: 104px;
             border-radius: 50%;
             background: linear-gradient(#c9c9c6, #ececea);
             box-shadow: inset 0 3px 7px rgba(22,33,61,0.28), 0 1px 0 #fff;
         }
         .kf-ok-btn i {
             position: absolute;
-            left: 9px; right: 9px; top: 1px; height: 114px;
+            left: 7px; right: 7px; top: 1px; height: 90px;
             border-radius: 50%;
             display: grid; place-items: center;
             color: #fff;
@@ -1666,7 +1666,16 @@
             transition: transform 0.18s ease, box-shadow 0.18s ease;
         }
         .kf-ok:hover .kf-ok-btn i { transform: translateY(8px); box-shadow: 0 1px 0 #218a3c, 0 2px 0 #1d7a35, 0 3px 0 #196c2e, 0 4px 0 #155c27, 0 6px 6px rgba(0,0,0,0.28); }
-        .kf-ok-btn svg { width: 62px; height: 62px; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.25)); }
+        .kf-ok-btn svg { width: 48px; height: 48px; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.25)); }
+        .kf-ok-keys { display: flex; gap: 22px; }
+        .kf-help-btn i {
+            background:
+                radial-gradient(42% 28% at 36% 20%, rgba(255,255,255,0.5), transparent 100%),
+                linear-gradient(#ff5b52, #e2342b);
+            box-shadow: 0 3px 0 #b92a22, 0 6px 0 #a5241d, 0 9px 0 #951f19, 0 12px 0 #831a15, 0 16px 12px rgba(0,0,0,0.28);
+        }
+        .kf-ok:hover .kf-help-btn i { box-shadow: 0 1px 0 #b92a22, 0 2px 0 #a5241d, 0 3px 0 #951f19, 0 4px 0 #831a15, 0 6px 6px rgba(0,0,0,0.28); }
+        .kf-ok-link { text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
         .kf-ok-msg {
             position: relative;
             padding: 10px 15px;
@@ -1731,6 +1740,7 @@
             .kf-ring { display: none; }
             .kf-ok { flex-direction: column; align-items: flex-start; gap: 26px; }
             .kf-ok-art { flex: none; align-self: center; max-width: 260px; }
+            .kf-ok .kf-text { width: 100%; }
             .kf-phone { width: min(280px, 80%); aspect-ratio: 660 / 760; margin: 26px auto 0; border-width: 7px; border-radius: 38px 38px 0 0; }
             .kf-family { padding-bottom: 92px; }
             .kf-family::after { left: 22px; bottom: 28px; }
@@ -2337,7 +2347,7 @@
         .step-dot.active::before { background: var(--green-ink); width: 26px; }
         .step-dot:hover::before { background: rgba(22,33,61,0.45); }
         .step-dot.active:hover::before { background: var(--green-ink); }
-        /* Ten 28px dots and the three 42px buttons need about 460px. Narrower
+        /* Eleven 28px dots and the three 42px buttons need about 490px. Narrower
            than that the dots take a row of their own above the buttons, and
            under 380px they shrink to 24px so the row still fits. */
         @media (max-width: 380px) {
@@ -3242,7 +3252,7 @@
             <p class="page-head-label"><a href="/es/guides/" data-i18n="guides_label">Guías</a></p>
             <h1>Cómo avisar a tu familia de que <span>estás a salvo</span></h1>
 <p class="page-head-lead">Tras una emergencia, lo primero que quieren saber los tuyos es si estás bien. Así puedes decírselo, incluso con las líneas saturadas.</p>
-            <p class="guide-updated">Actualizado el <time datetime="2026-12-23">23 de diciembre de 2026</time></p>
+            <p class="guide-updated">Actualizado el <time datetime="2026-12-27">27 de diciembre de 2026</time></p>
         </div>
     </div>
 </section>
@@ -3261,7 +3271,7 @@
                     <li><a href="#who">A quién enviarlo</a></li>
                     <li><a href="#agree">Acordadlo antes</a></li>
                     <li><a href="#no-signal">Si el mensaje no sale</a></li>
-                    <li><a href="#gobag">En GoBag+: el botón «Estoy bien»</a></li>
+                    <li><a href="#gobag">En GoBag+: «Estoy bien» y «Necesito ayuda»</a></li>
                     <li><a href="#faq">Preguntas frecuentes</a></li>
                     <li><a href="#sources">Fuentes</a></li>
                 </ul>
@@ -3306,14 +3316,15 @@
 <h2 id="no-signal">Si el mensaje no sale</h2>
 <p>Espera unos minutos y vuelve a intentarlo, o ve a un lugar con mejor cobertura. Activa el modo de bajo consumo y no lo reenvíes cada pocos segundos. Si no hay red en absoluto, ve al punto de encuentro que acordasteis: para eso está.</p>
 
-<h2 id="gobag">En GoBag+: el botón «Estoy bien»</h2>
-<p>Con los nervios, hasta un mensaje corto cuesta. En GoBag+, abre tus contactos de emergencia y toca el botón verde «Estoy bien»: se abre un mensaje ya escrito, con la hora, dirigido solo a tus contactos de «Familia». Puedes añadir dónde estás y tocar Enviar. O dile a Siri: «Estoy bien con GoBag».</p>
+<h2 id="gobag">En GoBag+: «Estoy bien» y «Necesito ayuda»</h2>
+<p>Con los nervios, hasta un mensaje corto cuesta. En GoBag+, abre tus contactos de emergencia y toca el botón verde «Estoy bien»: se abre un mensaje ya escrito, con la hora, dirigido solo a tus contactos de «Familia». Revísalo y toca Enviar. O dile a Siri: «Estoy bien con GoBag».</p>
+<p>Al lado, el botón rojo «Necesito ayuda» prepara un mensaje para el caso contrario. Activa la ubicación y los dos mensajes dirán también dónde estás, con un enlace al mapa; solo se busca cuando tocas el botón y nunca se guarda. Si tu familia usa WhatsApp, Telegram u otra app, «Enviar con otra app» lleva allí el mismo mensaje y tú eliges a quién enviarlo.</p>
 <figure class="guide-shot">
-    <img src="/screenshots/es/contacts.webp" alt="Los contactos de emergencia de GoBag+ con el botón verde «Estoy bien» encima de los grupos Familia, Médico y Autoridad" width="660" height="1434" loading="lazy" decoding="async">
-    <figcaption>El botón «Estoy bien» escribe solo a tus contactos de «Familia».</figcaption>
+    <img src="/screenshots/es/contacts.webp" alt="Los contactos de emergencia de GoBag+ con los botones verde «Estoy bien» y rojo «Necesito ayuda» encima de los grupos Familia, Médico y Autoridad" width="660" height="1434" loading="lazy" decoding="async">
+    <figcaption>«Estoy bien» y «Necesito ayuda» escriben a tus contactos de «Familia».</figcaption>
 </figure>
 <div class="guide-note is-app">
-    <p><strong>Gratis, con o sin Premium.</strong> GoBag+ nunca envía nada por su cuenta: ves el mensaje y tocas Enviar. Como cualquier mensaje, necesita cobertura para salir.</p>
+    <p><strong>Gratis, con o sin Premium.</strong> GoBag+ nunca envía nada por su cuenta: ves el mensaje y tocas Enviar. Como cualquier mensaje, necesita cobertura para salir. Estos botones no llaman a emergencias: si estás en peligro, llama primero al 112.</p>
     <a class="guide-note-cta" href="https://apps.apple.com/app/id6760232332" target="_blank" rel="noopener">Prueba GoBag+ gratis 30 días <span aria-hidden="true">→</span></a>
 </div>
 

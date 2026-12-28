@@ -285,7 +285,11 @@ const JA_ENDS = /[\p{Script=Hiragana}、。：？！」）]$/u;
    持ち出し袋, and words made of two verbs, like 買い切り and 取り戻す. */
 const jaGlued = (before, word) => /(^|[^\p{Script=Hiragana}])[おご]$|\dか$/u.test(before)
   || /(使い|取り|手回し|洗い|痛み|買い|閉じ|飲み|持ち|立ち|読み|切り|置き|組み|引き)$/.test(before)
-  || (word === '方' && !before.endsWith('の')) || word === '袋';
+  || (word === '方' && !before.endsWith('の')) || word === '袋'
+  || inShortQuote(before);
+/* A button's name of up to nine characters stays whole: 「助けが必要です」. A
+   longer quote is a line of its own on a phone, so it may break. */
+const inShortQuote = (before) => /「[^「」]{1,8}$/u.test(before);
 /* `before` is the heading's text so far, so that a phrase starting in a
    <span> of its own gets its break as well. */
 function jaPhrases(text, before) {

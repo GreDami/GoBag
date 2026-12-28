@@ -1634,8 +1634,8 @@
             filter: drop-shadow(0 6px 14px rgba(0,0,0,0.25));
         }
 
-        /* I'm OK: the app's round key in its socket, and the text it opens. The
-           key goes down when the card is hovered. */
+        /* I'm OK and I need help: the app's two round keys in their sockets, and
+           the text they open. The keys go down when the card is hovered. */
         .kf-ok {
             grid-area: ok;
             flex-direction: row;
@@ -1648,17 +1648,17 @@
         .kf-ok .kf-text { flex: 1; min-width: 0; }
         .kf-ok h3 { font-family: var(--display); font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 900; line-height: 1; letter-spacing: -0.2px; margin-bottom: 12px; }
         .kf-ok .kf-ok-siri { margin-top: 12px; font-weight: 600; color: var(--green-ink); }
-        .kf-ok-art { flex: 0 0 210px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+        .kf-ok-art { flex: 0 0 236px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
         .kf-ok-btn {
             position: relative;
-            width: 132px; height: 132px;
+            width: 104px; height: 104px;
             border-radius: 50%;
             background: linear-gradient(#c9c9c6, #ececea);
             box-shadow: inset 0 3px 7px rgba(22,33,61,0.28), 0 1px 0 #fff;
         }
         .kf-ok-btn i {
             position: absolute;
-            left: 9px; right: 9px; top: 1px; height: 114px;
+            left: 7px; right: 7px; top: 1px; height: 90px;
             border-radius: 50%;
             display: grid; place-items: center;
             color: #fff;
@@ -1669,7 +1669,16 @@
             transition: transform 0.18s ease, box-shadow 0.18s ease;
         }
         .kf-ok:hover .kf-ok-btn i { transform: translateY(8px); box-shadow: 0 1px 0 #218a3c, 0 2px 0 #1d7a35, 0 3px 0 #196c2e, 0 4px 0 #155c27, 0 6px 6px rgba(0,0,0,0.28); }
-        .kf-ok-btn svg { width: 62px; height: 62px; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.25)); }
+        .kf-ok-btn svg { width: 48px; height: 48px; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.25)); }
+        .kf-ok-keys { display: flex; gap: 22px; }
+        .kf-help-btn i {
+            background:
+                radial-gradient(42% 28% at 36% 20%, rgba(255,255,255,0.5), transparent 100%),
+                linear-gradient(#ff5b52, #e2342b);
+            box-shadow: 0 3px 0 #b92a22, 0 6px 0 #a5241d, 0 9px 0 #951f19, 0 12px 0 #831a15, 0 16px 12px rgba(0,0,0,0.28);
+        }
+        .kf-ok:hover .kf-help-btn i { box-shadow: 0 1px 0 #b92a22, 0 2px 0 #a5241d, 0 3px 0 #951f19, 0 4px 0 #831a15, 0 6px 6px rgba(0,0,0,0.28); }
+        .kf-ok-link { text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
         .kf-ok-msg {
             position: relative;
             padding: 10px 15px;
@@ -1734,6 +1743,7 @@
             .kf-ring { display: none; }
             .kf-ok { flex-direction: column; align-items: flex-start; gap: 26px; }
             .kf-ok-art { flex: none; align-self: center; max-width: 260px; }
+            .kf-ok .kf-text { width: 100%; }
             .kf-phone { width: min(280px, 80%); aspect-ratio: 660 / 760; margin: 26px auto 0; border-width: 7px; border-radius: 38px 38px 0 0; }
             .kf-family { padding-bottom: 92px; }
             .kf-family::after { left: 22px; bottom: 28px; }
@@ -2340,7 +2350,7 @@
         .step-dot.active::before { background: var(--green-ink); width: 26px; }
         .step-dot:hover::before { background: rgba(22,33,61,0.45); }
         .step-dot.active:hover::before { background: var(--green-ink); }
-        /* Ten 28px dots and the three 42px buttons need about 460px. Narrower
+        /* Eleven 28px dots and the three 42px buttons need about 490px. Narrower
            than that the dots take a row of their own above the buttons, and
            under 380px they shrink to 24px so the row still fits. */
         @media (max-width: 380px) {
@@ -3295,10 +3305,15 @@
 <h2 id="go-bag">2. Build your go bag</h2>
 <p>Tap the backpack. Your go bag is already sorted into nine categories: Documents, Water &amp; Food, Clothing, Medical &amp; Hygiene, Tools &amp; Equipment, Electronics, Money, Personal &amp; Family and Miscellaneous. Open a category, mark what is already packed and add what you still need; the ring around each category, and the big one at the top, show how complete the bag is. If something does not fit a category, add one of your own.</p>
 <figure class="guide-shot">
-    <img src="/screenshots/en/gobag.webp" alt="A GoBag+ go bag at 77 percent complete, 48 of 62 items, in nine categories and a custom one" width="660" height="1434" loading="lazy" decoding="async">
-    <figcaption>A go bag at 77%: each ring shows how complete its category is.</figcaption>
+    <img src="/screenshots/en/gobag.webp" alt="A GoBag+ go bag at 78 percent complete, 52 of 66 items, in nine categories and a custom one" width="660" height="1434" loading="lazy" decoding="async">
+    <figcaption>A go bag at 78%: each ring shows how complete its category is.</figcaption>
 </figure>
-<p>With Premium you can keep up to six go bags, one for each person or car. Not sure what to pack? The <a href="/guides/go-bag-checklist/">go bag checklist</a> goes category by category.</p>
+<p>Then think about where you live. When you create a go bag, GoBag+ asks what could happen there: a wildfire, a flood, a hurricane, an earthquake or something else. It suggests what to add, and you untick what you don't need. For a bag you already have, tap “Add items for…” below its categories.</p>
+<figure class="guide-shot">
+    <img src="/screenshots/en/disasters.webp" alt="The GoBag+ question “What could happen where you live?” with buttons for wildfire, flood, hurricane, earthquake, volcanic eruption and accident" width="660" height="1434" loading="lazy" decoding="async">
+    <figcaption>Choose what could happen where you live, and the app suggests what to add.</figcaption>
+</figure>
+<p>With Premium you can keep up to six go bags, one for each person or car. In the list, each one is a backpack that fills up as you pack it. Not sure what to pack? The <a href="/guides/go-bag-checklist/">go bag checklist</a> goes category by category.</p>
 
 <h2 id="home-reserve">3. Set up your home reserve</h2>
 <p>Tap the house. The app first asks how many people you are preparing household supplies for; the recommended minimum stock levels follow that number, and change if your household does. The reserve is sorted into Water &amp; Food, Medical &amp; Hygiene, Electronics, Cleaning, Fuel &amp; Energy, Tools &amp; Equipment and Other.</p>
@@ -3321,10 +3336,10 @@
 
 <h2 id="sos">5. Add your emergency contacts</h2>
 <p>Tap SOS and add the people you would call: family, your doctor, the authorities and anyone else, each in its own group. They stay one tap away, even offline. After the trial, even without a plan, you can still see and call them.</p>
-<p>The green “I'm OK” button at the top opens a ready-made message to your “Family” contacts: you just tap Send. The guide to <a href="/guides/tell-family-you-are-safe/">telling your family you're safe</a> explains what to add.</p>
+<p>At the top, the green “I'm OK” button and the red “I need help” button open a ready-made message to your “Family” contacts: you just tap Send. Turn on location, and the message also says where you are, with a link to the map. “Send with Another App” takes it to WhatsApp, Telegram or another app. The message goes to your family; it does not call emergency services. The guide to <a href="/guides/tell-family-you-are-safe/">telling your family you're safe</a> explains what to add.</p>
 <figure class="guide-shot">
-    <img src="/screenshots/en/contacts.webp" alt="GoBag+ emergency contacts with the green “I'm OK” button above the Family, Doctor and Authority groups" width="660" height="1434" loading="lazy" decoding="async">
-    <figcaption>Emergency contacts, grouped and one tap away, with the “I'm OK” button on top.</figcaption>
+    <img src="/screenshots/en/contacts.webp" alt="GoBag+ emergency contacts with the green “I'm OK” and red “I need help” buttons above the Family, Doctor and Authority groups" width="660" height="1434" loading="lazy" decoding="async">
+    <figcaption>Emergency contacts, grouped and one tap away, with the “I'm OK” and “I need help” buttons on top.</figcaption>
 </figure>
 
 <h2 id="vault">6. Put your documents in the vault</h2>

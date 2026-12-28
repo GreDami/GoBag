@@ -131,7 +131,7 @@
       "name": "Wie hilft mir GoBag+ beim Zusammenstellen?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Mit GoBag+ erstellst du persönliche Notfallrucksäcke über 9 Kategorien und verfolgst jeden Gegenstand — deine Bereitschaft immer im Blick. Die Vorgaben passen sich automatisch an deine Haushaltsgröße an, damit du stets weißt, was vorhanden ist und was noch fehlt."
+        "text": "Mit GoBag+ erstellst du persönliche Notfallrucksäcke über 9 Kategorien und verfolgst jeden Gegenstand — deine Bereitschaft immer im Blick. Die Vorgaben passen sich automatisch an deine Haushaltsgröße an, damit du stets weißt, was vorhanden ist und was noch fehlt. Wähle, was bei dir vor Ort passieren kann, etwa ein Erdbeben, Hochwasser oder ein Sturm, und die App schlägt vor, was dazukommt."
       }
     },
     {
@@ -147,7 +147,7 @@
       "name": "Kann ich mehr als einen Notfallrucksack anlegen?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja. Mit Premium — und im Gratismonat — legst du bis zu sechs an, etwa einen pro Person oder Auto, jeden nach Kategorien geordnet."
+        "text": "Ja. Mit Premium — und im Gratismonat — legst du bis zu sechs an, etwa einen pro Person oder Auto, jeden nach Kategorien geordnet. In der Liste füllt sich jeder Rucksack, während du ihn packst."
       }
     },
     {
@@ -163,15 +163,15 @@
       "name": "Was macht die SOS-Taste?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sie hält deine Notfallkontakte nur einen Fingertipp entfernt, damit du sie sofort anrufen kannst — auch ohne Internet. Dort findest du auch die Taste „Mir geht es gut“, die eine Nachricht an deine Familie vorbereitet."
+        "text": "Sie hält deine Notfallkontakte nur einen Fingertipp entfernt, damit du sie sofort anrufen kannst — auch ohne Internet. Dort findest du auch die Tasten „Mir geht es gut“ und „Ich brauche Hilfe“, die eine Nachricht an deine Familie vorbereiten. Sie rufen keine Rettungskräfte."
       }
     },
     {
       "@type": "Question",
-      "name": "Wie sage ich meiner Familie, dass ich in Sicherheit bin?",
+      "name": "Wie sage ich meiner Familie, dass ich in Sicherheit bin oder Hilfe brauche?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Öffne deine Notfallkontakte und tippe auf die grüne Taste „Mir geht es gut“. GoBag+ öffnet eine fertige Nachricht mit Uhrzeit, adressiert nur an deine Kontakte unter „Familie“. Du prüfst sie und tippst auf Senden: Die App verschickt nie etwas von selbst, und die Nachricht braucht ein funktionierendes Netz. Du kannst auch zu Siri sagen: „Mir geht es gut mit GoBag“. Die Taste ist kostenlos, mit oder ohne Premium."
+        "text": "Öffne deine Notfallkontakte und tippe auf die grüne Taste „Mir geht es gut“ oder die rote „Ich brauche Hilfe“. GoBag+ öffnet eine fertige Nachricht mit Uhrzeit und, wenn du den Standort aktivierst, mit einem Link zur Karte, der zeigt, wo du bist. In Nachrichten ist sie nur an deine Kontakte unter „Familie“ adressiert; „Mit anderer App senden“ bringt sie in WhatsApp, Telegram oder eine andere App, und du wählst, wer sie bekommt. Du prüfst sie und tippst auf Senden: Die App verschickt nie etwas von selbst, und die Nachricht braucht ein funktionierendes Netz. Du kannst auch zu Siri sagen: „Mir geht es gut mit GoBag“ oder „Ich brauche Hilfe mit GoBag“. Beide Tasten sind kostenlos, mit oder ohne Premium. Sie schreiben deiner Familie und rufen keine Rettungskräfte: Wähle bei Gefahr zuerst den Notruf."
       }
     },
     {
@@ -211,7 +211,7 @@
       "name": "Sammelt oder verkauft GoBag+ meine Daten?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nein. Die App hat keine Analysetools, keine Werbenetzwerke und kein Tracking jeglicher Art und verkauft deine Informationen niemals. Käufe wickelt Apple ab, deshalb sehen wir deine Zahlungsdaten nie."
+        "text": "Nein. Die App hat keine Analysetools, keine Werbenetzwerke und kein Tracking jeglicher Art und verkauft deine Informationen niemals. Käufe wickelt Apple ab, deshalb sehen wir deine Zahlungsdaten nie. Dein Standort wird nur ermittelt, wenn du ihn aktivierst und auf „Mir geht es gut“ oder „Ich brauche Hilfe“ tippst: Er steht dann in deiner Nachricht, wird nie gespeichert und erreicht uns nie."
       }
     },
     {
@@ -1654,8 +1654,8 @@
             filter: drop-shadow(0 6px 14px rgba(0,0,0,0.25));
         }
 
-        /* I'm OK: the app's round key in its socket, and the text it opens. The
-           key goes down when the card is hovered. */
+        /* I'm OK and I need help: the app's two round keys in their sockets, and
+           the text they open. The keys go down when the card is hovered. */
         .kf-ok {
             grid-area: ok;
             flex-direction: row;
@@ -1668,17 +1668,17 @@
         .kf-ok .kf-text { flex: 1; min-width: 0; }
         .kf-ok h3 { font-family: var(--display); font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 900; line-height: 1; letter-spacing: -0.2px; margin-bottom: 12px; }
         .kf-ok .kf-ok-siri { margin-top: 12px; font-weight: 600; color: var(--green-ink); }
-        .kf-ok-art { flex: 0 0 210px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+        .kf-ok-art { flex: 0 0 236px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
         .kf-ok-btn {
             position: relative;
-            width: 132px; height: 132px;
+            width: 104px; height: 104px;
             border-radius: 50%;
             background: linear-gradient(#c9c9c6, #ececea);
             box-shadow: inset 0 3px 7px rgba(22,33,61,0.28), 0 1px 0 #fff;
         }
         .kf-ok-btn i {
             position: absolute;
-            left: 9px; right: 9px; top: 1px; height: 114px;
+            left: 7px; right: 7px; top: 1px; height: 90px;
             border-radius: 50%;
             display: grid; place-items: center;
             color: #fff;
@@ -1689,7 +1689,16 @@
             transition: transform 0.18s ease, box-shadow 0.18s ease;
         }
         .kf-ok:hover .kf-ok-btn i { transform: translateY(8px); box-shadow: 0 1px 0 #218a3c, 0 2px 0 #1d7a35, 0 3px 0 #196c2e, 0 4px 0 #155c27, 0 6px 6px rgba(0,0,0,0.28); }
-        .kf-ok-btn svg { width: 62px; height: 62px; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.25)); }
+        .kf-ok-btn svg { width: 48px; height: 48px; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.25)); }
+        .kf-ok-keys { display: flex; gap: 22px; }
+        .kf-help-btn i {
+            background:
+                radial-gradient(42% 28% at 36% 20%, rgba(255,255,255,0.5), transparent 100%),
+                linear-gradient(#ff5b52, #e2342b);
+            box-shadow: 0 3px 0 #b92a22, 0 6px 0 #a5241d, 0 9px 0 #951f19, 0 12px 0 #831a15, 0 16px 12px rgba(0,0,0,0.28);
+        }
+        .kf-ok:hover .kf-help-btn i { box-shadow: 0 1px 0 #b92a22, 0 2px 0 #a5241d, 0 3px 0 #951f19, 0 4px 0 #831a15, 0 6px 6px rgba(0,0,0,0.28); }
+        .kf-ok-link { text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
         .kf-ok-msg {
             position: relative;
             padding: 10px 15px;
@@ -1754,6 +1763,7 @@
             .kf-ring { display: none; }
             .kf-ok { flex-direction: column; align-items: flex-start; gap: 26px; }
             .kf-ok-art { flex: none; align-self: center; max-width: 260px; }
+            .kf-ok .kf-text { width: 100%; }
             .kf-phone { width: min(280px, 80%); aspect-ratio: 660 / 760; margin: 26px auto 0; border-width: 7px; border-radius: 38px 38px 0 0; }
             .kf-family { padding-bottom: 92px; }
             .kf-family::after { left: 22px; bottom: 28px; }
@@ -2360,7 +2370,7 @@
         .step-dot.active::before { background: var(--green-ink); width: 26px; }
         .step-dot:hover::before { background: rgba(22,33,61,0.45); }
         .step-dot.active:hover::before { background: var(--green-ink); }
-        /* Ten 28px dots and the three 42px buttons need about 460px. Narrower
+        /* Eleven 28px dots and the three 42px buttons need about 490px. Narrower
            than that the dots take a row of their own above the buttons, and
            under 380px they shrink to 24px so the row still fits. */
         @media (max-width: 380px) {
@@ -3315,7 +3325,7 @@
                         <summary><span data-i18n="faq_q3">Wie hilft mir GoBag+ beim Zusammenstellen?</span>
                             <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                         </summary>
-                        <div class="faq-answer"><p data-i18n="faq_a3">Mit GoBag+ erstellst du persönliche Notfallrucksäcke über 9 Kategorien und verfolgst jeden Gegenstand — deine Bereitschaft immer im Blick. Die Vorgaben passen sich automatisch an deine Haushaltsgröße an, damit du stets weißt, was vorhanden ist und was noch fehlt.</p></div>
+                        <div class="faq-answer"><p data-i18n="faq_a3">Mit GoBag+ erstellst du persönliche Notfallrucksäcke über 9 Kategorien und verfolgst jeden Gegenstand — deine Bereitschaft immer im Blick. Die Vorgaben passen sich automatisch an deine Haushaltsgröße an, damit du stets weißt, was vorhanden ist und was noch fehlt. Wähle, was bei dir vor Ort passieren kann, etwa ein Erdbeben, Hochwasser oder ein Sturm, und die App schlägt vor, was dazukommt.</p></div>
                     </details>
                     <details class="faq-item reveal">
                         <summary><span data-i18n="faq_q4">Kann ich Hausvorräte verfolgen und Ablaufwarnungen erhalten?</span>
@@ -3327,7 +3337,7 @@
                         <summary><span data-i18n="faq_q8">Kann ich mehr als einen Notfallrucksack anlegen?</span>
                             <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                         </summary>
-                        <div class="faq-answer"><p data-i18n="faq_a8">Ja. Mit Premium — und im Gratismonat — legst du bis zu sechs an, etwa einen pro Person oder Auto, jeden nach Kategorien geordnet.</p></div>
+                        <div class="faq-answer"><p data-i18n="faq_a8">Ja. Mit Premium — und im Gratismonat — legst du bis zu sechs an, etwa einen pro Person oder Auto, jeden nach Kategorien geordnet. In der Liste füllt sich jeder Rucksack, während du ihn packst.</p></div>
                     </details>
                     <details class="faq-item reveal">
                         <summary><span data-i18n="faq_q9">Wo bewahre ich Kopien meiner Dokumente auf?</span>
@@ -3339,13 +3349,13 @@
                         <summary><span data-i18n="faq_q10">Was macht die SOS-Taste?</span>
                             <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                         </summary>
-                        <div class="faq-answer"><p data-i18n="faq_a10">Sie hält deine Notfallkontakte nur einen Fingertipp entfernt, damit du sie sofort anrufen kannst — auch ohne Internet. Dort findest du auch die Taste „Mir geht es gut“, die eine Nachricht an deine Familie vorbereitet.</p></div>
+                        <div class="faq-answer"><p data-i18n="faq_a10">Sie hält deine Notfallkontakte nur einen Fingertipp entfernt, damit du sie sofort anrufen kannst — auch ohne Internet. Dort findest du auch die Tasten „Mir geht es gut“ und „Ich brauche Hilfe“, die eine Nachricht an deine Familie vorbereiten. Sie rufen keine Rettungskräfte.</p></div>
                     </details>
                     <details class="faq-item reveal">
-                        <summary><span data-i18n="faq_q15">Wie sage ich meiner Familie, dass ich in Sicherheit bin?</span>
+                        <summary><span data-i18n="faq_q15">Wie sage ich meiner Familie, dass ich in Sicherheit bin oder Hilfe brauche?</span>
                             <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                         </summary>
-                        <div class="faq-answer"><p data-i18n="faq_a15">Öffne deine Notfallkontakte und tippe auf die grüne Taste „Mir geht es gut“. GoBag+ öffnet eine fertige Nachricht mit Uhrzeit, adressiert nur an deine Kontakte unter „Familie“. Du prüfst sie und tippst auf Senden: Die App verschickt nie etwas von selbst, und die Nachricht braucht ein funktionierendes Netz. Du kannst auch zu Siri sagen: „Mir geht es gut mit GoBag“. Die Taste ist kostenlos, mit oder ohne Premium.</p></div>
+                        <div class="faq-answer"><p data-i18n="faq_a15">Öffne deine Notfallkontakte und tippe auf die grüne Taste „Mir geht es gut“ oder die rote „Ich brauche Hilfe“. GoBag+ öffnet eine fertige Nachricht mit Uhrzeit und, wenn du den Standort aktivierst, mit einem Link zur Karte, der zeigt, wo du bist. In Nachrichten ist sie nur an deine Kontakte unter „Familie“ adressiert; „Mit anderer App senden“ bringt sie in WhatsApp, Telegram oder eine andere App, und du wählst, wer sie bekommt. Du prüfst sie und tippst auf Senden: Die App verschickt nie etwas von selbst, und die Nachricht braucht ein funktionierendes Netz. Du kannst auch zu Siri sagen: „Mir geht es gut mit GoBag“ oder „Ich brauche Hilfe mit GoBag“. Beide Tasten sind kostenlos, mit oder ohne Premium. Sie schreiben deiner Familie und rufen keine Rettungskräfte: Wähle bei Gefahr zuerst den Notruf.</p></div>
                     </details>
                     <details class="faq-item reveal">
                         <summary><span data-i18n="faq_q11">Gibt es ein Widget für den Home-Bildschirm?</span>
@@ -3385,7 +3395,7 @@
                         <summary><span data-i18n="faq_q14">Sammelt oder verkauft GoBag+ meine Daten?</span>
                             <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                         </summary>
-                        <div class="faq-answer"><p data-i18n="faq_a14">Nein. Die App hat keine Analysetools, keine Werbenetzwerke und kein Tracking jeglicher Art und verkauft deine Informationen niemals. Käufe wickelt Apple ab, deshalb sehen wir deine Zahlungsdaten nie.</p></div>
+                        <div class="faq-answer"><p data-i18n="faq_a14">Nein. Die App hat keine Analysetools, keine Werbenetzwerke und kein Tracking jeglicher Art und verkauft deine Informationen niemals. Käufe wickelt Apple ab, deshalb sehen wir deine Zahlungsdaten nie. Dein Standort wird nur ermittelt, wenn du ihn aktivierst und auf „Mir geht es gut“ oder „Ich brauche Hilfe“ tippst: Er steht dann in deiner Nachricht, wird nie gespeichert und erreicht uns nie.</p></div>
                     </details>
                 </div>
             </div>

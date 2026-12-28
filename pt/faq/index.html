@@ -131,7 +131,7 @@
       "name": "Como é que o GoBag+ me ajuda a montar o meu kit?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "O GoBag+ permite criar mochilas de emergência personalizadas em 9 categorias e acompanhar cada item, com o seu nível de preparação num relance. As metas ajustam-se automaticamente ao tamanho do agregado, para saber sempre o que tem e o que falta."
+        "text": "O GoBag+ permite criar mochilas de emergência personalizadas em 9 categorias e acompanhar cada item, com o seu nível de preparação num relance. As metas ajustam-se automaticamente ao tamanho do agregado, para saber sempre o que tem e o que falta. Escolha o que pode acontecer onde vive, como um sismo, uma inundação ou uma tempestade, e a app sugere o que adicionar."
       }
     },
     {
@@ -147,7 +147,7 @@
       "name": "Posso ter mais do que uma mochila?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sim. Com o Premium — e durante o mês grátis — pode ter até seis, uma por pessoa ou por carro, cada uma organizada por categorias."
+        "text": "Sim. Com o Premium — e durante o mês grátis — pode ter até seis, uma por pessoa ou por carro, cada uma organizada por categorias. Na lista, cada mochila vai-se enchendo à medida que a prepara."
       }
     },
     {
@@ -163,15 +163,15 @@
       "name": "Para que serve o botão SOS?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Mantém os seus contactos de emergência à distância de um toque, para lhes ligar de imediato — mesmo sem internet. É aí que está também o botão «Estou bem», que prepara uma mensagem para a sua família."
+        "text": "Mantém os seus contactos de emergência à distância de um toque, para lhes ligar de imediato — mesmo sem internet. É aí que estão também os botões «Estou bem» e «Preciso de ajuda», que preparam uma mensagem para a sua família. Não chamam os serviços de emergência."
       }
     },
     {
       "@type": "Question",
-      "name": "Como digo à minha família que estou em segurança?",
+      "name": "Como digo à minha família que estou em segurança ou que preciso de ajuda?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Abra os contactos de emergência e toque no botão verde «Estou bem». O GoBag+ abre uma mensagem já escrita, com a hora, dirigida apenas aos seus contactos em «Família». Confirma-a e toca em Enviar: a app nunca envia nada sozinha, e a mensagem precisa de rede para sair. Também pode dizer à Siri: «Estou bem com GoBag». O botão é grátis, com ou sem Premium."
+        "text": "Abra os contactos de emergência e toque no botão verde «Estou bem» ou no vermelho «Preciso de ajuda». O GoBag+ abre uma mensagem já escrita, com a hora e, se ativar a localização, uma ligação para o mapa que mostra onde está. Na app Mensagens é dirigida apenas aos seus contactos em «Família»; «Enviar com outra app» leva-a para o WhatsApp, o Telegram ou outra app, e escolhe a quem a enviar. Confirma-a e toca em Enviar: a app nunca envia nada sozinha, e a mensagem precisa de rede para sair. Também pode dizer à Siri: «Estou bem com GoBag» ou «Preciso de ajuda com GoBag». Os dois botões são grátis, com ou sem Premium. Escrevem à sua família e não chamam os serviços de emergência: em perigo, ligue primeiro para o número de emergência."
       }
     },
     {
@@ -211,7 +211,7 @@
       "name": "O GoBag+ recolhe ou vende os meus dados?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Não. A app não tem análises, redes de publicidade nem rastreamento de qualquer tipo, e nunca vende as suas informações. As compras são geridas pela Apple, por isso nunca vemos os seus dados de pagamento."
+        "text": "Não. A app não tem análises, redes de publicidade nem rastreamento de qualquer tipo, e nunca vende as suas informações. As compras são geridas pela Apple, por isso nunca vemos os seus dados de pagamento. A sua localização só é procurada se a ativar e tocar em «Estou bem» ou «Preciso de ajuda»: vai na sua mensagem, nunca é guardada e nunca nos chega."
       }
     },
     {
@@ -1654,8 +1654,8 @@
             filter: drop-shadow(0 6px 14px rgba(0,0,0,0.25));
         }
 
-        /* I'm OK: the app's round key in its socket, and the text it opens. The
-           key goes down when the card is hovered. */
+        /* I'm OK and I need help: the app's two round keys in their sockets, and
+           the text they open. The keys go down when the card is hovered. */
         .kf-ok {
             grid-area: ok;
             flex-direction: row;
@@ -1668,17 +1668,17 @@
         .kf-ok .kf-text { flex: 1; min-width: 0; }
         .kf-ok h3 { font-family: var(--display); font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 900; line-height: 1; letter-spacing: -0.2px; margin-bottom: 12px; }
         .kf-ok .kf-ok-siri { margin-top: 12px; font-weight: 600; color: var(--green-ink); }
-        .kf-ok-art { flex: 0 0 210px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+        .kf-ok-art { flex: 0 0 236px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
         .kf-ok-btn {
             position: relative;
-            width: 132px; height: 132px;
+            width: 104px; height: 104px;
             border-radius: 50%;
             background: linear-gradient(#c9c9c6, #ececea);
             box-shadow: inset 0 3px 7px rgba(22,33,61,0.28), 0 1px 0 #fff;
         }
         .kf-ok-btn i {
             position: absolute;
-            left: 9px; right: 9px; top: 1px; height: 114px;
+            left: 7px; right: 7px; top: 1px; height: 90px;
             border-radius: 50%;
             display: grid; place-items: center;
             color: #fff;
@@ -1689,7 +1689,16 @@
             transition: transform 0.18s ease, box-shadow 0.18s ease;
         }
         .kf-ok:hover .kf-ok-btn i { transform: translateY(8px); box-shadow: 0 1px 0 #218a3c, 0 2px 0 #1d7a35, 0 3px 0 #196c2e, 0 4px 0 #155c27, 0 6px 6px rgba(0,0,0,0.28); }
-        .kf-ok-btn svg { width: 62px; height: 62px; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.25)); }
+        .kf-ok-btn svg { width: 48px; height: 48px; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.25)); }
+        .kf-ok-keys { display: flex; gap: 22px; }
+        .kf-help-btn i {
+            background:
+                radial-gradient(42% 28% at 36% 20%, rgba(255,255,255,0.5), transparent 100%),
+                linear-gradient(#ff5b52, #e2342b);
+            box-shadow: 0 3px 0 #b92a22, 0 6px 0 #a5241d, 0 9px 0 #951f19, 0 12px 0 #831a15, 0 16px 12px rgba(0,0,0,0.28);
+        }
+        .kf-ok:hover .kf-help-btn i { box-shadow: 0 1px 0 #b92a22, 0 2px 0 #a5241d, 0 3px 0 #951f19, 0 4px 0 #831a15, 0 6px 6px rgba(0,0,0,0.28); }
+        .kf-ok-link { text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
         .kf-ok-msg {
             position: relative;
             padding: 10px 15px;
@@ -1754,6 +1763,7 @@
             .kf-ring { display: none; }
             .kf-ok { flex-direction: column; align-items: flex-start; gap: 26px; }
             .kf-ok-art { flex: none; align-self: center; max-width: 260px; }
+            .kf-ok .kf-text { width: 100%; }
             .kf-phone { width: min(280px, 80%); aspect-ratio: 660 / 760; margin: 26px auto 0; border-width: 7px; border-radius: 38px 38px 0 0; }
             .kf-family { padding-bottom: 92px; }
             .kf-family::after { left: 22px; bottom: 28px; }
@@ -2360,7 +2370,7 @@
         .step-dot.active::before { background: var(--green-ink); width: 26px; }
         .step-dot:hover::before { background: rgba(22,33,61,0.45); }
         .step-dot.active:hover::before { background: var(--green-ink); }
-        /* Ten 28px dots and the three 42px buttons need about 460px. Narrower
+        /* Eleven 28px dots and the three 42px buttons need about 490px. Narrower
            than that the dots take a row of their own above the buttons, and
            under 380px they shrink to 24px so the row still fits. */
         @media (max-width: 380px) {
@@ -3315,7 +3325,7 @@
                         <summary><span data-i18n="faq_q3">Como é que o GoBag+ me ajuda a montar o meu kit?</span>
                             <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                         </summary>
-                        <div class="faq-answer"><p data-i18n="faq_a3">O GoBag+ permite criar mochilas de emergência personalizadas em 9 categorias e acompanhar cada item, com o seu nível de preparação num relance. As metas ajustam-se automaticamente ao tamanho do agregado, para saber sempre o que tem e o que falta.</p></div>
+                        <div class="faq-answer"><p data-i18n="faq_a3">O GoBag+ permite criar mochilas de emergência personalizadas em 9 categorias e acompanhar cada item, com o seu nível de preparação num relance. As metas ajustam-se automaticamente ao tamanho do agregado, para saber sempre o que tem e o que falta. Escolha o que pode acontecer onde vive, como um sismo, uma inundação ou uma tempestade, e a app sugere o que adicionar.</p></div>
                     </details>
                     <details class="faq-item reveal">
                         <summary><span data-i18n="faq_q4">Posso acompanhar as reservas em casa e receber alertas de validade?</span>
@@ -3327,7 +3337,7 @@
                         <summary><span data-i18n="faq_q8">Posso ter mais do que uma mochila?</span>
                             <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                         </summary>
-                        <div class="faq-answer"><p data-i18n="faq_a8">Sim. Com o Premium — e durante o mês grátis — pode ter até seis, uma por pessoa ou por carro, cada uma organizada por categorias.</p></div>
+                        <div class="faq-answer"><p data-i18n="faq_a8">Sim. Com o Premium — e durante o mês grátis — pode ter até seis, uma por pessoa ou por carro, cada uma organizada por categorias. Na lista, cada mochila vai-se enchendo à medida que a prepara.</p></div>
                     </details>
                     <details class="faq-item reveal">
                         <summary><span data-i18n="faq_q9">Onde guardo cópias dos meus documentos?</span>
@@ -3339,13 +3349,13 @@
                         <summary><span data-i18n="faq_q10">Para que serve o botão SOS?</span>
                             <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                         </summary>
-                        <div class="faq-answer"><p data-i18n="faq_a10">Mantém os seus contactos de emergência à distância de um toque, para lhes ligar de imediato — mesmo sem internet. É aí que está também o botão «Estou bem», que prepara uma mensagem para a sua família.</p></div>
+                        <div class="faq-answer"><p data-i18n="faq_a10">Mantém os seus contactos de emergência à distância de um toque, para lhes ligar de imediato — mesmo sem internet. É aí que estão também os botões «Estou bem» e «Preciso de ajuda», que preparam uma mensagem para a sua família. Não chamam os serviços de emergência.</p></div>
                     </details>
                     <details class="faq-item reveal">
-                        <summary><span data-i18n="faq_q15">Como digo à minha família que estou em segurança?</span>
+                        <summary><span data-i18n="faq_q15">Como digo à minha família que estou em segurança ou que preciso de ajuda?</span>
                             <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                         </summary>
-                        <div class="faq-answer"><p data-i18n="faq_a15">Abra os contactos de emergência e toque no botão verde «Estou bem». O GoBag+ abre uma mensagem já escrita, com a hora, dirigida apenas aos seus contactos em «Família». Confirma-a e toca em Enviar: a app nunca envia nada sozinha, e a mensagem precisa de rede para sair. Também pode dizer à Siri: «Estou bem com GoBag». O botão é grátis, com ou sem Premium.</p></div>
+                        <div class="faq-answer"><p data-i18n="faq_a15">Abra os contactos de emergência e toque no botão verde «Estou bem» ou no vermelho «Preciso de ajuda». O GoBag+ abre uma mensagem já escrita, com a hora e, se ativar a localização, uma ligação para o mapa que mostra onde está. Na app Mensagens é dirigida apenas aos seus contactos em «Família»; «Enviar com outra app» leva-a para o WhatsApp, o Telegram ou outra app, e escolhe a quem a enviar. Confirma-a e toca em Enviar: a app nunca envia nada sozinha, e a mensagem precisa de rede para sair. Também pode dizer à Siri: «Estou bem com GoBag» ou «Preciso de ajuda com GoBag». Os dois botões são grátis, com ou sem Premium. Escrevem à sua família e não chamam os serviços de emergência: em perigo, ligue primeiro para o número de emergência.</p></div>
                     </details>
                     <details class="faq-item reveal">
                         <summary><span data-i18n="faq_q11">Há um widget para o ecrã principal?</span>
@@ -3385,7 +3395,7 @@
                         <summary><span data-i18n="faq_q14">O GoBag+ recolhe ou vende os meus dados?</span>
                             <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                         </summary>
-                        <div class="faq-answer"><p data-i18n="faq_a14">Não. A app não tem análises, redes de publicidade nem rastreamento de qualquer tipo, e nunca vende as suas informações. As compras são geridas pela Apple, por isso nunca vemos os seus dados de pagamento.</p></div>
+                        <div class="faq-answer"><p data-i18n="faq_a14">Não. A app não tem análises, redes de publicidade nem rastreamento de qualquer tipo, e nunca vende as suas informações. As compras são geridas pela Apple, por isso nunca vemos os seus dados de pagamento. A sua localização só é procurada se a ativar e tocar em «Estou bem» ou «Preciso de ajuda»: vai na sua mensagem, nunca é guardada e nunca nos chega.</p></div>
                     </details>
                 </div>
             </div>
