@@ -7,16 +7,16 @@
  *   _guides/_layout.html  the <main> every guide is set in, in English
  *   _guides/<lang>/*.html each guide, written whole in its own language
  *   pricing/ faq/ guides/ generated English pages
- *   fr|de|es|it|pt-br|pt|ru|ja/  generated, overwritten on every run, each with
+ *   fr|de|es|it|pt-br|pt|ru|ja|no/  generated, overwritten on every run, each with
  *                         its own pricing/, faq/ and guides/
  *   sitemap.xml           regenerated with hreflang alternates
  *
  * Hand-edit index.html and _pages/*.html in English, and the matching strings
- * in i18n/translations.json for the other eight, then re-run `npm run build`.
+ * in i18n/translations.json for the other nine, then re-run `npm run build`.
  * The guides are the exception: each language has its own file, see GUIDES.
  * Everything between the <!-- i18n:head --> and <!-- i18n:switcher --> markers
  * is machine-written — including in index.html itself, so English never drifts
- * out of sync with the other eight.
+ * out of sync with the other nine.
  */
 import fs from 'fs';
 import path from 'path';
@@ -25,20 +25,27 @@ import { createHash } from 'crypto';
 
 const ORIGIN = 'https://gobag.gredami.com';
 const APP_STORE = 'https://apps.apple.com/app/id6760232332';
-const LANGS = ['en', 'fr', 'de', 'es', 'it', 'pt-br', 'pt', 'ru', 'ja'];
-const LANG_CODES = { en: 'EN', fr: 'FR', de: 'DE', es: 'ES', it: 'IT', 'pt-br': 'BR', pt: 'PT', ru: 'RU', ja: 'JA' };
+const LANGS = ['en', 'fr', 'de', 'es', 'it', 'pt-br', 'pt', 'ru', 'ja', 'no'];
+const LANG_CODES = { en: 'EN', fr: 'FR', de: 'DE', es: 'ES', it: 'IT', 'pt-br': 'BR', pt: 'PT', ru: 'RU', ja: 'JA', no: 'NO' };
 const LANG_LABELS = {
   en: 'English', fr: 'Français', de: 'Deutsch', es: 'Español',
   it: 'Italiano', 'pt-br': 'Português (Brasil)', pt: 'Português (Portugal)', ru: 'Русский',
-  ja: '日本語',
+  ja: '日本語', no: 'Norsk',
 };
 
 /* Portuguese is written twice, for Brazil and for Portugal, and they differ in
    more than spelling: the emergency numbers, the guides and the currency. A
    language is its folder and its key everywhere here; its tag is what goes in
    lang=, hreflang= and the structured data. Portugal keeps the plain pt, so a
-   reader from any other Portuguese-speaking country is sent there. */
-const tagOf = (lang) => (lang === 'pt-br' ? 'pt-BR' : lang);
+   reader from any other Portuguese-speaking country is sent there.
+
+   Norwegian lives in /no/, the address Norwegians expect, and its tag is nb,
+   for bokmål, which is what it is written in. */
+const TAGS = { 'pt-br': 'pt-BR', no: 'nb' };
+const tagOf = (lang) => TAGS[lang] ?? lang;
+
+/* The folder of screenshots a language shows: its own once it exists. */
+const shotsOf = (lang) => (fs.existsSync(`screenshots/${lang}`) ? lang : 'en');
 
 /* Chrome, not page copy — the same reason LANG_LABELS lives here rather than in
    translations.json. Shown on the root page only, in the visitor's own
@@ -52,11 +59,12 @@ const LANG_OFFER = {
   pt: 'Ver esta página em português',
   ru: 'Открыть эту страницу на русском',
   ja: 'このページを日本語で見る',
+  no: 'Vis denne siden på norsk',
 };
 const LANG_DISMISS = {
   fr: 'Fermer', de: 'Schließen', es: 'Cerrar',
   it: 'Chiudi', 'pt-br': 'Fechar', pt: 'Fechar', ru: 'Закрыть',
-  ja: '閉じる',
+  ja: '閉じる', no: 'Lukk',
 };
 
 const tr = JSON.parse(fs.readFileSync('i18n/translations.json', 'utf8'));
@@ -100,13 +108,13 @@ const jaCss = fs.readFileSync('i18n/ja.css', 'utf8').trimEnd();
 
    A guide that only makes sense in some places says so: `only` lists the
    languages it is written in, `not` the ones that go without. Brazil has
-   floods and landslides where the others have snow, and Japan has both, with
-   typhoons, and earthquakes besides. Such a page names only
+   floods and landslides where the others have snow, Norway has both, and
+   Japan has both, with typhoons, and earthquakes besides. Such a page names only
    its own languages in hreflang and the sitemap, and the switcher leads the
    rest to their guides index. */
 const GUIDES = [
   { id: 'checklist', slug: 'go-bag-checklist' },
-  { id: 'flood', slug: 'flood-landslide-checklist', only: ['pt-br', 'ja'] },
+  { id: 'flood', slug: 'flood-landslide-checklist', only: ['pt-br', 'ja', 'no'] },
   { id: 'quake', slug: 'earthquake-preparedness-checklist', only: ['ja'] },
   { id: 'kinds', slug: 'go-bag-vs-bug-out-bag' },
   { id: 'start', slug: 'prep-kit-for-beginners' },
@@ -387,7 +395,7 @@ function renderHead(lang, page) {
     downloadUrl: 'https://apps.apple.com/app/id6760232332',
     installUrl: 'https://apps.apple.com/app/id6760232332',
     image: `${ORIGIN}/screenshots/og.jpg`,
-    screenshot: `${ORIGIN}/screenshots/${lang}/gobag.jpg`,
+    screenshot: `${ORIGIN}/screenshots/${shotsOf(lang)}/gobag.jpg`,
     description: seo.ogDescription,
     keywords: seo.keywords,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -513,7 +521,7 @@ function renderHead(lang, page) {
   }
   if (guideList) blocks.push(guideList);
 
-  /* Root only: a visitor whose browser asks for one of the other eight is offered
+  /* Root only: a visitor whose browser asks for one of the other nine is offered
      that page. It used to call location.replace() and move them, which meant
      someone who chose an English result in Google could land on /fr/ instead —
      a bait-and-switch against the snippet they clicked, and a redirect Google
@@ -533,6 +541,8 @@ function renderHead(lang, page) {
       var write = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
       if (read('gobag_lang_offer') === 'dismissed') return;
       var asks = (navigator.language || '').toLowerCase();
+      /* Browsers say nb, nn or no for Norwegian. */
+      if (/^n[bno](-|$)/.test(asks)) asks = 'no';
       var pick = read('gobag_lang') || (OFFER[asks] ? asks : asks.slice(0, 2));
       var text = OFFER[pick];
       if (!text) return;
@@ -542,7 +552,7 @@ function renderHead(lang, page) {
         box.className = 'lang-offer';
         var a = document.createElement('a');
         a.href = '/' + pick + '/';
-        a.setAttribute('hreflang', pick === 'pt-br' ? 'pt-BR' : pick);
+        a.setAttribute('hreflang', ${JSON.stringify(TAGS)}[pick] || pick);
         a.textContent = text;
         a.addEventListener('click', function () { write('gobag_lang', pick); });
         var x = document.createElement('button');
@@ -1009,8 +1019,9 @@ for (const page of PAGES) {
     }
 
     html = localizeLinks(html, lang);
-    /* The app's screens are shot in each language: /screenshots/en/ is the English set. */
-    if (lang !== 'en') html = html.replace(/\/screenshots\/en\//g, `/screenshots/${lang}/`);
+    /* The app's screens are shot in each language: /screenshots/en/ is the English
+       set, and it stands in for a language whose own has not been shot yet. */
+    if (lang !== 'en') html = html.replace(new RegExp(`/screenshots/(en|${lang})/`, 'g'), `/screenshots/${shotsOf(lang)}/`);
     html = html.replace(/<html lang="[^"]*">/, `<html lang="${tagOf(lang)}">`);
     html = replaceRegion(html, 'head', renderHead(lang, page));
     html = replaceRegion(html, 'switcher', renderSwitcher(lang, page));
@@ -1102,7 +1113,7 @@ ${entries}
 
 > GoBag+ is an iPhone and iPad app for emergency preparedness: it builds a go bag (bug-out bag, 72-hour kit) in nine categories, tracks a home reserve of water, food and medicine sized to the household, warns before items expire, keeps emergency contacts one tap away offline and stores document copies in a Face ID vault. Made by GreDami. Download: ${APP_STORE}
 
-The site also publishes free, sourced guides to emergency preparedness — checklists and how-tos based on official guidance (Ready.gov, the American Red Cross, Germany's BBK, Brazil's Defesa Civil, Japan's Cabinet Office and other national civil-protection agencies) — in nine languages, with Portuguese written separately for Portugal and for Brazil.
+The site also publishes free, sourced guides to emergency preparedness — checklists and how-tos based on official guidance (Ready.gov, the American Red Cross, Germany's BBK, Brazil's Defesa Civil, Japan's Cabinet Office, Norway's DSB and other national civil-protection agencies) — in ten languages, with Portuguese written separately for Portugal and for Brazil.
 
 ## App
 

@@ -21,6 +21,7 @@
     <link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/supply-calculator/">
     <link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/supply-calculator/">
     <link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/supply-calculator/">
+    <link rel="alternate" hreflang="nb" href="https://gobag.gredami.com/no/supply-calculator/">
     <link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/supply-calculator/">
 
     <meta name="theme-color" content="#f6f1e6">
@@ -61,6 +62,7 @@
     <meta property="og:locale:alternate" content="pt_PT">
     <meta property="og:locale:alternate" content="ru_RU">
     <meta property="og:locale:alternate" content="ja_JP">
+    <meta property="og:locale:alternate" content="nb_NO">
     <meta property="og:image" content="https://gobag.gredami.com/img/og/en/supply-calculator.jpg">
     <meta property="og:image:secure_url" content="https://gobag.gredami.com/img/og/en/supply-calculator.jpg">
     <meta property="og:image:type" content="image/jpeg">
@@ -3118,6 +3120,7 @@
                 <a class="lang-option" href="/pt/supply-calculator/" hreflang="pt" onclick="rememberLang('pt')">Português (Portugal)</a>
                 <a class="lang-option" href="/ru/supply-calculator/" hreflang="ru" onclick="rememberLang('ru')">Русский</a>
                 <a class="lang-option" href="/ja/supply-calculator/" hreflang="ja" onclick="rememberLang('ja')">日本語</a>
+                <a class="lang-option" href="/no/supply-calculator/" hreflang="nb" onclick="rememberLang('no')">Norsk</a>
             </div>
         </div>
 <!-- i18n:switcher:end -->
@@ -3178,7 +3181,8 @@
      Japan counts differently: 3 litres of water a day per person for drinking
      and cooking together, in 2-litre bottles, and portable toilets and gas
      canisters on the list. Those parts are marked data-only="ja" and cut from
-     the other pages by the build; data-not="ja" is the reverse. -->
+     the other pages by the build; data-not="ja" is the reverse. Norway has
+     its own water figure too, DSB's 20 litres per person for a week. -->
 
 <!-- PAGE HEAD -->
 <section class="page-head">
@@ -3352,7 +3356,8 @@
    alone, 2,000 kcal per adult and 1,400 per child, 8 diapers per baby. The
    English page leads with gallons; the others with the 2-litre minimum.
    The Japanese page counts as its government does: 3 L a day per person for
-   drinking and cooking, 5 portable toilets a day, 6 gas canisters a week. */
+   drinking and cooking, 5 portable toilets a day, 6 gas canisters a week.
+   The Norwegian page counts DSB's 20 L per person for a week. */
 (function () {
   var form = document.getElementById('calc');
   if (!form) return;
@@ -3360,6 +3365,8 @@
   var en = lang === 'en';
   var ja = lang === 'ja';
   var GAL = 3.785;
+  /* Litres a day per person: the least, and with more for washing. */
+  var rate = lang === 'nb' ? [20 / 7, GAL] : [2, GAL];
   var num = new Intl.NumberFormat(lang);
   var plural = new Intl.PluralRules(lang);
   var $ = function (id) { return document.getElementById(id); };
@@ -3375,8 +3382,8 @@
 
   /* Germany's BBK counts ten days, so the German page opens on ten. */
   if (lang === 'de') form.querySelector('input[name="days"][value="10"]').checked = true;
-  /* Japan's government advises a week. */
-  if (ja) form.querySelector('input[name="days"][value="7"]').checked = true;
+  /* Japan's government advises a week, and so does Norway's DSB. */
+  if (ja || lang === 'nb') form.querySelector('input[name="days"][value="7"]').checked = true;
   /* Only the English page shows gallons, with litres beside them. */
   if ($('outWaterAltWrap')) $('outWaterAltWrap').hidden = !en;
 
@@ -3394,8 +3401,8 @@
     var days = checked ? parseInt(checked.value, 10) : 14;
     var people = adults + children + babies;
     var petL = (dogs * 1 + cats * 0.25) * days;
-    var drink = Math.ceil(people * 2 * days + petL);
-    var full = Math.ceil(people * GAL * days + petL);
+    var drink = Math.ceil(people * rate[0] * days + petL);
+    var full = Math.ceil(people * rate[1] * days + petL);
     if (en) {
       put('outWater', Math.ceil(people * days + petL / GAL));
       put('outWaterAlt', full);
@@ -3569,6 +3576,9 @@ const BRAZIL_TIMEZONE = /^America\/(Araguaina|Bahia|Belem|Boa_Vista|Campo_Grande
 /* Japan's page quotes yen. */
 const JAPAN_TIMEZONE = /^(Asia\/Tokyo|Japan)$/;
 
+/* Norway's page quotes kroner; Svalbard and Jan Mayen are the same store. */
+const NORWAY_TIMEZONE = /^(Europe\/Oslo|Arctic\/Longyearbyen|Atlantic\/Jan_Mayen)$/;
+
 function timeZone() {
   try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }
   catch (e) { return ''; }
@@ -3576,8 +3586,8 @@ function timeZone() {
 
 /* Is the price printed on this page the one the visitor will actually be
    charged? English quotes USD, so only the US; Brazil's page quotes reais, so
-   only Brazil; Japan's yen, so only Japan; the euro languages quote €, so
-   only the euro area. Russian quotes € too: a Russian speaker in the euro area
+   only Brazil; Japan's yen, so only Japan; Norway's kroner, so only Norway; the
+   euro languages quote €, so only the euro area. Russian quotes € too: a Russian speaker in the euro area
    is charged that figure, so it drops the hedge there; anywhere else (roubles,
    tenge…) the € figure is a reference and keeps it.
 
@@ -3591,6 +3601,7 @@ function priceIsExact(lang) {
   if (lang === 'en') return US_TIMEZONE.test(tz);
   if (lang === 'pt-BR') return BRAZIL_TIMEZONE.test(tz);
   if (lang === 'ja') return JAPAN_TIMEZONE.test(tz);
+  if (lang === 'nb') return NORWAY_TIMEZONE.test(tz);
   return EURO_TIMEZONE.test(tz);
 }
 

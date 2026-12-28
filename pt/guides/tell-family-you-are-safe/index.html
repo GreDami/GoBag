@@ -21,6 +21,7 @@
     <link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/tell-family-you-are-safe/">
     <link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/tell-family-you-are-safe/">
     <link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/tell-family-you-are-safe/">
+    <link rel="alternate" hreflang="nb" href="https://gobag.gredami.com/no/guides/tell-family-you-are-safe/">
     <link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/tell-family-you-are-safe/">
 
     <meta name="theme-color" content="#f6f1e6">
@@ -61,6 +62,7 @@
     <meta property="og:locale:alternate" content="pt_BR">
     <meta property="og:locale:alternate" content="ru_RU">
     <meta property="og:locale:alternate" content="ja_JP">
+    <meta property="og:locale:alternate" content="nb_NO">
     <meta property="og:image" content="https://gobag.gredami.com/img/og/pt/tell-family-you-are-safe.jpg">
     <meta property="og:image:secure_url" content="https://gobag.gredami.com/img/og/pt/tell-family-you-are-safe.jpg">
     <meta property="og:image:type" content="image/jpeg">
@@ -3161,6 +3163,7 @@
                 <a class="lang-option active" href="/pt/guides/tell-family-you-are-safe/" hreflang="pt" onclick="rememberLang('pt')" aria-current="page">Português (Portugal)</a>
                 <a class="lang-option" href="/ru/guides/tell-family-you-are-safe/" hreflang="ru" onclick="rememberLang('ru')">Русский</a>
                 <a class="lang-option" href="/ja/guides/tell-family-you-are-safe/" hreflang="ja" onclick="rememberLang('ja')">日本語</a>
+                <a class="lang-option" href="/no/guides/tell-family-you-are-safe/" hreflang="nb" onclick="rememberLang('no')">Norsk</a>
             </div>
         </div>
 <!-- i18n:switcher:end -->
@@ -3516,6 +3519,9 @@ const BRAZIL_TIMEZONE = /^America\/(Araguaina|Bahia|Belem|Boa_Vista|Campo_Grande
 /* Japan's page quotes yen. */
 const JAPAN_TIMEZONE = /^(Asia\/Tokyo|Japan)$/;
 
+/* Norway's page quotes kroner; Svalbard and Jan Mayen are the same store. */
+const NORWAY_TIMEZONE = /^(Europe\/Oslo|Arctic\/Longyearbyen|Atlantic\/Jan_Mayen)$/;
+
 function timeZone() {
   try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }
   catch (e) { return ''; }
@@ -3523,8 +3529,8 @@ function timeZone() {
 
 /* Is the price printed on this page the one the visitor will actually be
    charged? English quotes USD, so only the US; Brazil's page quotes reais, so
-   only Brazil; Japan's yen, so only Japan; the euro languages quote €, so
-   only the euro area. Russian quotes € too: a Russian speaker in the euro area
+   only Brazil; Japan's yen, so only Japan; Norway's kroner, so only Norway; the
+   euro languages quote €, so only the euro area. Russian quotes € too: a Russian speaker in the euro area
    is charged that figure, so it drops the hedge there; anywhere else (roubles,
    tenge…) the € figure is a reference and keeps it.
 
@@ -3538,6 +3544,7 @@ function priceIsExact(lang) {
   if (lang === 'en') return US_TIMEZONE.test(tz);
   if (lang === 'pt-BR') return BRAZIL_TIMEZONE.test(tz);
   if (lang === 'ja') return JAPAN_TIMEZONE.test(tz);
+  if (lang === 'nb') return NORWAY_TIMEZONE.test(tz);
   return EURO_TIMEZONE.test(tz);
 }
 

@@ -29,7 +29,7 @@ import crypto from 'crypto';
 
 const { chromium } = await import(process.env.PLAYWRIGHT ?? 'playwright');
 
-const LANGS = ['en', 'fr', 'de', 'es', 'it', 'pt-br', 'pt', 'ru', 'ja'];
+const LANGS = ['en', 'fr', 'de', 'es', 'it', 'pt-br', 'pt', 'ru', 'ja', 'no'];
 const prefix = (lang) => (lang === 'en' ? '' : `${lang}/`);
 /* Not every guide is written in every language (see `only` and `not` in
    build-i18n.mjs): a guide is drawn in the languages that have its file. */

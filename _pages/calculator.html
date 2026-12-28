@@ -10,7 +10,8 @@
      Japan counts differently: 3 litres of water a day per person for drinking
      and cooking together, in 2-litre bottles, and portable toilets and gas
      canisters on the list. Those parts are marked data-only="ja" and cut from
-     the other pages by the build; data-not="ja" is the reverse. -->
+     the other pages by the build; data-not="ja" is the reverse. Norway has
+     its own water figure too, DSB's 20 litres per person for a week. -->
 
 <!-- PAGE HEAD -->
 <section class="page-head">
@@ -104,7 +105,7 @@
 
             <div class="calc-output" aria-live="polite">
                 <p class="calc-legend" data-i18n="calc_result">What to store</p>
-                <div class="calc-figure" data-not="ja">
+                <div class="calc-figure" data-not="ja no">
                     <p class="calc-figure-label" data-i18n="calc_water">Water</p>
                     <p class="calc-big"><output id="outWater">28</output> <span class="calc-unit" data-i18n="calc_unit_main">gal</span> <span class="calc-alt" id="outWaterAltWrap">≈ <output id="outWaterAlt">106</output> <span data-i18n="calc_unit_l">L</span></span></p>
                     <p class="calc-note"><span data-i18n="calc_water_note">Minimum for drinking and cooking, at 2 liters a day:</span> <output id="outWater2">56</output> <span data-i18n="calc_unit_l">L</span></p>
@@ -114,6 +115,12 @@
                     <p class="calc-figure-label" data-i18n="calc_water">Water</p>
                     <p class="calc-big"><output id="outWater">84</output> <span class="calc-unit" data-i18n="calc_unit_main">L</span></p>
                     <p class="calc-note"><span data-i18n="calc_water_note">In 2-liter bottles:</span> <output id="outWater2">42</output> <span data-i18n="calc_unit_l">bottles</span></p>
+                    <p class="calc-note" id="outPetNote" hidden data-i18n="calc_pet_water">Includes water for your pets.</p>
+                </div>
+                <div class="calc-figure" data-only="no">
+                    <p class="calc-figure-label" data-i18n="calc_water">Water</p>
+                    <p class="calc-big"><output id="outWater">80</output> <span class="calc-unit" data-i18n="calc_unit_main">L</span></p>
+                    <p class="calc-note"><span data-i18n="calc_water_note">With washing and hygiene, 3.8 liters a day (Ready.gov):</span> <output id="outWater2">106</output> <span data-i18n="calc_unit_l">L</span></p>
                     <p class="calc-note" id="outPetNote" hidden data-i18n="calc_pet_water">Includes water for your pets.</p>
                 </div>
                 <div class="calc-figure">
@@ -170,7 +177,13 @@
                 <li><a href="https://www.maff.go.jp/j/zyukyu/foodstock/" target="_blank" rel="noopener">農林水産省：家庭備蓄ポータル</a></li>
                 <li><a href="https://www.meti.go.jp/policy/mono_info_service/mono/jyutaku/toirebichiku.html" target="_blank" rel="noopener">経済産業省：トイレ備蓄 忘れていませんか</a></li>
             </ul>
-            <ul class="calc-sources" data-not="ja">
+            <ul class="calc-sources" data-only="no">
+                <li><a href="https://www.dsb.no/sikkerhverdag/egenberedskap/vann-i-beredskap/" target="_blank" rel="noopener">DSB: Vann i beredskap</a></li>
+                <li><a href="https://www.dsb.no/sikkerhverdag/egenberedskap/mat-du-bor-ha-i-hus-i-tilfelle-krise/" target="_blank" rel="noopener">DSB: Mat du bør ha i hus i tilfelle krise</a></li>
+                <li><a href="https://www.dsb.no/sikkerhverdag/egenberedskap/legemidler-og-forstehjelpsutstyr-du-bor-ha-hjemme/" target="_blank" rel="noopener">DSB: Legemidler og førstehjelpsutstyr du bør ha hjemme</a></li>
+                <li><a href="https://www.ready.gov/water" target="_blank" rel="noopener">Ready.gov: Water (engelsk)</a></li>
+            </ul>
+            <ul class="calc-sources" data-not="ja no">
                 <li><a href="https://www.ready.gov/water" target="_blank" rel="noopener">Ready.gov: Water</a></li>
                 <li><a href="https://www.redcross.org/get-help/how-to-prepare-for-emergencies/survival-kit-supplies.html" target="_blank" rel="noopener">American Red Cross: Survival Kit Supplies</a></li>
                 <li><a href="https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/So-koennen-Sie-sich-vorbereiten/so-koennen-sie-sich-vorbereiten_node.html" target="_blank" rel="noopener">BBK: So können Sie sich vorbereiten</a></li>
@@ -197,7 +210,8 @@
    alone, 2,000 kcal per adult and 1,400 per child, 8 diapers per baby. The
    English page leads with gallons; the others with the 2-litre minimum.
    The Japanese page counts as its government does: 3 L a day per person for
-   drinking and cooking, 5 portable toilets a day, 6 gas canisters a week. */
+   drinking and cooking, 5 portable toilets a day, 6 gas canisters a week.
+   The Norwegian page counts DSB's 20 L per person for a week. */
 (function () {
   var form = document.getElementById('calc');
   if (!form) return;
@@ -205,6 +219,8 @@
   var en = lang === 'en';
   var ja = lang === 'ja';
   var GAL = 3.785;
+  /* Litres a day per person: the least, and with more for washing. */
+  var rate = lang === 'nb' ? [20 / 7, GAL] : [2, GAL];
   var num = new Intl.NumberFormat(lang);
   var plural = new Intl.PluralRules(lang);
   var $ = function (id) { return document.getElementById(id); };
@@ -220,8 +236,8 @@
 
   /* Germany's BBK counts ten days, so the German page opens on ten. */
   if (lang === 'de') form.querySelector('input[name="days"][value="10"]').checked = true;
-  /* Japan's government advises a week. */
-  if (ja) form.querySelector('input[name="days"][value="7"]').checked = true;
+  /* Japan's government advises a week, and so does Norway's DSB. */
+  if (ja || lang === 'nb') form.querySelector('input[name="days"][value="7"]').checked = true;
   /* Only the English page shows gallons, with litres beside them. */
   if ($('outWaterAltWrap')) $('outWaterAltWrap').hidden = !en;
 
@@ -239,8 +255,8 @@
     var days = checked ? parseInt(checked.value, 10) : 14;
     var people = adults + children + babies;
     var petL = (dogs * 1 + cats * 0.25) * days;
-    var drink = Math.ceil(people * 2 * days + petL);
-    var full = Math.ceil(people * GAL * days + petL);
+    var drink = Math.ceil(people * rate[0] * days + petL);
+    var full = Math.ceil(people * rate[1] * days + petL);
     if (en) {
       put('outWater', Math.ceil(people * days + petL / GAL));
       put('outWaterAlt', full);
