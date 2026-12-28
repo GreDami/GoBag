@@ -203,7 +203,12 @@
                 <li><a href="https://www.martat.fi/teemat/varautuminen/kotivara/" target="_blank" rel="noopener">Martat: Kotivara</a></li>
                 <li><a href="https://www.ready.gov/water" target="_blank" rel="noopener">Ready.gov: Water</a></li>
             </ul>
-            <ul class="calc-sources" data-not="ja sv no da fi">
+            <ul class="calc-sources" data-only="nl">
+                <li><a href="https://www.denkvooruit.nl/bereid-je-voor/stel-je-noodpakket-samen" target="_blank" rel="noopener">Denk vooruit: Stel je noodpakket samen</a></li>
+                <li><a href="https://crisiscentrum.be/nl/wat-kan-jij-doen/maak-een-noodpakket/een-noodpakket-bij-je-thuis" target="_blank" rel="noopener">Crisiscentrum: Een noodpakket bij je thuis</a></li>
+                <li><a href="https://www.ready.gov/water" target="_blank" rel="noopener">Ready.gov: Water (Engels)</a></li>
+            </ul>
+            <ul class="calc-sources" data-not="ja sv no da fi nl">
                 <li><a href="https://www.ready.gov/water" target="_blank" rel="noopener">Ready.gov: Water</a></li>
                 <li><a href="https://www.redcross.org/get-help/how-to-prepare-for-emergencies/survival-kit-supplies.html" target="_blank" rel="noopener">American Red Cross: Survival Kit Supplies</a></li>
                 <li><a href="https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/So-koennen-Sie-sich-vorbereiten/so-koennen-sie-sich-vorbereiten_node.html" target="_blank" rel="noopener">BBK: So können Sie sich vorbereiten</a></li>
@@ -232,8 +237,8 @@
    The Japanese page counts as its government does: 3 L a day per person for
    drinking and cooking, 5 portable toilets a day, 6 gas canisters a week.
    The Swedish one gives its authorities' 3 L, and their upper 5 L beside it.
-   The Norwegian page counts DSB's 20 L per person for a week, the Danish and the
-   Finnish one their authorities' 3 L; Finland also 2,300 kcal per adult. */
+   The Norwegian page counts DSB's 20 L per person for a week, the Danish, the
+   Finnish and the Dutch one their authorities' 3 L; Finland also 2,300 kcal per adult. */
 (function () {
   var form = document.getElementById('calc');
   if (!form) return;
@@ -243,7 +248,7 @@
   var fi = lang === 'fi';
   var GAL = 3.785;
   /* Litres a day per person: the least, and with more for washing. */
-  var rate = { sv: [3, 5], nb: [20 / 7, GAL], da: [3, GAL], fi: [3, GAL] }[lang] || [2, GAL];
+  var rate = { sv: [3, 5], nb: [20 / 7, GAL], da: [3, GAL], fi: [3, GAL], nl: [3, GAL] }[lang] || [2, GAL];
   var num = new Intl.NumberFormat(lang);
   var plural = new Intl.PluralRules(lang);
   var $ = function (id) { return document.getElementById(id); };
@@ -261,8 +266,8 @@
   if (lang === 'de') form.querySelector('input[name="days"][value="10"]').checked = true;
   /* Japan's government advises a week, and so do Sweden's and Norway's authorities. */
   if (ja || lang === 'sv' || lang === 'nb') form.querySelector('input[name="days"][value="7"]').checked = true;
-  /* Denmark's and Finland's authorities advise three days. */
-  if (lang === 'da' || lang === 'fi') form.querySelector('input[name="days"][value="3"]').checked = true;
+  /* Denmark's, Finland's, the Netherlands' and Belgium's authorities advise three days. */
+  if (lang === 'da' || lang === 'fi' || lang === 'nl') form.querySelector('input[name="days"][value="3"]').checked = true;
   /* Only the English page shows gallons, with litres beside them. */
   if ($('outWaterAltWrap')) $('outWaterAltWrap').hidden = !en;
 

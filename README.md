@@ -5,14 +5,14 @@ Static site for <https://gobag.gredami.com>, served from GitHub Pages.
 ## Pages and languages
 
 Home, pricing, FAQ, the supply calculator and the guides — an index and seventeen to
-nineteen articles — in thirteen languages, Brazil's Portuguese (`pt-br`) and Portugal's (`pt`) apart. Each language is its
+nineteen articles — in fourteen languages, Brazil's Portuguese (`pt-br`) and Portugal's (`pt`) apart. Each language is its
 own URL, with the copy already in the HTML — no runtime translation. That is
 what lets Google index and rank them all separately; before, they shared
 one URL and only English was ever indexed.
 
 ```
 /            /pricing/        /faq/          /guides/      /guides/<slug>/      en
-/fr/         /fr/pricing/     /fr/faq/       /fr/guides/   /fr/guides/<slug>/   … and de es it pt-br pt ru ja sv no da fi
+/fr/         /fr/pricing/     /fr/faq/       /fr/guides/   /fr/guides/<slug>/   … and de es it pt-br pt ru ja sv no da fi nl
 ```
 
 You edit, by hand, in English:
@@ -24,7 +24,7 @@ You edit, by hand, in English:
   style, the bar or a script exists once and reaches every page. The
   underscore keeps these sources off the published site.
 
-Everything else — `pricing/`, `faq/`, `guides/` and the twelve language directories — is
+Everything else — `pricing/`, `faq/`, `guides/` and the thirteen language directories — is
 generated and overwritten on every build. Never edit it.
 
 Links between pages are written in English form (`/pricing/`, `/#features`,
@@ -36,7 +36,7 @@ elsewhere; the key for the page being shown is lit and gets
 ## Changing copy
 
 1. Edit the English text in `index.html` or `_pages/*.html`.
-2. Edit the matching key in `i18n/translations.json` — for the other twelve, and
+2. Edit the matching key in `i18n/translations.json` — for the other thirteen, and
    for English too: the English block feeds the titles and the structured
    data, so the build fails if it says something different from the page.
    Elements are paired to keys by their `data-i18n` / `data-i18n-html`
@@ -188,7 +188,7 @@ its words in `calc_*` strings; the script at its foot does the arithmetic with
 the rates the guides use (Ready.gov's gallon with hygiene, 2 L for drinking
 and cooking, 2,000 / 1,400 kcal). English leads with gallons, the others with
 the 2-litre minimum; the German page opens on BBK's ten days, the Finnish
-one counts Suomi.fi's 3 litres and opens on three days. Units that take
+one counts Suomi.fi's 3 litres and opens on three days, as the Dutch one does. Units that take
 a plural carry their forms in `calc_days_forms` (`день|дня|дней` in Russian,
 one form per plural category). The bar lights Guides on it, and its
 structured data is a `WebApplication` plus the `FAQPage` of its three
@@ -218,7 +218,7 @@ Titles and meta descriptions are `seo.<id>Title` / `seo.<id>Description` in
 `i18n/translations.json`, as for any page; `guide_<id>_title` and
 `guide_<id>_desc` are the card in the guides index and under every other
 guide. To add a guide, add `{ id, slug }` to `GUIDES` in
-`tools/build-i18n.mjs`, write `_guides/<lang>/<slug>.html` for all thirteen
+`tools/build-i18n.mjs`, write `_guides/<lang>/<slug>.html` for all fourteen
 languages, add those four strings to every language, and build. The slug is
 the same in every language, as `/fr/pricing/` is.
 
@@ -324,6 +324,26 @@ them yet.
   before %.
 - **The 72 tuntia advice** is due to be renewed in February 2027: check the
   figures in the guides and the calculator again then.
+
+## Dutch
+
+One version for the Netherlands and Belgium. The guides are written from both countries'
+official sources (Denk vooruit, Rijksoverheid, the Voedingscentrum, the Crisiscentrum,
+nucleairrisico.be, the Red Cross): 3 litres of water a day and three days at least. Where
+the two differ, the text names the country: iodine tablets (at home only, and only when the
+authorities say so), 101 for the Belgian police, how much cash. No native reader has
+checked them yet, and they never speak of war.
+
+- **Words.** Go bag *noodrugzak*, home supplies *noodvoorraad*, the kit as a whole
+  *noodpakket* (the word people search for), document vault *documentenkluis*, emergency
+  contacts *noodcontacten*, the same as in the app. Never *vluchttas*: that is the bag for
+  the maternity ward.
+- **Typing.** The reader is *je*; quotes ‘…’ with a straight apostrophe inside words
+  (*foto's*); times 14.30 uur; prices `€ 24,99`, the sign first.
+- **Calculator.** Counts 3 litres a day and opens on three days (`data-only="nl"`).
+- **Prices** are the Dutch store's. `STORES` knows the English purchase names it shows today
+  and the Dutch ones, `GoBag+ per jaar` and `GoBag+ voor altijd`.
+- **Screens.** Until the app is photographed in Dutch, `/nl/` shows the English set.
 
 ## Adding a page
 

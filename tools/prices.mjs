@@ -50,6 +50,9 @@ const STORES = {
   no: { country: 'no', sign: 'kr', locale: 'nb-NO', year: ['GoBag+ Yearly', 'GoBag+ Årlig'], once: ['Lifetime', 'Livstid'] },
   da: { country: 'dk', sign: 'kr', locale: 'da-DK', year: ['GoBag+ Yearly', 'GoBag+ årligt'], once: ['Lifetime', 'Livstidsadgang'] },
   fi: { country: 'fi', sign: '€', year: ['GoBag+ Yearly', 'GoBag+ Vuositilaus'], once: ['Lifetime', 'Elinikäinen'] },
+  /* And for Dutch. One page for the Netherlands and Belgium, with the Dutch store's prices,
+     which it writes with the sign first: "€ 24,99". */
+  nl: { country: 'nl', sign: '€', year: ['GoBag+ Yearly', 'GoBag+ per jaar'], once: ['Lifetime', 'GoBag+ voor altijd'] },
 };
 
 /* How long Lifetime takes to pay for itself: [just over n years, under n years]. */
@@ -70,6 +73,7 @@ const PAYBACK = {
   no: [(n) => `Lønner seg etter drøyt ${n} år`, (n) => `Lønner seg på under ${n} år`],
   da: [(n) => `Tjent hjem på godt ${n} år`, (n) => `Tjent hjem på under ${n} år`],
   fi: [(n) => `Maksaa itsensä takaisin reilussa ${n} vuodessa`, (n) => `Maksaa itsensä takaisin alle ${n} vuodessa`],
+  nl: [(n) => `Terugverdiend na ruim ${n} jaar`, (n) => `Terugverdiend binnen ${n} jaar`],
 };
 
 const dry = process.argv.includes('--dry');
@@ -117,7 +121,7 @@ function priceOf(list, names, store) {
     if (!kronor) throw new Error(`${where}: "${name}" costs "${found[0]}", expected a price in kr`);
     return `${kronor[1].replace(/[. ]/g, '')}.${kronor[2]}`;
   }
-  const m = found[0].match(/^((?:R?\$)?) ?(\d+)[.,](\d\d) ?(€?)$/);
+  const m = found[0].match(/^((?:R?\$|€)?) ?(\d+)[.,](\d\d) ?(€?)$/);
   if (!m || (m[1] || m[4]) !== store.sign) {
     throw new Error(`${where}: "${name}" costs "${found[0]}", expected a price in ${store.sign}`);
   }
