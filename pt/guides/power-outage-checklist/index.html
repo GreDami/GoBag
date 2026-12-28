@@ -21,6 +21,7 @@
     <link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/power-outage-checklist/">
     <link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/power-outage-checklist/">
     <link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/power-outage-checklist/">
+    <link rel="alternate" hreflang="sv" href="https://gobag.gredami.com/sv/guides/power-outage-checklist/">
     <link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/power-outage-checklist/">
 
     <meta name="theme-color" content="#f6f1e6">
@@ -61,6 +62,7 @@
     <meta property="og:locale:alternate" content="pt_BR">
     <meta property="og:locale:alternate" content="ru_RU">
     <meta property="og:locale:alternate" content="ja_JP">
+    <meta property="og:locale:alternate" content="sv_SE">
     <meta property="og:image" content="https://gobag.gredami.com/img/og/pt/power-outage-checklist.jpg">
     <meta property="og:image:secure_url" content="https://gobag.gredami.com/img/og/pt/power-outage-checklist.jpg">
     <meta property="og:image:type" content="image/jpeg">
@@ -3169,6 +3171,7 @@
                 <a class="lang-option active" href="/pt/guides/power-outage-checklist/" hreflang="pt" onclick="rememberLang('pt')" aria-current="page">Português (Portugal)</a>
                 <a class="lang-option" href="/ru/guides/power-outage-checklist/" hreflang="ru" onclick="rememberLang('ru')">Русский</a>
                 <a class="lang-option" href="/ja/guides/power-outage-checklist/" hreflang="ja" onclick="rememberLang('ja')">日本語</a>
+                <a class="lang-option" href="/sv/guides/power-outage-checklist/" hreflang="sv" onclick="rememberLang('sv')">Svenska</a>
             </div>
         </div>
 <!-- i18n:switcher:end -->
@@ -3554,6 +3557,9 @@ const BRAZIL_TIMEZONE = /^America\/(Araguaina|Bahia|Belem|Boa_Vista|Campo_Grande
 /* Japan's page quotes yen. */
 const JAPAN_TIMEZONE = /^(Asia\/Tokyo|Japan)$/;
 
+/* Sweden's page quotes kronor. */
+const SWEDEN_TIMEZONE = /^Europe\/Stockholm$/;
+
 function timeZone() {
   try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }
   catch (e) { return ''; }
@@ -3561,8 +3567,8 @@ function timeZone() {
 
 /* Is the price printed on this page the one the visitor will actually be
    charged? English quotes USD, so only the US; Brazil's page quotes reais, so
-   only Brazil; Japan's yen, so only Japan; the euro languages quote €, so
-   only the euro area. Russian quotes € too: a Russian speaker in the euro area
+   only Brazil; Japan's yen, so only Japan; Sweden's kronor, so only Sweden;
+   the euro languages quote €, so only the euro area. Russian quotes € too: a Russian speaker in the euro area
    is charged that figure, so it drops the hedge there; anywhere else (roubles,
    tenge…) the € figure is a reference and keeps it.
 
@@ -3576,6 +3582,7 @@ function priceIsExact(lang) {
   if (lang === 'en') return US_TIMEZONE.test(tz);
   if (lang === 'pt-BR') return BRAZIL_TIMEZONE.test(tz);
   if (lang === 'ja') return JAPAN_TIMEZONE.test(tz);
+  if (lang === 'sv') return SWEDEN_TIMEZONE.test(tz);
   return EURO_TIMEZONE.test(tz);
 }
 
