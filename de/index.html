@@ -2823,6 +2823,16 @@
             .calc-input, .calc-output { padding: 22px 18px; border-radius: 20px; }
             .calc-how { margin-top: 48px; }
         }
+        /* The narrowest phones: a long word beside the buttons (« Adolescentes »)
+           pushed the last one off the page. The number and the gaps give way, the
+           buttons keep their 44px; a word breaks only when nothing else helps. */
+        @media (max-width: 360px) {
+            .calc-input, .calc-output { padding-left: 14px; padding-right: 14px; }
+            .calc-row { gap: 8px; }
+            .calc-row label { min-width: 0; font-size: 0.9rem; overflow-wrap: break-word; }
+            .calc-step { gap: 3px; }
+            .calc-step input { width: 2.2em; padding: 0; }
+        }
 
         /* On paper a guide is its article: no bar, no band picture, no rail,
            no offers — and the checklist's boxes print as boxes to tick. */
