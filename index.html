@@ -16,6 +16,8 @@
       var write = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
       if (read('gobag_lang_offer') === 'dismissed') return;
       var asks = (navigator.language || '').toLowerCase();
+      /* Browsers say nb, nn or no for Norwegian. */
+      if (/^n[bno](-|$)/.test(asks)) asks = 'no';
       var pick = read('gobag_lang') || (OFFER[asks] ? asks : asks.slice(0, 2));
       var text = OFFER[pick];
       if (!text) return;
@@ -25,7 +27,7 @@
         box.className = 'lang-offer';
         var a = document.createElement('a');
         a.href = '/' + pick + '/';
-        a.setAttribute('hreflang', pick === 'pt-br' ? 'pt-BR' : pick);
+        a.setAttribute('hreflang', {"pt-br":"pt-BR","no":"nb"}[pick] || pick);
         a.textContent = text;
         a.addEventListener('click', function () { write('gobag_lang', pick); });
         var x = document.createElement('button');

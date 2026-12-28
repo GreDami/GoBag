@@ -1025,6 +1025,7 @@
     <loc>https://gobag.gredami.com/pt-br/guides/flood-landslide-checklist/</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/flood-landslide-checklist/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/flood-landslide-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://gobag.gredami.com/no/guides/flood-landslide-checklist/"/>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1033,7 +1034,17 @@
     <loc>https://gobag.gredami.com/ja/guides/flood-landslide-checklist/</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/flood-landslide-checklist/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/flood-landslide-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://gobag.gredami.com/no/guides/flood-landslide-checklist/"/>
     <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gobag.gredami.com/no/guides/flood-landslide-checklist/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://gobag.gredami.com/pt-br/guides/flood-landslide-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/flood-landslide-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://gobag.gredami.com/no/guides/flood-landslide-checklist/"/>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

@@ -37,8 +37,15 @@ const LANG_LABELS = {
    more than spelling: the emergency numbers, the guides and the currency. A
    language is its folder and its key everywhere here; its tag is what goes in
    lang=, hreflang= and the structured data. Portugal keeps the plain pt, so a
-   reader from any other Portuguese-speaking country is sent there. */
-const tagOf = (lang) => (lang === 'pt-br' ? 'pt-BR' : lang);
+   reader from any other Portuguese-speaking country is sent there.
+
+   Norwegian lives in /no/, the address Norwegians expect, and its tag is nb,
+   for bokmål, which is what it is written in. */
+const TAGS = { 'pt-br': 'pt-BR', no: 'nb' };
+const tagOf = (lang) => TAGS[lang] ?? lang;
+
+/* The folder of screenshots a language shows: its own once it exists. */
+const shotsOf = (lang) => (fs.existsSync(`screenshots/${lang}`) ? lang : 'en');
 
 /* Chrome, not page copy — the same reason LANG_LABELS lives here rather than in
    translations.json. Shown on the root page only, in the visitor's own
@@ -101,13 +108,13 @@ const jaCss = fs.readFileSync('i18n/ja.css', 'utf8').trimEnd();
 
    A guide that only makes sense in some places says so: `only` lists the
    languages it is written in, `not` the ones that go without. Brazil has
-   floods and landslides where the others have snow, and Japan has both, with
-   typhoons, and earthquakes besides. Such a page names only
+   floods and landslides where the others have snow, Norway has both, and
+   Japan has both, with typhoons, and earthquakes besides. Such a page names only
    its own languages in hreflang and the sitemap, and the switcher leads the
    rest to their guides index. */
 const GUIDES = [
   { id: 'checklist', slug: 'go-bag-checklist' },
-  { id: 'flood', slug: 'flood-landslide-checklist', only: ['pt-br', 'ja'] },
+  { id: 'flood', slug: 'flood-landslide-checklist', only: ['pt-br', 'ja', 'no'] },
   { id: 'quake', slug: 'earthquake-preparedness-checklist', only: ['ja'] },
   { id: 'kinds', slug: 'go-bag-vs-bug-out-bag' },
   { id: 'start', slug: 'prep-kit-for-beginners' },
@@ -536,6 +543,8 @@ function renderHead(lang, page) {
       var write = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
       if (read('gobag_lang_offer') === 'dismissed') return;
       var asks = (navigator.language || '').toLowerCase();
+      /* Browsers say nb, nn or no for Norwegian. */
+      if (/^n[bno](-|$)/.test(asks)) asks = 'no';
       var pick = read('gobag_lang') || (OFFER[asks] ? asks : asks.slice(0, 2));
       var text = OFFER[pick];
       if (!text) return;
@@ -545,7 +554,7 @@ function renderHead(lang, page) {
         box.className = 'lang-offer';
         var a = document.createElement('a');
         a.href = '/' + pick + '/';
-        a.setAttribute('hreflang', pick === 'pt-br' ? 'pt-BR' : pick);
+        a.setAttribute('hreflang', ${JSON.stringify(TAGS)}[pick] || pick);
         a.textContent = text;
         a.addEventListener('click', function () { write('gobag_lang', pick); });
         var x = document.createElement('button');

@@ -107,7 +107,7 @@
 
             <div class="calc-output" aria-live="polite">
                 <p class="calc-legend" data-i18n="calc_result">What to store</p>
-                <div class="calc-figure" data-not="ja">
+                <div class="calc-figure" data-not="ja no">
                     <p class="calc-figure-label" data-i18n="calc_water">Water</p>
                     <p class="calc-big"><output id="outWater">28</output> <span class="calc-unit" data-i18n="calc_unit_main">gal</span> <span class="calc-alt" id="outWaterAltWrap">≈ <output id="outWaterAlt">106</output> <span data-i18n="calc_unit_l">L</span></span></p>
                     <p class="calc-note"><span data-i18n="calc_water_note">Minimum for drinking and cooking, at 2 liters a day:</span> <output id="outWater2">56</output> <span data-i18n="calc_unit_l">L</span></p>
@@ -117,6 +117,12 @@
                     <p class="calc-figure-label" data-i18n="calc_water">Water</p>
                     <p class="calc-big"><output id="outWater">84</output> <span class="calc-unit" data-i18n="calc_unit_main">L</span></p>
                     <p class="calc-note"><span data-i18n="calc_water_note">In 2-liter bottles:</span> <output id="outWater2">42</output> <span data-i18n="calc_unit_l">bottles</span></p>
+                    <p class="calc-note" id="outPetNote" hidden data-i18n="calc_pet_water">Includes water for your pets.</p>
+                </div>
+                <div class="calc-figure" data-only="no">
+                    <p class="calc-figure-label" data-i18n="calc_water">Water</p>
+                    <p class="calc-big"><output id="outWater">80</output> <span class="calc-unit" data-i18n="calc_unit_main">L</span></p>
+                    <p class="calc-note"><span data-i18n="calc_water_note">With washing and hygiene, 3.8 liters a day (Ready.gov):</span> <output id="outWater2">106</output> <span data-i18n="calc_unit_l">L</span></p>
                     <p class="calc-note" id="outPetNote" hidden data-i18n="calc_pet_water">Includes water for your pets.</p>
                 </div>
                 <div class="calc-figure">

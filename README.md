@@ -223,8 +223,8 @@ the same in every language, as `/fr/pricing/` is.
 
 A guide that only makes sense in some countries takes `only: ['pt-br']` or
 `not: ['pt-br']` in `GUIDES`: Brazil has floods and landslides
-(`flood-landslide-checklist`) where the others have the winter storm, and Japan has
-`earthquake-preparedness-checklist` besides. The build
+(`flood-landslide-checklist`) where the others have the winter storm, Norway has both,
+and Japan has `earthquake-preparedness-checklist` besides. The build
 then leaves it out of the other languages' index, cards, `hreflang` and
 sitemap, and the language switcher on it leads to their guides index.
 
