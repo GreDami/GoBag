@@ -22,6 +22,9 @@
     <link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/pricing/">
     <link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/pricing/">
     <link rel="alternate" hreflang="sv" href="https://gobag.gredami.com/sv/pricing/">
+    <link rel="alternate" hreflang="nb" href="https://gobag.gredami.com/no/pricing/">
+    <link rel="alternate" hreflang="da" href="https://gobag.gredami.com/da/pricing/">
+    <link rel="alternate" hreflang="fi" href="https://gobag.gredami.com/fi/pricing/">
     <link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/pricing/">
 
     <meta name="theme-color" content="#f6f1e6">
@@ -63,6 +66,9 @@
     <meta property="og:locale:alternate" content="ru_RU">
     <meta property="og:locale:alternate" content="ja_JP">
     <meta property="og:locale:alternate" content="sv_SE">
+    <meta property="og:locale:alternate" content="nb_NO">
+    <meta property="og:locale:alternate" content="da_DK">
+    <meta property="og:locale:alternate" content="fi_FI">
     <meta property="og:image" content="https://gobag.gredami.com/screenshots/og.jpg">
     <meta property="og:image:secure_url" content="https://gobag.gredami.com/screenshots/og.jpg">
     <meta property="og:image:type" content="image/jpeg">
@@ -3071,6 +3077,9 @@
                 <a class="lang-option" href="/ru/pricing/" hreflang="ru" onclick="rememberLang('ru')">Русский</a>
                 <a class="lang-option" href="/ja/pricing/" hreflang="ja" onclick="rememberLang('ja')">日本語</a>
                 <a class="lang-option" href="/sv/pricing/" hreflang="sv" onclick="rememberLang('sv')">Svenska</a>
+                <a class="lang-option" href="/no/pricing/" hreflang="nb" onclick="rememberLang('no')">Norsk</a>
+                <a class="lang-option" href="/da/pricing/" hreflang="da" onclick="rememberLang('da')">Dansk</a>
+                <a class="lang-option" href="/fi/pricing/" hreflang="fi" onclick="rememberLang('fi')">Suomi</a>
             </div>
         </div>
 <!-- i18n:switcher:end -->
@@ -3122,7 +3131,7 @@
 <!-- The pricing page's <main>. tools/build-i18n.mjs drops it into index.html
      in place of the home page's own, so the head, styles, bar, footer and
      scripts are the home page's and are never copied here. English is written
-     out below; the other nine languages come from i18n/translations.json by the
+     out below; the other twelve languages come from i18n/translations.json by the
      data-i18n keys, exactly as on the home page. -->
 
 <!-- PAGE HEAD -->
@@ -3644,6 +3653,12 @@ const JAPAN_TIMEZONE = /^(Asia\/Tokyo|Japan)$/;
 /* Sweden's page quotes kronor. */
 const SWEDEN_TIMEZONE = /^Europe\/Stockholm$/;
 
+/* Norway's page quotes kroner; Svalbard and Jan Mayen are the same store. */
+const NORWAY_TIMEZONE = /^(Europe\/Oslo|Arctic\/Longyearbyen|Atlantic\/Jan_Mayen)$/;
+
+/* Denmark's page quotes kroner. */
+const DENMARK_TIMEZONE = /^Europe\/Copenhagen$/;
+
 function timeZone() {
   try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }
   catch (e) { return ''; }
@@ -3652,6 +3667,7 @@ function timeZone() {
 /* Is the price printed on this page the one the visitor will actually be
    charged? English quotes USD, so only the US; Brazil's page quotes reais, so
    only Brazil; Japan's yen, so only Japan; Sweden's kronor, so only Sweden;
+   Norway's and Denmark's kroner, so only there;
    the euro languages quote €, so only the euro area. Russian quotes € too: a Russian speaker in the euro area
    is charged that figure, so it drops the hedge there; anywhere else (roubles,
    tenge…) the € figure is a reference and keeps it.
@@ -3667,6 +3683,8 @@ function priceIsExact(lang) {
   if (lang === 'pt-BR') return BRAZIL_TIMEZONE.test(tz);
   if (lang === 'ja') return JAPAN_TIMEZONE.test(tz);
   if (lang === 'sv') return SWEDEN_TIMEZONE.test(tz);
+  if (lang === 'nb') return NORWAY_TIMEZONE.test(tz);
+  if (lang === 'da') return DENMARK_TIMEZONE.test(tz);
   return EURO_TIMEZONE.test(tz);
 }
 

@@ -7,16 +7,16 @@
  *   _guides/_layout.html  the <main> every guide is set in, in English
  *   _guides/<lang>/*.html each guide, written whole in its own language
  *   pricing/ faq/ guides/ generated English pages
- *   fr|de|es|it|pt-br|pt|ru|ja|sv/  generated, overwritten on every run, each with
+ *   fr|de|es|it|pt-br|pt|ru|ja|sv|no|da|fi/  generated, overwritten on every run, each with
  *                         its own pricing/, faq/ and guides/
  *   sitemap.xml           regenerated with hreflang alternates
  *
  * Hand-edit index.html and _pages/*.html in English, and the matching strings
- * in i18n/translations.json for the other nine, then re-run `npm run build`.
+ * in i18n/translations.json for the other twelve, then re-run `npm run build`.
  * The guides are the exception: each language has its own file, see GUIDES.
  * Everything between the <!-- i18n:head --> and <!-- i18n:switcher --> markers
  * is machine-written — including in index.html itself, so English never drifts
- * out of sync with the other nine.
+ * out of sync with the other twelve.
  */
 import fs from 'fs';
 import path from 'path';
@@ -25,12 +25,12 @@ import { createHash } from 'crypto';
 
 const ORIGIN = 'https://gobag.gredami.com';
 const APP_STORE = 'https://apps.apple.com/app/id6760232332';
-const LANGS = ['en', 'fr', 'de', 'es', 'it', 'pt-br', 'pt', 'ru', 'ja', 'sv'];
-const LANG_CODES = { en: 'EN', fr: 'FR', de: 'DE', es: 'ES', it: 'IT', 'pt-br': 'BR', pt: 'PT', ru: 'RU', ja: 'JA', sv: 'SV' };
+const LANGS = ['en', 'fr', 'de', 'es', 'it', 'pt-br', 'pt', 'ru', 'ja', 'sv', 'no', 'da', 'fi'];
+const LANG_CODES = { en: 'EN', fr: 'FR', de: 'DE', es: 'ES', it: 'IT', 'pt-br': 'BR', pt: 'PT', ru: 'RU', ja: 'JA', sv: 'SV', no: 'NO', da: 'DA', fi: 'FI' };
 const LANG_LABELS = {
   en: 'English', fr: 'Français', de: 'Deutsch', es: 'Español',
   it: 'Italiano', 'pt-br': 'Português (Brasil)', pt: 'Português (Portugal)', ru: 'Русский',
-  ja: '日本語', sv: 'Svenska',
+  ja: '日本語', sv: 'Svenska', no: 'Norsk', da: 'Dansk', fi: 'Suomi',
 };
 
 /* Portuguese is written twice, for Brazil and for Portugal, and they differ in
@@ -43,9 +43,6 @@ const LANG_LABELS = {
    for bokmål, which is what it is written in. */
 const TAGS = { 'pt-br': 'pt-BR', no: 'nb' };
 const tagOf = (lang) => TAGS[lang] ?? lang;
-
-/* The folder of screenshots a language shows: its own once it exists. */
-const shotsOf = (lang) => (fs.existsSync(`screenshots/${lang}`) ? lang : 'en');
 
 /* Chrome, not page copy — the same reason LANG_LABELS lives here rather than in
    translations.json. Shown on the root page only, in the visitor's own
@@ -60,11 +57,14 @@ const LANG_OFFER = {
   ru: 'Открыть эту страницу на русском',
   ja: 'このページを日本語で見る',
   sv: 'Visa sidan på svenska',
+  no: 'Vis denne siden på norsk',
+  da: 'Se siden på dansk',
+  fi: 'Katso tämä sivu suomeksi',
 };
 const LANG_DISMISS = {
   fr: 'Fermer', de: 'Schließen', es: 'Cerrar',
   it: 'Chiudi', 'pt-br': 'Fechar', pt: 'Fechar', ru: 'Закрыть',
-  ja: '閉じる', sv: 'Stäng',
+  ja: '閉じる', sv: 'Stäng', no: 'Lukk', da: 'Luk', fi: 'Sulje',
 };
 
 const tr = JSON.parse(fs.readFileSync('i18n/translations.json', 'utf8'));
@@ -161,8 +161,9 @@ const urlFor = (lang, page = HOME) => ORIGIN + pathFor(lang, page);
 /* The picture a shared page shows. Each guide and the calculator have their
    own, in their own language, drawn by tools/assets.mjs; until it has been
    run for a page, the page falls back to the site's picture. */
-/* The app's own screens in a language, or the English ones until they are shot. */
-const screensOf = (lang) => (fs.existsSync(`screenshots/${lang}/gobag.jpg`) ? lang : 'en');
+/* The app's own screens in a language, or the English ones until they are shot: each
+   picture by itself, so a new screen may come to one language before another. */
+const screenOf = (lang, file) => `/screenshots/${fs.existsSync(`screenshots/${lang}/${file}`) ? lang : 'en'}/${file}`;
 const OG_DEFAULT = `${ORIGIN}/screenshots/og.jpg`;
 const ogSlug = (page) => (page.guide ? page.guide.slug : page.inGuides ? page.path.replace(/\/$/, '') : null);
 const ogMissing = new Set();
@@ -175,7 +176,6 @@ function ogFor(lang, page) {
   return OG_DEFAULT;
 }
 
-const screensOf = (lang) => (fs.existsSync(`screenshots/${lang}/gobag.jpg`) ? lang : 'en');
 
 const esc = (s) => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -412,7 +412,7 @@ function renderHead(lang, page) {
     downloadUrl: 'https://apps.apple.com/app/id6760232332',
     installUrl: 'https://apps.apple.com/app/id6760232332',
     image: `${ORIGIN}/screenshots/og.jpg`,
-    screenshot: `${ORIGIN}/screenshots/${screensOf(lang)}/gobag.jpg`,
+    screenshot: `${ORIGIN}${screenOf(lang, 'gobag.jpg')}`,
     description: seo.ogDescription,
     keywords: seo.keywords,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -538,7 +538,7 @@ function renderHead(lang, page) {
   }
   if (guideList) blocks.push(guideList);
 
-  /* Root only: a visitor whose browser asks for one of the other nine is offered
+  /* Root only: a visitor whose browser asks for one of the other twelve is offered
      that page. It used to call location.replace() and move them, which meant
      someone who chose an English result in Google could land on /fr/ instead —
      a bait-and-switch against the snippet they clicked, and a redirect Google
@@ -1038,7 +1038,7 @@ for (const page of PAGES) {
     html = localizeLinks(html, lang);
     /* The app's screens are shot in each language: /screenshots/en/ is the English set,
        and stands in for a language whose own aren't there yet. */
-    if (screensOf(lang) !== 'en') html = html.replace(/\/screenshots\/en\//g, `/screenshots/${lang}/`);
+    if (lang !== 'en') html = html.replace(new RegExp(`/screenshots/(?:en|${lang})/([\\w.-]+)`, 'g'), (m, file) => screenOf(lang, file));
     html = html.replace(/<html lang="[^"]*">/, `<html lang="${tagOf(lang)}">`);
     html = replaceRegion(html, 'head', renderHead(lang, page));
     html = replaceRegion(html, 'switcher', renderSwitcher(lang, page));
@@ -1131,7 +1131,7 @@ ${entries}
 
 > GoBag+ is an iPhone and iPad app for emergency preparedness: it builds a go bag (bug-out bag, 72-hour kit) in nine categories, tracks a home reserve of water, food and medicine sized to the household, warns before items expire, keeps emergency contacts one tap away offline and stores document copies in a Face ID vault. Made by GreDami. Download: ${APP_STORE}
 
-The site also publishes free, sourced guides to emergency preparedness — checklists and how-tos based on official guidance (Ready.gov, the American Red Cross, Germany's BBK, Brazil's Defesa Civil, Japan's Cabinet Office, Sweden's MCF and other national civil-protection agencies) — in ten languages, with Portuguese written separately for Portugal and for Brazil.
+The site also publishes free, sourced guides to emergency preparedness — checklists and how-tos based on official guidance (Ready.gov, the American Red Cross, Germany's BBK, Brazil's Defesa Civil, Japan's Cabinet Office, Sweden's MCF, Norway's DSB, Denmark's kriseinformation.dk, Finland's Suomi.fi and other national civil-protection agencies) — in thirteen languages, with Portuguese written separately for Portugal and for Brazil.
 
 ## App
 

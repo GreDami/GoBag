@@ -22,6 +22,9 @@
     <link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/faq/">
     <link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/faq/">
     <link rel="alternate" hreflang="sv" href="https://gobag.gredami.com/sv/faq/">
+    <link rel="alternate" hreflang="nb" href="https://gobag.gredami.com/no/faq/">
+    <link rel="alternate" hreflang="da" href="https://gobag.gredami.com/da/faq/">
+    <link rel="alternate" hreflang="fi" href="https://gobag.gredami.com/fi/faq/">
     <link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/faq/">
 
     <meta name="theme-color" content="#f6f1e6">
@@ -63,6 +66,9 @@
     <meta property="og:locale:alternate" content="pt_PT">
     <meta property="og:locale:alternate" content="ru_RU">
     <meta property="og:locale:alternate" content="ja_JP">
+    <meta property="og:locale:alternate" content="nb_NO">
+    <meta property="og:locale:alternate" content="da_DK">
+    <meta property="og:locale:alternate" content="fi_FI">
     <meta property="og:image" content="https://gobag.gredami.com/screenshots/og.jpg">
     <meta property="og:image:secure_url" content="https://gobag.gredami.com/screenshots/og.jpg">
     <meta property="og:image:type" content="image/jpeg">
@@ -133,7 +139,7 @@
       "name": "Hur hjälper GoBag+ mig med krisväskan och förrådet?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Du gör egna krisväskor med 9 kategorier och bockar av varje sak, och ser direkt hur redo du är. Målnivåerna följer hushållets storlek, så du vet alltid vad du har och vad som fattas."
+        "text": "Du gör egna krisväskor med 9 kategorier och bockar av varje sak, och ser direkt hur redo du är. Målnivåerna följer hushållets storlek, så du vet alltid vad du har och vad som fattas. Välj vad som kan hända där du bor, till exempel en skogsbrand, en översvämning eller en storm, så föreslår appen vad du kan lägga till."
       }
     },
     {
@@ -149,7 +155,7 @@
       "name": "Kan jag ha mer än en krisväska?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja. Med Premium – och under den kostnadsfria månaden – kan du ha upp till sex, en för varje person eller bil, var och en ordnad efter kategori."
+        "text": "Ja. Med Premium – och under den kostnadsfria månaden – kan du ha upp till sex, en för varje person eller bil, var och en ordnad efter kategori. I listan är varje väska en ryggsäck som fylls medan du packar."
       }
     },
     {
@@ -165,15 +171,15 @@
       "name": "Vad finns bland nödkontakterna?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Dina viktigaste nummer, ett tryck bort, så att du kan ringa direkt – även utan internet. Där finns också knappen ”Jag är okej”, som förbereder ett meddelande till familjen. Appen larmar inte 112: vid fara för liv ringer du själv."
+        "text": "Dina viktigaste nummer, ett tryck bort, så att du kan ringa direkt – även utan internet. Där finns också knapparna ”Jag är okej” och ”Jag behöver hjälp”, som förbereder ett meddelande till familjen. Appen larmar inte 112: vid fara för liv ringer du själv."
       }
     },
     {
       "@type": "Question",
-      "name": "Hur talar jag om för familjen att jag är okej?",
+      "name": "Hur talar jag om för familjen att jag är okej eller behöver hjälp?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Öppna dina nödkontakter och tryck på den gröna knappen ”Jag är okej”. GoBag+ öppnar ett sms som redan är skrivet, med klockslag, adresserat till dina kontakter under ”Familj” och inga andra. Du läser igenom det och trycker på Skicka: appen skickar aldrig något på egen hand, och sms:et behöver ett fungerande nät för att komma fram. Du kan också säga till Siri: ”Jag är okej med GoBag”. Knappen är gratis, med eller utan Premium."
+        "text": "Öppna dina nödkontakter och tryck på den gröna knappen ”Jag är okej” eller den röda ”Jag behöver hjälp”. GoBag+ öppnar ett meddelande som redan är skrivet, med klockslag och, om du har slagit på plats, en länk till kartan som visar var du är. I Meddelanden är det adresserat till dina kontakter under ”Familj” och inga andra. ”Skicka med en annan app” tar med det till WhatsApp, Telegram eller en annan app, och du väljer vem som får det. Du läser igenom det och trycker på Skicka: appen skickar aldrig något på egen hand, och meddelandet behöver ett fungerande nät för att komma fram. Du kan också säga till Siri: ”Jag är okej med GoBag” eller ”Jag behöver hjälp med GoBag”. Båda knapparna är gratis, med eller utan Premium. De skriver till familjen och larmar inte 112: är du i fara ringer du först 112."
       }
     },
     {
@@ -213,7 +219,7 @@
       "name": "Samlar GoBag+ in eller säljer mina uppgifter?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nej. Appen har ingen analys, inga annonsnätverk och ingen spårning av något slag, och den säljer aldrig dina uppgifter. Köpen hanteras av Apple, så vi ser aldrig dina betaluppgifter."
+        "text": "Nej. Appen har ingen analys, inga annonsnätverk och ingen spårning av något slag, och den säljer aldrig dina uppgifter. Köpen hanteras av Apple, så vi ser aldrig dina betaluppgifter. Din plats hämtas bara om du slår på den och trycker på ”Jag är okej” eller ”Jag behöver hjälp”: den läggs i ditt meddelande, sparas aldrig och når aldrig oss."
       }
     },
     {
@@ -925,6 +931,9 @@
            broke across two lines in German. Breaks stay at the real spaces,
            which the split leaves as ordinary text nodes. */
         .hero h1 .rw { font-style: normal; white-space: nowrap; }
+
+        /* A number written with hyphens, 1-1-2 or 10-15, stays on one line. */
+        .nb { white-space: nowrap; }
 
         .hero h1 .rc {
             position: relative;
@@ -1656,8 +1665,8 @@
             filter: drop-shadow(0 6px 14px rgba(0,0,0,0.25));
         }
 
-        /* I'm OK: the app's round key in its socket, and the text it opens. The
-           key goes down when the card is hovered. */
+        /* I'm OK and I need help: the app's two round keys in their sockets, and
+           the text they open. The keys go down when the card is hovered. */
         .kf-ok {
             grid-area: ok;
             flex-direction: row;
@@ -1670,17 +1679,17 @@
         .kf-ok .kf-text { flex: 1; min-width: 0; }
         .kf-ok h3 { font-family: var(--display); font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 900; line-height: 1; letter-spacing: -0.2px; margin-bottom: 12px; }
         .kf-ok .kf-ok-siri { margin-top: 12px; font-weight: 600; color: var(--green-ink); }
-        .kf-ok-art { flex: 0 0 210px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+        .kf-ok-art { flex: 0 0 236px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
         .kf-ok-btn {
             position: relative;
-            width: 132px; height: 132px;
+            width: 104px; height: 104px;
             border-radius: 50%;
             background: linear-gradient(#c9c9c6, #ececea);
             box-shadow: inset 0 3px 7px rgba(22,33,61,0.28), 0 1px 0 #fff;
         }
         .kf-ok-btn i {
             position: absolute;
-            left: 9px; right: 9px; top: 1px; height: 114px;
+            left: 7px; right: 7px; top: 1px; height: 90px;
             border-radius: 50%;
             display: grid; place-items: center;
             color: #fff;
@@ -1691,7 +1700,16 @@
             transition: transform 0.18s ease, box-shadow 0.18s ease;
         }
         .kf-ok:hover .kf-ok-btn i { transform: translateY(8px); box-shadow: 0 1px 0 #218a3c, 0 2px 0 #1d7a35, 0 3px 0 #196c2e, 0 4px 0 #155c27, 0 6px 6px rgba(0,0,0,0.28); }
-        .kf-ok-btn svg { width: 62px; height: 62px; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.25)); }
+        .kf-ok-btn svg { width: 48px; height: 48px; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.25)); }
+        .kf-ok-keys { display: flex; gap: 22px; }
+        .kf-help-btn i {
+            background:
+                radial-gradient(42% 28% at 36% 20%, rgba(255,255,255,0.5), transparent 100%),
+                linear-gradient(#ff5b52, #e2342b);
+            box-shadow: 0 3px 0 #b92a22, 0 6px 0 #a5241d, 0 9px 0 #951f19, 0 12px 0 #831a15, 0 16px 12px rgba(0,0,0,0.28);
+        }
+        .kf-ok:hover .kf-help-btn i { box-shadow: 0 1px 0 #b92a22, 0 2px 0 #a5241d, 0 3px 0 #951f19, 0 4px 0 #831a15, 0 6px 6px rgba(0,0,0,0.28); }
+        .kf-ok-link { text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
         .kf-ok-msg {
             position: relative;
             padding: 10px 15px;
@@ -1756,6 +1774,7 @@
             .kf-ring { display: none; }
             .kf-ok { flex-direction: column; align-items: flex-start; gap: 26px; }
             .kf-ok-art { flex: none; align-self: center; max-width: 260px; }
+            .kf-ok .kf-text { width: 100%; }
             .kf-phone { width: min(280px, 80%); aspect-ratio: 660 / 760; margin: 26px auto 0; border-width: 7px; border-radius: 38px 38px 0 0; }
             .kf-family { padding-bottom: 92px; }
             .kf-family::after { left: 22px; bottom: 28px; }
@@ -2362,7 +2381,7 @@
         .step-dot.active::before { background: var(--green-ink); width: 26px; }
         .step-dot:hover::before { background: rgba(22,33,61,0.45); }
         .step-dot.active:hover::before { background: var(--green-ink); }
-        /* Ten 28px dots and the three 42px buttons need about 460px. Narrower
+        /* Eleven 28px dots and the three 42px buttons need about 490px. Narrower
            than that the dots take a row of their own above the buttons, and
            under 380px they shrink to 24px so the row still fits. */
         @media (max-width: 380px) {
@@ -3187,6 +3206,9 @@
                 <a class="lang-option" href="/ru/faq/" hreflang="ru" onclick="rememberLang('ru')">Русский</a>
                 <a class="lang-option" href="/ja/faq/" hreflang="ja" onclick="rememberLang('ja')">日本語</a>
                 <a class="lang-option active" href="/sv/faq/" hreflang="sv" onclick="rememberLang('sv')" aria-current="page">Svenska</a>
+                <a class="lang-option" href="/no/faq/" hreflang="nb" onclick="rememberLang('no')">Norsk</a>
+                <a class="lang-option" href="/da/faq/" hreflang="da" onclick="rememberLang('da')">Dansk</a>
+                <a class="lang-option" href="/fi/faq/" hreflang="fi" onclick="rememberLang('fi')">Suomi</a>
             </div>
         </div>
 <!-- i18n:switcher:end -->
@@ -3318,7 +3340,7 @@
                         <summary><span data-i18n="faq_q3">Hur hjälper GoBag+ mig med krisväskan och förrådet?</span>
                             <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                         </summary>
-                        <div class="faq-answer"><p data-i18n="faq_a3">Du gör egna krisväskor med 9 kategorier och bockar av varje sak, och ser direkt hur redo du är. Målnivåerna följer hushållets storlek, så du vet alltid vad du har och vad som fattas.</p></div>
+                        <div class="faq-answer"><p data-i18n="faq_a3">Du gör egna krisväskor med 9 kategorier och bockar av varje sak, och ser direkt hur redo du är. Målnivåerna följer hushållets storlek, så du vet alltid vad du har och vad som fattas. Välj vad som kan hända där du bor, till exempel en skogsbrand, en översvämning eller en storm, så föreslår appen vad du kan lägga till.</p></div>
                     </details>
                     <details class="faq-item reveal">
                         <summary><span data-i18n="faq_q4">Kan jag hålla koll på förrådet hemma och få påminnelser om utgångsdatum?</span>
@@ -3330,7 +3352,7 @@
                         <summary><span data-i18n="faq_q8">Kan jag ha mer än en krisväska?</span>
                             <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                         </summary>
-                        <div class="faq-answer"><p data-i18n="faq_a8">Ja. Med Premium – och under den kostnadsfria månaden – kan du ha upp till sex, en för varje person eller bil, var och en ordnad efter kategori.</p></div>
+                        <div class="faq-answer"><p data-i18n="faq_a8">Ja. Med Premium – och under den kostnadsfria månaden – kan du ha upp till sex, en för varje person eller bil, var och en ordnad efter kategori. I listan är varje väska en ryggsäck som fylls medan du packar.</p></div>
                     </details>
                     <details class="faq-item reveal">
                         <summary><span data-i18n="faq_q9">Var har jag kopior av mina dokument?</span>
@@ -3342,13 +3364,13 @@
                         <summary><span data-i18n="faq_q10">Vad finns bland nödkontakterna?</span>
                             <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                         </summary>
-                        <div class="faq-answer"><p data-i18n="faq_a10">Dina viktigaste nummer, ett tryck bort, så att du kan ringa direkt – även utan internet. Där finns också knappen ”Jag är okej”, som förbereder ett meddelande till familjen. Appen larmar inte 112: vid fara för liv ringer du själv.</p></div>
+                        <div class="faq-answer"><p data-i18n="faq_a10">Dina viktigaste nummer, ett tryck bort, så att du kan ringa direkt – även utan internet. Där finns också knapparna ”Jag är okej” och ”Jag behöver hjälp”, som förbereder ett meddelande till familjen. Appen larmar inte 112: vid fara för liv ringer du själv.</p></div>
                     </details>
                     <details class="faq-item reveal">
-                        <summary><span data-i18n="faq_q15">Hur talar jag om för familjen att jag är okej?</span>
+                        <summary><span data-i18n="faq_q15">Hur talar jag om för familjen att jag är okej eller behöver hjälp?</span>
                             <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                         </summary>
-                        <div class="faq-answer"><p data-i18n="faq_a15">Öppna dina nödkontakter och tryck på den gröna knappen ”Jag är okej”. GoBag+ öppnar ett sms som redan är skrivet, med klockslag, adresserat till dina kontakter under ”Familj” och inga andra. Du läser igenom det och trycker på Skicka: appen skickar aldrig något på egen hand, och sms:et behöver ett fungerande nät för att komma fram. Du kan också säga till Siri: ”Jag är okej med GoBag”. Knappen är gratis, med eller utan Premium.</p></div>
+                        <div class="faq-answer"><p data-i18n="faq_a15">Öppna dina nödkontakter och tryck på den gröna knappen ”Jag är okej” eller den röda ”Jag behöver hjälp”. GoBag+ öppnar ett meddelande som redan är skrivet, med klockslag och, om du har slagit på plats, en länk till kartan som visar var du är. I Meddelanden är det adresserat till dina kontakter under ”Familj” och inga andra. ”Skicka med en annan app” tar med det till WhatsApp, Telegram eller en annan app, och du väljer vem som får det. Du läser igenom det och trycker på Skicka: appen skickar aldrig något på egen hand, och meddelandet behöver ett fungerande nät för att komma fram. Du kan också säga till Siri: ”Jag är okej med GoBag” eller ”Jag behöver hjälp med GoBag”. Båda knapparna är gratis, med eller utan Premium. De skriver till familjen och larmar inte 112: är du i fara ringer du först 112.</p></div>
                     </details>
                     <details class="faq-item reveal">
                         <summary><span data-i18n="faq_q11">Finns det en widget till hemskärmen?</span>
@@ -3388,7 +3410,7 @@
                         <summary><span data-i18n="faq_q14">Samlar GoBag+ in eller säljer mina uppgifter?</span>
                             <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                         </summary>
-                        <div class="faq-answer"><p data-i18n="faq_a14">Nej. Appen har ingen analys, inga annonsnätverk och ingen spårning av något slag, och den säljer aldrig dina uppgifter. Köpen hanteras av Apple, så vi ser aldrig dina betaluppgifter.</p></div>
+                        <div class="faq-answer"><p data-i18n="faq_a14">Nej. Appen har ingen analys, inga annonsnätverk och ingen spårning av något slag, och den säljer aldrig dina uppgifter. Köpen hanteras av Apple, så vi ser aldrig dina betaluppgifter. Din plats hämtas bara om du slår på den och trycker på ”Jag är okej” eller ”Jag behöver hjälp”: den läggs i ditt meddelande, sparas aldrig och når aldrig oss.</p></div>
                     </details>
                 </div>
             </div>
@@ -3549,6 +3571,12 @@ const JAPAN_TIMEZONE = /^(Asia\/Tokyo|Japan)$/;
 /* Sweden's page quotes kronor. */
 const SWEDEN_TIMEZONE = /^Europe\/Stockholm$/;
 
+/* Norway's page quotes kroner; Svalbard and Jan Mayen are the same store. */
+const NORWAY_TIMEZONE = /^(Europe\/Oslo|Arctic\/Longyearbyen|Atlantic\/Jan_Mayen)$/;
+
+/* Denmark's page quotes kroner. */
+const DENMARK_TIMEZONE = /^Europe\/Copenhagen$/;
+
 function timeZone() {
   try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }
   catch (e) { return ''; }
@@ -3557,6 +3585,7 @@ function timeZone() {
 /* Is the price printed on this page the one the visitor will actually be
    charged? English quotes USD, so only the US; Brazil's page quotes reais, so
    only Brazil; Japan's yen, so only Japan; Sweden's kronor, so only Sweden;
+   Norway's and Denmark's kroner, so only there;
    the euro languages quote €, so only the euro area. Russian quotes € too: a Russian speaker in the euro area
    is charged that figure, so it drops the hedge there; anywhere else (roubles,
    tenge…) the € figure is a reference and keeps it.
@@ -3572,6 +3601,8 @@ function priceIsExact(lang) {
   if (lang === 'pt-BR') return BRAZIL_TIMEZONE.test(tz);
   if (lang === 'ja') return JAPAN_TIMEZONE.test(tz);
   if (lang === 'sv') return SWEDEN_TIMEZONE.test(tz);
+  if (lang === 'nb') return NORWAY_TIMEZONE.test(tz);
+  if (lang === 'da') return DENMARK_TIMEZONE.test(tz);
   return EURO_TIMEZONE.test(tz);
 }
 

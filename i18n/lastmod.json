@@ -1,15 +1,103 @@
 {
   "https://gobag.gredami.com/": {
-    "hash": "fb72c70d74e53f79",
+    "hash": "651fbfb1845e8dfa",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/da/": {
+    "hash": "ad0874a04877329c",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/da/faq/": {
+    "hash": "7e247887bc36fd95",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/da/guides/": {
+    "hash": "b6a4c0bf50fe0989",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/da/guides/car-emergency-kit/": {
+    "hash": "66d4f038c44bb2cc",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/da/guides/emergency-documents/": {
+    "hash": "d528d0dca53a36a7",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/da/guides/emergency-kit-maintenance/": {
+    "hash": "234dae2c798b8811",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/da/guides/emergency-water-and-food/": {
+    "hash": "66b4300778ffcd61",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/da/guides/family-emergency-plan/": {
+    "hash": "01ac06c9a36ddb5e",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/da/guides/first-aid-kit-checklist/": {
+    "hash": "be269d12b9930ad9",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/da/guides/go-bag-checklist/": {
+    "hash": "96e52a1d3179378f",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/da/guides/go-bag-for-kids/": {
+    "hash": "197d0fddaaaac6b2",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/da/guides/go-bag-hacks/": {
+    "hash": "860170a684b877c5",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/da/guides/go-bag-vs-bug-out-bag/": {
+    "hash": "42766046c869f48e",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/da/guides/gobag-app-guide/": {
+    "hash": "2104da4f58713424",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/da/guides/pet-emergency-kit/": {
+    "hash": "f7b1482920e1b8fd",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/da/guides/power-outage-checklist/": {
+    "hash": "2bd565c7d2029136",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/da/guides/prep-kit-for-beginners/": {
+    "hash": "84e3fd392e3a7ebf",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/da/guides/tell-family-you-are-safe/": {
+    "hash": "9d90a6ead456d5ef",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/da/guides/track-expiration-dates/": {
+    "hash": "4f8c0b03777ceb52",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/da/guides/winter-storm-checklist/": {
+    "hash": "d2d7c29f1b0ad8f0",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/da/pricing/": {
+    "hash": "34b945b470773fa4",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/da/supply-calculator/": {
+    "hash": "9740e6efd34f12fe",
     "date": "2026-12-28"
   },
   "https://gobag.gredami.com/de/": {
-    "hash": "4f05e49f055e8723",
+    "hash": "7ab3c6ce0a2d90f7",
     "date": "2026-12-28"
   },
   "https://gobag.gredami.com/de/faq/": {
-    "hash": "983a08a897a2cbeb",
-    "date": "2026-12-27"
+    "hash": "4530c12c77972773",
+    "date": "2026-12-28"
   },
   "https://gobag.gredami.com/de/guides/": {
     "hash": "dc057ba21e01f2f9",
@@ -56,8 +144,8 @@
     "date": "2026-12-17"
   },
   "https://gobag.gredami.com/de/guides/gobag-app-guide/": {
-    "hash": "64e03a735d4ca15d",
-    "date": "2026-12-27"
+    "hash": "fcccb60a7d336d17",
+    "date": "2026-12-28"
   },
   "https://gobag.gredami.com/de/guides/pet-emergency-kit/": {
     "hash": "5c2c44447a70b8bc",
@@ -72,8 +160,8 @@
     "date": "2026-12-17"
   },
   "https://gobag.gredami.com/de/guides/tell-family-you-are-safe/": {
-    "hash": "927db95593d95ec8",
-    "date": "2026-12-23"
+    "hash": "ff5e461efd43aa16",
+    "date": "2026-12-28"
   },
   "https://gobag.gredami.com/de/guides/track-expiration-dates/": {
     "hash": "47a2a02d02b9ce4a",
@@ -92,12 +180,12 @@
     "date": "2026-12-27"
   },
   "https://gobag.gredami.com/es/": {
-    "hash": "dd98e715ea37fbba",
+    "hash": "e9b2a0f64eac8e62",
     "date": "2026-12-28"
   },
   "https://gobag.gredami.com/es/faq/": {
-    "hash": "cada3c865ed88f07",
-    "date": "2026-12-27"
+    "hash": "d3d2a8e9657dc438",
+    "date": "2026-12-28"
   },
   "https://gobag.gredami.com/es/guides/": {
     "hash": "947c9ee393b3c1a9",
@@ -144,8 +232,8 @@
     "date": "2026-12-17"
   },
   "https://gobag.gredami.com/es/guides/gobag-app-guide/": {
-    "hash": "813c371d6b9e6327",
-    "date": "2026-12-27"
+    "hash": "03b276bd465d7e73",
+    "date": "2026-12-28"
   },
   "https://gobag.gredami.com/es/guides/pet-emergency-kit/": {
     "hash": "82bc4768d3859338",
@@ -160,8 +248,8 @@
     "date": "2026-12-17"
   },
   "https://gobag.gredami.com/es/guides/tell-family-you-are-safe/": {
-    "hash": "f2d1eb025d6c6964",
-    "date": "2026-12-23"
+    "hash": "8da3adf7f53f8d60",
+    "date": "2026-12-28"
   },
   "https://gobag.gredami.com/es/guides/track-expiration-dates/": {
     "hash": "795c577ab35caeae",
@@ -180,16 +268,104 @@
     "date": "2026-12-27"
   },
   "https://gobag.gredami.com/faq/": {
-    "hash": "3ccae45d79928d94",
-    "date": "2026-12-27"
+    "hash": "22cd468c57f4dc03",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/fi/": {
+    "hash": "ceaab6aa12c4de1a",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/fi/faq/": {
+    "hash": "468ab6b77928fff2",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/fi/guides/": {
+    "hash": "b4c92dd0c1921bfe",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/fi/guides/car-emergency-kit/": {
+    "hash": "e8dd8d1334b57525",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/fi/guides/emergency-documents/": {
+    "hash": "47b64278d268fcde",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/fi/guides/emergency-kit-maintenance/": {
+    "hash": "098d07cf64234653",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/fi/guides/emergency-water-and-food/": {
+    "hash": "b1d8f2e2b9444129",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/fi/guides/family-emergency-plan/": {
+    "hash": "785848521a5ce95a",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/fi/guides/first-aid-kit-checklist/": {
+    "hash": "324768ab7f4f173a",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/fi/guides/go-bag-checklist/": {
+    "hash": "723e51c076650db1",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/fi/guides/go-bag-for-kids/": {
+    "hash": "4bd58391b5acc9e2",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/fi/guides/go-bag-hacks/": {
+    "hash": "19e34bb2f8d0e8f3",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/fi/guides/go-bag-vs-bug-out-bag/": {
+    "hash": "940801018dfb2df2",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/fi/guides/gobag-app-guide/": {
+    "hash": "defff3e3f25268b9",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/fi/guides/pet-emergency-kit/": {
+    "hash": "ea3617fdef57c447",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/fi/guides/power-outage-checklist/": {
+    "hash": "16a6f217f209f386",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/fi/guides/prep-kit-for-beginners/": {
+    "hash": "73f60ecb7c39ee27",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/fi/guides/tell-family-you-are-safe/": {
+    "hash": "1673837d1cac992b",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/fi/guides/track-expiration-dates/": {
+    "hash": "97c2714ddc38e519",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/fi/guides/winter-storm-checklist/": {
+    "hash": "af598254f2faa72b",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/fi/pricing/": {
+    "hash": "15137528079e87a6",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/fi/supply-calculator/": {
+    "hash": "53ed555f7e39ad6c",
+    "date": "2026-12-28"
   },
   "https://gobag.gredami.com/fr/": {
-    "hash": "cc9179ca37943127",
+    "hash": "a0077468843df299",
     "date": "2026-12-28"
   },
   "https://gobag.gredami.com/fr/faq/": {
-    "hash": "6ea348401a55ab9a",
-    "date": "2026-12-27"
+    "hash": "11781e6ce37b392f",
+    "date": "2026-12-28"
   },
   "https://gobag.gredami.com/fr/guides/": {
     "hash": "4a0decd69337f403",
@@ -236,8 +412,8 @@
     "date": "2026-12-17"
   },
   "https://gobag.gredami.com/fr/guides/gobag-app-guide/": {
-    "hash": "f318f92de2e37174",
-    "date": "2026-12-27"
+    "hash": "bc71385f7dbef279",
+    "date": "2026-12-28"
   },
   "https://gobag.gredami.com/fr/guides/pet-emergency-kit/": {
     "hash": "84a5dbc04d0fc9fe",
@@ -252,8 +428,8 @@
     "date": "2026-12-17"
   },
   "https://gobag.gredami.com/fr/guides/tell-family-you-are-safe/": {
-    "hash": "e0e868c3bd017c11",
-    "date": "2026-12-23"
+    "hash": "e78c38d88b9370f0",
+    "date": "2026-12-28"
   },
   "https://gobag.gredami.com/fr/guides/track-expiration-dates/": {
     "hash": "83a21a4313caefc8",
@@ -316,8 +492,8 @@
     "date": "2026-12-17"
   },
   "https://gobag.gredami.com/guides/gobag-app-guide/": {
-    "hash": "f2ad4c02b5e1c9be",
-    "date": "2026-12-27"
+    "hash": "6dda1e18dedc7c8d",
+    "date": "2026-12-28"
   },
   "https://gobag.gredami.com/guides/pet-emergency-kit/": {
     "hash": "2caeca48422d28ed",
@@ -332,8 +508,8 @@
     "date": "2026-12-17"
   },
   "https://gobag.gredami.com/guides/tell-family-you-are-safe/": {
-    "hash": "6762eaab6cd0aa93",
-    "date": "2026-12-23"
+    "hash": "ce265dfb87316bc5",
+    "date": "2026-12-28"
   },
   "https://gobag.gredami.com/guides/track-expiration-dates/": {
     "hash": "c0582839ce3e8759",
@@ -344,12 +520,12 @@
     "date": "2026-12-23"
   },
   "https://gobag.gredami.com/it/": {
-    "hash": "9ba8ba65943a8ae6",
+    "hash": "8e0d291468fea027",
     "date": "2026-12-28"
   },
   "https://gobag.gredami.com/it/faq/": {
-    "hash": "5ac51af4ebfab393",
-    "date": "2026-12-27"
+    "hash": "fe005e53ecfca761",
+    "date": "2026-12-28"
   },
   "https://gobag.gredami.com/it/guides/": {
     "hash": "3b58bb2b5a6e4c69",
@@ -396,8 +572,8 @@
     "date": "2026-12-17"
   },
   "https://gobag.gredami.com/it/guides/gobag-app-guide/": {
-    "hash": "3afd1597593e01f8",
-    "date": "2026-12-27"
+    "hash": "b17f64fc0d4f9d36",
+    "date": "2026-12-28"
   },
   "https://gobag.gredami.com/it/guides/pet-emergency-kit/": {
     "hash": "d2ef7006b428a205",
@@ -412,8 +588,8 @@
     "date": "2026-12-17"
   },
   "https://gobag.gredami.com/it/guides/tell-family-you-are-safe/": {
-    "hash": "838a0a5c315129e5",
-    "date": "2026-12-23"
+    "hash": "8fa0a512165a8cbd",
+    "date": "2026-12-28"
   },
   "https://gobag.gredami.com/it/guides/track-expiration-dates/": {
     "hash": "95bd1fd2aa55f4bd",
@@ -432,12 +608,12 @@
     "date": "2026-12-27"
   },
   "https://gobag.gredami.com/ja/": {
-    "hash": "b2e6cd8a24f4cd4f",
+    "hash": "49f93436eaa9611b",
     "date": "2026-12-28"
   },
   "https://gobag.gredami.com/ja/faq/": {
-    "hash": "58b31fd64d608371",
-    "date": "2026-12-27"
+    "hash": "6c26ff4a29ae8613",
+    "date": "2026-12-28"
   },
   "https://gobag.gredami.com/ja/guides/": {
     "hash": "07543f0684866a17",
@@ -488,12 +664,12 @@
     "date": "2026-12-27"
   },
   "https://gobag.gredami.com/ja/guides/go-bag-vs-bug-out-bag/": {
-    "hash": "a2768c0a53bbe845",
-    "date": "2026-12-27"
+    "hash": "e94dbee58b881ddc",
+    "date": "2026-12-28"
   },
   "https://gobag.gredami.com/ja/guides/gobag-app-guide/": {
-    "hash": "c38a1e4943a39b8f",
-    "date": "2026-12-27"
+    "hash": "0831e67191ea1e8e",
+    "date": "2026-12-28"
   },
   "https://gobag.gredami.com/ja/guides/pet-emergency-kit/": {
     "hash": "335ccd00014a9454",
@@ -508,8 +684,8 @@
     "date": "2026-12-27"
   },
   "https://gobag.gredami.com/ja/guides/tell-family-you-are-safe/": {
-    "hash": "54d07026176ee6fc",
-    "date": "2026-12-27"
+    "hash": "eaf7a2ada275a39f",
+    "date": "2026-12-28"
   },
   "https://gobag.gredami.com/ja/guides/track-expiration-dates/": {
     "hash": "11130de1626c2e6a",
@@ -527,17 +703,109 @@
     "hash": "d7f936f979fc6aea",
     "date": "2026-12-27"
   },
+  "https://gobag.gredami.com/no/": {
+    "hash": "3f4d381617c10958",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/no/faq/": {
+    "hash": "a0485ffb23a16086",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/no/guides/": {
+    "hash": "ea622b2aace3b491",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/no/guides/car-emergency-kit/": {
+    "hash": "ba6ccbd9f886b224",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/no/guides/emergency-documents/": {
+    "hash": "c99ccd6446801527",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/no/guides/emergency-kit-maintenance/": {
+    "hash": "a2b5b3141e8aa98a",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/no/guides/emergency-water-and-food/": {
+    "hash": "5bee30718a4f7c95",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/no/guides/family-emergency-plan/": {
+    "hash": "d7cfbf3c1259a1fe",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/no/guides/first-aid-kit-checklist/": {
+    "hash": "6809f5fa66859f8a",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/no/guides/flood-landslide-checklist/": {
+    "hash": "792ecd7b5cfb5d0e",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/no/guides/go-bag-checklist/": {
+    "hash": "cb8016e9648917f6",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/no/guides/go-bag-for-kids/": {
+    "hash": "59d41e5b64a037b1",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/no/guides/go-bag-hacks/": {
+    "hash": "51853fe23e3fbb6b",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/no/guides/go-bag-vs-bug-out-bag/": {
+    "hash": "717e2ff31f1b82ea",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/no/guides/gobag-app-guide/": {
+    "hash": "1c25a44fd5d1ee06",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/no/guides/pet-emergency-kit/": {
+    "hash": "ea873e557835cd84",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/no/guides/power-outage-checklist/": {
+    "hash": "425d1c7da8d06ab1",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/no/guides/prep-kit-for-beginners/": {
+    "hash": "5357d15334a02407",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/no/guides/tell-family-you-are-safe/": {
+    "hash": "864b5f10ea9e8603",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/no/guides/track-expiration-dates/": {
+    "hash": "ab0bc0aa493a0b33",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/no/guides/winter-storm-checklist/": {
+    "hash": "2359c69bff749101",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/no/pricing/": {
+    "hash": "f8f20c3dcf5e541e",
+    "date": "2026-12-28"
+  },
+  "https://gobag.gredami.com/no/supply-calculator/": {
+    "hash": "9cfd7f33f3cf74e6",
+    "date": "2026-12-28"
+  },
   "https://gobag.gredami.com/pricing/": {
     "hash": "c3020b9ad6894df8",
     "date": "2026-12-27"
   },
   "https://gobag.gredami.com/pt-br/": {
-    "hash": "75cb697cb5a1aeea",
+    "hash": "5981534ea9a1b213",
     "date": "2026-12-28"
   },
   "https://gobag.gredami.com/pt-br/faq/": {
-    "hash": "6d75d0a8bb660909",
-    "date": "2026-12-23"
+    "hash": "f76b4898ff6804c3",
+    "date": "2026-12-28"
   },
   "https://gobag.gredami.com/pt-br/guides/": {
     "hash": "1f49936f8d7f0fdc",
@@ -588,8 +856,8 @@
     "date": "2026-12-23"
   },
   "https://gobag.gredami.com/pt-br/guides/gobag-app-guide/": {
-    "hash": "0652b89c3b527786",
-    "date": "2026-12-23"
+    "hash": "604b4a90e5ff6bc5",
+    "date": "2026-12-28"
   },
   "https://gobag.gredami.com/pt-br/guides/pet-emergency-kit/": {
     "hash": "9d71f05a1717b3e5",
@@ -604,8 +872,8 @@
     "date": "2026-12-23"
   },
   "https://gobag.gredami.com/pt-br/guides/tell-family-you-are-safe/": {
-    "hash": "834b6c590e638fdb",
-    "date": "2026-12-23"
+    "hash": "766cfd7244159bd5",
+    "date": "2026-12-28"
   },
   "https://gobag.gredami.com/pt-br/guides/track-expiration-dates/": {
     "hash": "6ba385559a706fe1",
@@ -620,12 +888,12 @@
     "date": "2026-12-27"
   },
   "https://gobag.gredami.com/pt/": {
-    "hash": "5c3d4db8e7f69597",
+    "hash": "ac181c862a79b018",
     "date": "2026-12-28"
   },
   "https://gobag.gredami.com/pt/faq/": {
-    "hash": "9f59b03c6fa3efbf",
-    "date": "2026-12-27"
+    "hash": "f7c3e577acdf94b2",
+    "date": "2026-12-28"
   },
   "https://gobag.gredami.com/pt/guides/": {
     "hash": "6843951b4b897d46",
@@ -672,8 +940,8 @@
     "date": "2026-12-17"
   },
   "https://gobag.gredami.com/pt/guides/gobag-app-guide/": {
-    "hash": "cb56c3f5105aa223",
-    "date": "2026-12-27"
+    "hash": "fe6a8996528537ac",
+    "date": "2026-12-28"
   },
   "https://gobag.gredami.com/pt/guides/pet-emergency-kit/": {
     "hash": "d7697ab9749f0273",
@@ -688,8 +956,8 @@
     "date": "2026-12-17"
   },
   "https://gobag.gredami.com/pt/guides/tell-family-you-are-safe/": {
-    "hash": "7f5791fb8e3fc434",
-    "date": "2026-12-23"
+    "hash": "9d5bddfaf5608f39",
+    "date": "2026-12-28"
   },
   "https://gobag.gredami.com/pt/guides/track-expiration-dates/": {
     "hash": "95595ea7f1a4dd8d",
@@ -708,12 +976,12 @@
     "date": "2026-12-27"
   },
   "https://gobag.gredami.com/ru/": {
-    "hash": "c08e9167f522d4c6",
+    "hash": "97120a0dfa3f6fc3",
     "date": "2026-12-28"
   },
   "https://gobag.gredami.com/ru/faq/": {
-    "hash": "7b9da7151699e474",
-    "date": "2026-12-27"
+    "hash": "7c4337a85b1d8efd",
+    "date": "2026-12-28"
   },
   "https://gobag.gredami.com/ru/guides/": {
     "hash": "84aa0c2525aabc06",
@@ -760,8 +1028,8 @@
     "date": "2026-12-17"
   },
   "https://gobag.gredami.com/ru/guides/gobag-app-guide/": {
-    "hash": "d95d003c2b0877a6",
-    "date": "2026-12-27"
+    "hash": "74b7f1a15b71c7f8",
+    "date": "2026-12-28"
   },
   "https://gobag.gredami.com/ru/guides/pet-emergency-kit/": {
     "hash": "e6439c4efa13310c",
@@ -776,8 +1044,8 @@
     "date": "2026-12-17"
   },
   "https://gobag.gredami.com/ru/guides/tell-family-you-are-safe/": {
-    "hash": "1fb02134643188a5",
-    "date": "2026-12-23"
+    "hash": "9bb444593dc1863d",
+    "date": "2026-12-28"
   },
   "https://gobag.gredami.com/ru/guides/track-expiration-dates/": {
     "hash": "aef061791a9a4647",
@@ -800,11 +1068,11 @@
     "date": "2026-12-22"
   },
   "https://gobag.gredami.com/sv/": {
-    "hash": "ee65e7c810c48a61",
+    "hash": "53da5c7f7f83d677",
     "date": "2026-12-28"
   },
   "https://gobag.gredami.com/sv/faq/": {
-    "hash": "18b45783ddaffbbb",
+    "hash": "e9fa9bd76817dea0",
     "date": "2026-12-28"
   },
   "https://gobag.gredami.com/sv/guides/": {
@@ -852,7 +1120,7 @@
     "date": "2026-12-28"
   },
   "https://gobag.gredami.com/sv/guides/gobag-app-guide/": {
-    "hash": "2e3eafb201715192",
+    "hash": "0f5ca9abd745fded",
     "date": "2026-12-28"
   },
   "https://gobag.gredami.com/sv/guides/pet-emergency-kit/": {
@@ -868,7 +1136,7 @@
     "date": "2026-12-28"
   },
   "https://gobag.gredami.com/sv/guides/tell-family-you-are-safe/": {
-    "hash": "ac8caf753ad06e34",
+    "hash": "7dd74bc430ac44e0",
     "date": "2026-12-28"
   },
   "https://gobag.gredami.com/sv/guides/track-expiration-dates/": {

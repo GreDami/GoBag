@@ -21,7 +21,10 @@
     <link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/emergency-documents/">
     <link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/emergency-documents/">
     <link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/emergency-documents/">
+    <link rel="alternate" hreflang="sv" href="https://gobag.gredami.com/sv/guides/emergency-documents/">
     <link rel="alternate" hreflang="nb" href="https://gobag.gredami.com/no/guides/emergency-documents/">
+    <link rel="alternate" hreflang="da" href="https://gobag.gredami.com/da/guides/emergency-documents/">
+    <link rel="alternate" hreflang="fi" href="https://gobag.gredami.com/fi/guides/emergency-documents/">
     <link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/emergency-documents/">
 
     <meta name="theme-color" content="#f6f1e6">
@@ -63,6 +66,9 @@
     <meta property="og:locale:alternate" content="pt_PT">
     <meta property="og:locale:alternate" content="ru_RU">
     <meta property="og:locale:alternate" content="ja_JP">
+    <meta property="og:locale:alternate" content="sv_SE">
+    <meta property="og:locale:alternate" content="da_DK">
+    <meta property="og:locale:alternate" content="fi_FI">
     <meta property="og:image" content="https://gobag.gredami.com/img/og/no/emergency-documents.jpg">
     <meta property="og:image:secure_url" content="https://gobag.gredami.com/img/og/no/emergency-documents.jpg">
     <meta property="og:image:type" content="image/jpeg">
@@ -903,6 +909,9 @@
            which the split leaves as ordinary text nodes. */
         .hero h1 .rw { font-style: normal; white-space: nowrap; }
 
+        /* A number written with hyphens, 1-1-2 or 10-15, stays on one line. */
+        .nb { white-space: nowrap; }
+
         .hero h1 .rc {
             position: relative;
             display: inline-block;
@@ -1633,8 +1642,8 @@
             filter: drop-shadow(0 6px 14px rgba(0,0,0,0.25));
         }
 
-        /* I'm OK: the app's round key in its socket, and the text it opens. The
-           key goes down when the card is hovered. */
+        /* I'm OK and I need help: the app's two round keys in their sockets, and
+           the text they open. The keys go down when the card is hovered. */
         .kf-ok {
             grid-area: ok;
             flex-direction: row;
@@ -1647,17 +1656,17 @@
         .kf-ok .kf-text { flex: 1; min-width: 0; }
         .kf-ok h3 { font-family: var(--display); font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 900; line-height: 1; letter-spacing: -0.2px; margin-bottom: 12px; }
         .kf-ok .kf-ok-siri { margin-top: 12px; font-weight: 600; color: var(--green-ink); }
-        .kf-ok-art { flex: 0 0 210px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+        .kf-ok-art { flex: 0 0 236px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
         .kf-ok-btn {
             position: relative;
-            width: 132px; height: 132px;
+            width: 104px; height: 104px;
             border-radius: 50%;
             background: linear-gradient(#c9c9c6, #ececea);
             box-shadow: inset 0 3px 7px rgba(22,33,61,0.28), 0 1px 0 #fff;
         }
         .kf-ok-btn i {
             position: absolute;
-            left: 9px; right: 9px; top: 1px; height: 114px;
+            left: 7px; right: 7px; top: 1px; height: 90px;
             border-radius: 50%;
             display: grid; place-items: center;
             color: #fff;
@@ -1668,7 +1677,16 @@
             transition: transform 0.18s ease, box-shadow 0.18s ease;
         }
         .kf-ok:hover .kf-ok-btn i { transform: translateY(8px); box-shadow: 0 1px 0 #218a3c, 0 2px 0 #1d7a35, 0 3px 0 #196c2e, 0 4px 0 #155c27, 0 6px 6px rgba(0,0,0,0.28); }
-        .kf-ok-btn svg { width: 62px; height: 62px; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.25)); }
+        .kf-ok-btn svg { width: 48px; height: 48px; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.25)); }
+        .kf-ok-keys { display: flex; gap: 22px; }
+        .kf-help-btn i {
+            background:
+                radial-gradient(42% 28% at 36% 20%, rgba(255,255,255,0.5), transparent 100%),
+                linear-gradient(#ff5b52, #e2342b);
+            box-shadow: 0 3px 0 #b92a22, 0 6px 0 #a5241d, 0 9px 0 #951f19, 0 12px 0 #831a15, 0 16px 12px rgba(0,0,0,0.28);
+        }
+        .kf-ok:hover .kf-help-btn i { box-shadow: 0 1px 0 #b92a22, 0 2px 0 #a5241d, 0 3px 0 #951f19, 0 4px 0 #831a15, 0 6px 6px rgba(0,0,0,0.28); }
+        .kf-ok-link { text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
         .kf-ok-msg {
             position: relative;
             padding: 10px 15px;
@@ -1733,6 +1751,7 @@
             .kf-ring { display: none; }
             .kf-ok { flex-direction: column; align-items: flex-start; gap: 26px; }
             .kf-ok-art { flex: none; align-self: center; max-width: 260px; }
+            .kf-ok .kf-text { width: 100%; }
             .kf-phone { width: min(280px, 80%); aspect-ratio: 660 / 760; margin: 26px auto 0; border-width: 7px; border-radius: 38px 38px 0 0; }
             .kf-family { padding-bottom: 92px; }
             .kf-family::after { left: 22px; bottom: 28px; }
@@ -2339,7 +2358,7 @@
         .step-dot.active::before { background: var(--green-ink); width: 26px; }
         .step-dot:hover::before { background: rgba(22,33,61,0.45); }
         .step-dot.active:hover::before { background: var(--green-ink); }
-        /* Ten 28px dots and the three 42px buttons need about 460px. Narrower
+        /* Eleven 28px dots and the three 42px buttons need about 490px. Narrower
            than that the dots take a row of their own above the buttons, and
            under 380px they shrink to 24px so the row still fits. */
         @media (max-width: 380px) {
@@ -3163,7 +3182,10 @@
                 <a class="lang-option" href="/pt/guides/emergency-documents/" hreflang="pt" onclick="rememberLang('pt')">Português (Portugal)</a>
                 <a class="lang-option" href="/ru/guides/emergency-documents/" hreflang="ru" onclick="rememberLang('ru')">Русский</a>
                 <a class="lang-option" href="/ja/guides/emergency-documents/" hreflang="ja" onclick="rememberLang('ja')">日本語</a>
+                <a class="lang-option" href="/sv/guides/emergency-documents/" hreflang="sv" onclick="rememberLang('sv')">Svenska</a>
                 <a class="lang-option active" href="/no/guides/emergency-documents/" hreflang="nb" onclick="rememberLang('no')" aria-current="page">Norsk</a>
+                <a class="lang-option" href="/da/guides/emergency-documents/" hreflang="da" onclick="rememberLang('da')">Dansk</a>
+                <a class="lang-option" href="/fi/guides/emergency-documents/" hreflang="fi" onclick="rememberLang('fi')">Suomi</a>
             </div>
         </div>
 <!-- i18n:switcher:end -->
@@ -3528,8 +3550,14 @@ const BRAZIL_TIMEZONE = /^America\/(Araguaina|Bahia|Belem|Boa_Vista|Campo_Grande
 /* Japan's page quotes yen. */
 const JAPAN_TIMEZONE = /^(Asia\/Tokyo|Japan)$/;
 
+/* Sweden's page quotes kronor. */
+const SWEDEN_TIMEZONE = /^Europe\/Stockholm$/;
+
 /* Norway's page quotes kroner; Svalbard and Jan Mayen are the same store. */
 const NORWAY_TIMEZONE = /^(Europe\/Oslo|Arctic\/Longyearbyen|Atlantic\/Jan_Mayen)$/;
+
+/* Denmark's page quotes kroner. */
+const DENMARK_TIMEZONE = /^Europe\/Copenhagen$/;
 
 function timeZone() {
   try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }
@@ -3538,8 +3566,9 @@ function timeZone() {
 
 /* Is the price printed on this page the one the visitor will actually be
    charged? English quotes USD, so only the US; Brazil's page quotes reais, so
-   only Brazil; Japan's yen, so only Japan; Norway's kroner, so only Norway; the
-   euro languages quote €, so only the euro area. Russian quotes € too: a Russian speaker in the euro area
+   only Brazil; Japan's yen, so only Japan; Sweden's kronor, so only Sweden;
+   Norway's and Denmark's kroner, so only there;
+   the euro languages quote €, so only the euro area. Russian quotes € too: a Russian speaker in the euro area
    is charged that figure, so it drops the hedge there; anywhere else (roubles,
    tenge…) the € figure is a reference and keeps it.
 
@@ -3553,7 +3582,9 @@ function priceIsExact(lang) {
   if (lang === 'en') return US_TIMEZONE.test(tz);
   if (lang === 'pt-BR') return BRAZIL_TIMEZONE.test(tz);
   if (lang === 'ja') return JAPAN_TIMEZONE.test(tz);
+  if (lang === 'sv') return SWEDEN_TIMEZONE.test(tz);
   if (lang === 'nb') return NORWAY_TIMEZONE.test(tz);
+  if (lang === 'da') return DENMARK_TIMEZONE.test(tz);
   return EURO_TIMEZONE.test(tz);
 }
 

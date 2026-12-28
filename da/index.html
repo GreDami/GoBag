@@ -21,7 +21,10 @@
     <link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/">
     <link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/">
     <link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/">
+    <link rel="alternate" hreflang="sv" href="https://gobag.gredami.com/sv/">
+    <link rel="alternate" hreflang="nb" href="https://gobag.gredami.com/no/">
     <link rel="alternate" hreflang="da" href="https://gobag.gredami.com/da/">
+    <link rel="alternate" hreflang="fi" href="https://gobag.gredami.com/fi/">
     <link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/">
 
     <meta name="theme-color" content="#f6f1e6">
@@ -63,6 +66,9 @@
     <meta property="og:locale:alternate" content="pt_PT">
     <meta property="og:locale:alternate" content="ru_RU">
     <meta property="og:locale:alternate" content="ja_JP">
+    <meta property="og:locale:alternate" content="sv_SE">
+    <meta property="og:locale:alternate" content="nb_NO">
+    <meta property="og:locale:alternate" content="fi_FI">
     <meta property="og:image" content="https://gobag.gredami.com/screenshots/og.jpg">
     <meta property="og:image:secure_url" content="https://gobag.gredami.com/screenshots/og.jpg">
     <meta property="og:image:type" content="image/jpeg">
@@ -1565,8 +1571,8 @@
             filter: drop-shadow(0 6px 14px rgba(0,0,0,0.25));
         }
 
-        /* I'm OK: the app's round key in its socket, and the text it opens. The
-           key goes down when the card is hovered. */
+        /* I'm OK and I need help: the app's two round keys in their sockets, and
+           the text they open. The keys go down when the card is hovered. */
         .kf-ok {
             grid-area: ok;
             flex-direction: row;
@@ -1579,17 +1585,17 @@
         .kf-ok .kf-text { flex: 1; min-width: 0; }
         .kf-ok h3 { font-family: var(--display); font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 900; line-height: 1; letter-spacing: -0.2px; margin-bottom: 12px; }
         .kf-ok .kf-ok-siri { margin-top: 12px; font-weight: 600; color: var(--green-ink); }
-        .kf-ok-art { flex: 0 0 210px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+        .kf-ok-art { flex: 0 0 236px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
         .kf-ok-btn {
             position: relative;
-            width: 132px; height: 132px;
+            width: 104px; height: 104px;
             border-radius: 50%;
             background: linear-gradient(#c9c9c6, #ececea);
             box-shadow: inset 0 3px 7px rgba(22,33,61,0.28), 0 1px 0 #fff;
         }
         .kf-ok-btn i {
             position: absolute;
-            left: 9px; right: 9px; top: 1px; height: 114px;
+            left: 7px; right: 7px; top: 1px; height: 90px;
             border-radius: 50%;
             display: grid; place-items: center;
             color: #fff;
@@ -1600,7 +1606,16 @@
             transition: transform 0.18s ease, box-shadow 0.18s ease;
         }
         .kf-ok:hover .kf-ok-btn i { transform: translateY(8px); box-shadow: 0 1px 0 #218a3c, 0 2px 0 #1d7a35, 0 3px 0 #196c2e, 0 4px 0 #155c27, 0 6px 6px rgba(0,0,0,0.28); }
-        .kf-ok-btn svg { width: 62px; height: 62px; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.25)); }
+        .kf-ok-btn svg { width: 48px; height: 48px; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.25)); }
+        .kf-ok-keys { display: flex; gap: 22px; }
+        .kf-help-btn i {
+            background:
+                radial-gradient(42% 28% at 36% 20%, rgba(255,255,255,0.5), transparent 100%),
+                linear-gradient(#ff5b52, #e2342b);
+            box-shadow: 0 3px 0 #b92a22, 0 6px 0 #a5241d, 0 9px 0 #951f19, 0 12px 0 #831a15, 0 16px 12px rgba(0,0,0,0.28);
+        }
+        .kf-ok:hover .kf-help-btn i { box-shadow: 0 1px 0 #b92a22, 0 2px 0 #a5241d, 0 3px 0 #951f19, 0 4px 0 #831a15, 0 6px 6px rgba(0,0,0,0.28); }
+        .kf-ok-link { text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
         .kf-ok-msg {
             position: relative;
             padding: 10px 15px;
@@ -1665,6 +1680,7 @@
             .kf-ring { display: none; }
             .kf-ok { flex-direction: column; align-items: flex-start; gap: 26px; }
             .kf-ok-art { flex: none; align-self: center; max-width: 260px; }
+            .kf-ok .kf-text { width: 100%; }
             .kf-phone { width: min(280px, 80%); aspect-ratio: 660 / 760; margin: 26px auto 0; border-width: 7px; border-radius: 38px 38px 0 0; }
             .kf-family { padding-bottom: 92px; }
             .kf-family::after { left: 22px; bottom: 28px; }
@@ -2271,7 +2287,7 @@
         .step-dot.active::before { background: var(--green-ink); width: 26px; }
         .step-dot:hover::before { background: rgba(22,33,61,0.45); }
         .step-dot.active:hover::before { background: var(--green-ink); }
-        /* Ten 28px dots and the three 42px buttons need about 460px. Narrower
+        /* Eleven 28px dots and the three 42px buttons need about 490px. Narrower
            than that the dots take a row of their own above the buttons, and
            under 380px they shrink to 24px so the row still fits. */
         @media (max-width: 380px) {
@@ -3095,7 +3111,10 @@
                 <a class="lang-option" href="/pt/" hreflang="pt" onclick="rememberLang('pt')">Português (Portugal)</a>
                 <a class="lang-option" href="/ru/" hreflang="ru" onclick="rememberLang('ru')">Русский</a>
                 <a class="lang-option" href="/ja/" hreflang="ja" onclick="rememberLang('ja')">日本語</a>
+                <a class="lang-option" href="/sv/" hreflang="sv" onclick="rememberLang('sv')">Svenska</a>
+                <a class="lang-option" href="/no/" hreflang="nb" onclick="rememberLang('no')">Norsk</a>
                 <a class="lang-option active" href="/da/" hreflang="da" onclick="rememberLang('da')" aria-current="page">Dansk</a>
+                <a class="lang-option" href="/fi/" hreflang="fi" onclick="rememberLang('fi')">Suomi</a>
             </div>
         </div>
 <!-- i18n:switcher:end -->
@@ -3248,14 +3267,28 @@
             </div>
             <div class="how-step-card">
                 <div class="step-card-header">
-                    <h3 data-i18n="step3_h">Fortæl familien, at du er okay</h3>
-                    <p data-i18n="step3_p">Dine nødkontakter er ét tryk væk, og det samme er en færdig besked til familien. Du trykker bare på Send.</p>
+                    <h3 data-i18n="step3_h">“Jeg er okay” eller “Jeg har brug for hjælp”</h3>
+                    <p data-i18n="step3_p">Ét tryk åbner en færdig besked til familien, med din placering, hvis du slår den til. Du trykker bare på Send.</p>
                 </div>
                 <div class="phone-mock">
                     <div class="phone-screen">
                         <picture>
                             <source srcset="/screenshots/en/contacts.webp" type="image/webp">
                             <img src="/screenshots/en/contacts.jpg" alt="" width="660" height="1434" loading="lazy" decoding="async">
+                        </picture>
+                    </div>
+                </div>
+            </div>
+            <div class="how-step-card">
+                <div class="step-card-header">
+                    <h3 data-i18n="step_disasters_h">Hvad kan ske der, hvor du bor?</h3>
+                    <p data-i18n="step_disasters_p">Vælg naturbrand, oversvømmelse, storm eller noget andet, så foreslår GoBag+, hvad du kan lægge i tasken.</p>
+                </div>
+                <div class="phone-mock">
+                    <div class="phone-screen">
+                        <picture>
+                            <source srcset="/screenshots/en/disasters.webp" type="image/webp">
+                            <img src="/screenshots/en/disasters.jpg" alt="" width="660" height="1434" loading="lazy" decoding="async">
                         </picture>
                     </div>
                 </div>
@@ -3304,8 +3337,8 @@
             </div>
             <div class="how-step-card">
                 <div class="step-card-header">
-                    <h3 data-i18n="step2_h">Synkroniser dine enheder</h3>
-                    <p data-i18n="step2_p">Nødtaske og hjemmeberedskab er opdateret på iPhone og iPad via iCloud.</p>
+                    <h3 data-i18n="step2_h">Se, hvor klar hver taske er</h3>
+                    <p data-i18n="step2_p">Hver nødtaske er en rygsæk, der bliver fyldt, mens du pakker den, og den er ens på iPhone og iPad via iCloud.</p>
                 </div>
                 <div class="phone-mock">
                     <div class="phone-screen">
@@ -3383,15 +3416,16 @@
                  text. -->
             <div class="steps-dots" id="stepsDots">
                 <button class="step-dot active" data-i="0" aria-label="Hold styr på hjemmeberedskabet" data-i18n-attr="aria-label:step1_h"></button>
-                <button class="step-dot" data-i="1" aria-label="Fortæl familien, at du er okay" data-i18n-attr="aria-label:step3_h"></button>
-                <button class="step-dot" data-i="2" aria-label="Alle udløbsdatoer på ét sted" data-i18n-attr="aria-label:step_expiry_h"></button>
-                <button class="step-dot" data-i="3" aria-label="Scan en etiket" data-i18n-attr="aria-label:step_label_h"></button>
-                <button class="step-dot" data-i="4" aria-label="Scan en stregkode, og ret antallet" data-i18n-attr="aria-label:step_barcode_h"></button>
-                <button class="step-dot" data-i="5" aria-label="Synkroniser dine enheder" data-i18n-attr="aria-label:step2_h"></button>
-                <button class="step-dot" data-i="6" aria-label="Gem de vigtige dokumenter" data-i18n-attr="aria-label:step4_h"></button>
-                <button class="step-dot" data-i="7" aria-label="Tilpas det til din husstand" data-i18n-attr="aria-label:step5_h"></button>
-                <button class="step-dot" data-i="8" aria-label="Se med et blik, om du er klar" data-i18n-attr="aria-label:step6_h"></button>
-                <button class="step-dot" data-i="9" aria-label="Alt på ét sted" data-i18n-attr="aria-label:step7_h"></button>
+                <button class="step-dot" data-i="1" aria-label="“Jeg er okay” eller “Jeg har brug for hjælp”" data-i18n-attr="aria-label:step3_h"></button>
+                <button class="step-dot" data-i="2" aria-label="Hvad kan ske der, hvor du bor?" data-i18n-attr="aria-label:step_disasters_h"></button>
+                <button class="step-dot" data-i="3" aria-label="Alle udløbsdatoer på ét sted" data-i18n-attr="aria-label:step_expiry_h"></button>
+                <button class="step-dot" data-i="4" aria-label="Scan en etiket" data-i18n-attr="aria-label:step_label_h"></button>
+                <button class="step-dot" data-i="5" aria-label="Scan en stregkode, og ret antallet" data-i18n-attr="aria-label:step_barcode_h"></button>
+                <button class="step-dot" data-i="6" aria-label="Se, hvor klar hver taske er" data-i18n-attr="aria-label:step2_h"></button>
+                <button class="step-dot" data-i="7" aria-label="Gem de vigtige dokumenter" data-i18n-attr="aria-label:step4_h"></button>
+                <button class="step-dot" data-i="8" aria-label="Tilpas det til din husstand" data-i18n-attr="aria-label:step5_h"></button>
+                <button class="step-dot" data-i="9" aria-label="Se med et blik, om du er klar" data-i18n-attr="aria-label:step6_h"></button>
+                <button class="step-dot" data-i="10" aria-label="Alt på ét sted" data-i18n-attr="aria-label:step7_h"></button>
             </div>
             <button class="steps-btn" id="stepsNext" aria-label="Næste" data-i18n-attr="aria-label:nav_next">&#8250;</button>
             <!-- WCAG 2.2.2 wants a way to stop anything that moves by itself
@@ -3418,7 +3452,7 @@
             <article class="kf kf-main reveal d1">
                 <div class="kf-text">
                     <h3 data-i18n="kfeat1_title">Nødtasker og hjemmeberedskab</h3>
-                    <p data-i18n="kfeat1_p">Ordn nødtaskerne efter kategori, og hold styr på hjemmeberedskabet med antal og udløbsdatoer. Alt på ét sted.</p>
+                    <p data-i18n="kfeat1_p">Ordn nødtaskerne efter kategori, og hold styr på hjemmeberedskabet med antal og udløbsdatoer. Alt på ét sted. Vælg, hvad der kan ske der, hvor du bor, så foreslår GoBag+, hvad du kan tilføje.</p>
                 </div>
                 <div class="kf-ring" aria-hidden="true">
                     <picture>
@@ -3460,13 +3494,16 @@
             </article>
             <article class="kf kf-ok reveal d5">
                 <div class="kf-ok-art" aria-hidden="true">
-                    <span class="kf-ok-btn"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.8l4 4.2 8-10"/></svg></i></span>
-                    <span class="kf-ok-msg" data-i18n="kfeat6_msg">Jeg er okay, og jeg er i sikkerhed. (14.32)</span>
+                    <span class="kf-ok-keys">
+                        <span class="kf-ok-btn"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.8l4 4.2 8-10"/></svg></i></span>
+                        <span class="kf-ok-btn kf-help-btn"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M12 5.2v8.4M12 18.8v.01"/></svg></i></span>
+                    </span>
+                    <span class="kf-ok-msg"><span data-i18n="kfeat6_msg">Jeg er okay, og jeg er i sikkerhed. (14.32)</span><br><span data-i18n="kfeat6_place">Jeg er her:</span> <span class="kf-ok-link">maps.apple.com/…</span></span>
                 </div>
                 <div class="kf-text">
-                    <h3 data-i18n="kfeat6_title">“Jeg er okay” med ét tryk</h3>
-                    <p data-i18n="kfeat6_p">Den grønne knap under dine nødkontakter åbner en besked, der allerede er skrevet, med klokkeslæt, kun til dine kontakter under “Familie”. Du trykker bare på Send. Det er gratis, med eller uden Premium.</p>
-                    <p class="kf-ok-siri" data-i18n="kfeat6_siri">Eller sig til Siri: “Skriv med GoBag, at jeg er okay”</p>
+                    <h3 data-i18n="kfeat6_title">“Jeg er okay” eller “Jeg har brug for hjælp” med ét tryk</h3>
+                    <p data-i18n="kfeat6_p">To knapper under dine nødkontakter åbner en besked, der allerede er skrevet, med klokkeslæt og, hvis du slår det til, din placering. Den går til dine kontakter under “Familie” i Beskeder eller via WhatsApp, Telegram eller en anden app. Du trykker bare på Send. Gratis, med eller uden Premium. Knapperne ringer ikke til alarmcentralen.</p>
+                    <p class="kf-ok-siri" data-i18n="kfeat6_siri">Eller sig til Siri: “Skriv med GoBag, at jeg er okay” eller “Skriv med GoBag, at jeg har brug for hjælp”</p>
                 </div>
             </article>
             <article class="kf kf-family reveal d5">
@@ -3491,7 +3528,7 @@
             <li><b data-i18n="about_f2_t">Ingen sporing</b><span data-i18n="about_f2">Ingen statistik, ingen annoncer, ingen sporing. Dine data bliver på din enhed og i din egen iCloud.</span></li>
             <li><b data-i18n="about_f3_t">Hele familien</b><span data-i18n="about_f3">Apples Familiedeling dækker op til 6 personer med ét abonnement, synkroniseret på iPhone og iPad.</span></li>
             <li><b data-i18n="about_f4_t">Scan i stedet for at skrive</b><span data-i18n="about_f4">Scan en etiket for at udfylde navn og udløbsdato, eller en stregkode for at rette antallet.</span></li>
-            <li><b data-i18n="about_f5_t">Ti sprog</b><span data-i18n="about_f5">Dansk, engelsk, fransk, tysk, spansk, italiensk, russisk, japansk og portugisisk (Portugal og Brasilien).</span></li>
+            <li><b data-i18n="about_f5_t">Tretten sprog</b><span data-i18n="about_f5">Dansk, norsk, svensk, finsk, engelsk, fransk, tysk, spansk, italiensk, russisk, japansk og portugisisk (Portugal og Brasilien).</span></li>
             <li><b data-i18n="about_f6_t">Gratis guider</b><span data-i18n-html="about_f6"><a href="/da/guides/">Tjeklister til print</a> til alle slags kriser og en <a href="/da/supply-calculator/">beregner</a> til din husstands beredskab.</span></li>
         </ul>
     </div>
@@ -3712,6 +3749,12 @@ const BRAZIL_TIMEZONE = /^America\/(Araguaina|Bahia|Belem|Boa_Vista|Campo_Grande
 /* Japan's page quotes yen. */
 const JAPAN_TIMEZONE = /^(Asia\/Tokyo|Japan)$/;
 
+/* Sweden's page quotes kronor. */
+const SWEDEN_TIMEZONE = /^Europe\/Stockholm$/;
+
+/* Norway's page quotes kroner; Svalbard and Jan Mayen are the same store. */
+const NORWAY_TIMEZONE = /^(Europe\/Oslo|Arctic\/Longyearbyen|Atlantic\/Jan_Mayen)$/;
+
 /* Denmark's page quotes kroner. */
 const DENMARK_TIMEZONE = /^Europe\/Copenhagen$/;
 
@@ -3722,9 +3765,9 @@ function timeZone() {
 
 /* Is the price printed on this page the one the visitor will actually be
    charged? English quotes USD, so only the US; Brazil's page quotes reais, so
-   only Brazil; Japan's yen, so only Japan; Denmark's kroner, so only Denmark;
-   the euro languages quote €, so
-   only the euro area. Russian quotes € too: a Russian speaker in the euro area
+   only Brazil; Japan's yen, so only Japan; Sweden's kronor, so only Sweden;
+   Norway's and Denmark's kroner, so only there;
+   the euro languages quote €, so only the euro area. Russian quotes € too: a Russian speaker in the euro area
    is charged that figure, so it drops the hedge there; anywhere else (roubles,
    tenge…) the € figure is a reference and keeps it.
 
@@ -3738,6 +3781,8 @@ function priceIsExact(lang) {
   if (lang === 'en') return US_TIMEZONE.test(tz);
   if (lang === 'pt-BR') return BRAZIL_TIMEZONE.test(tz);
   if (lang === 'ja') return JAPAN_TIMEZONE.test(tz);
+  if (lang === 'sv') return SWEDEN_TIMEZONE.test(tz);
+  if (lang === 'nb') return NORWAY_TIMEZONE.test(tz);
   if (lang === 'da') return DENMARK_TIMEZONE.test(tz);
   return EURO_TIMEZONE.test(tz);
 }

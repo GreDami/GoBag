@@ -5,14 +5,14 @@ Static site for <https://gobag.gredami.com>, served from GitHub Pages.
 ## Pages and languages
 
 Home, pricing, FAQ, the supply calculator and the guides — an index and seventeen to
-nineteen articles — in ten languages, Brazil's Portuguese (`pt-br`) and Portugal's (`pt`) apart. Each language is its
+nineteen articles — in thirteen languages, Brazil's Portuguese (`pt-br`) and Portugal's (`pt`) apart. Each language is its
 own URL, with the copy already in the HTML — no runtime translation. That is
 what lets Google index and rank them all separately; before, they shared
 one URL and only English was ever indexed.
 
 ```
 /            /pricing/        /faq/          /guides/      /guides/<slug>/      en
-/fr/         /fr/pricing/     /fr/faq/       /fr/guides/   /fr/guides/<slug>/   … and de es it pt-br pt ru ja sv
+/fr/         /fr/pricing/     /fr/faq/       /fr/guides/   /fr/guides/<slug>/   … and de es it pt-br pt ru ja sv no da fi
 ```
 
 You edit, by hand, in English:
@@ -24,7 +24,7 @@ You edit, by hand, in English:
   style, the bar or a script exists once and reaches every page. The
   underscore keeps these sources off the published site.
 
-Everything else — `pricing/`, `faq/`, `guides/` and the nine language directories — is
+Everything else — `pricing/`, `faq/`, `guides/` and the twelve language directories — is
 generated and overwritten on every build. Never edit it.
 
 Links between pages are written in English form (`/pricing/`, `/#features`,
@@ -36,7 +36,7 @@ elsewhere; the key for the page being shown is lit and gets
 ## Changing copy
 
 1. Edit the English text in `index.html` or `_pages/*.html`.
-2. Edit the matching key in `i18n/translations.json` — for the other nine, and
+2. Edit the matching key in `i18n/translations.json` — for the other twelve, and
    for English too: the English block feeds the titles and the structured
    data, so the build fails if it says something different from the page.
    Elements are paired to keys by their `data-i18n` / `data-i18n-html`
@@ -218,7 +218,7 @@ Titles and meta descriptions are `seo.<id>Title` / `seo.<id>Description` in
 `i18n/translations.json`, as for any page; `guide_<id>_title` and
 `guide_<id>_desc` are the card in the guides index and under every other
 guide. To add a guide, add `{ id, slug }` to `GUIDES` in
-`tools/build-i18n.mjs`, write `_guides/<lang>/<slug>.html` for all ten
+`tools/build-i18n.mjs`, write `_guides/<lang>/<slug>.html` for all thirteen
 languages, add those four strings to every language, and build. The slug is
 the same in every language, as `/fr/pricing/` is.
 
@@ -273,6 +273,57 @@ yet, and like the app they never speak of war: many of the official pages do.
   and the Swedish ones, for when they are added in App Store Connect.
 - **Screens.** Until the app is photographed in Swedish, `/sv/` shows the
   English set. Add `screenshots/sv/` and the build picks it up (`screensOf`).
+
+## Norwegian
+
+The folder and the key are `no`, the tag is `nb` (`TAGS` in the build), and a
+browser that asks for `nb`, `nn` or `no` is offered the page.
+
+The guides are written for Norway from Norwegian official sources, DSB first:
+20 litres of water per person and food for a week, 110/112/113, yellow, orange
+and red danger warnings, iodine tablets at home only and only when the
+authorities say so. No guide says that a go bag should hold them. No native
+reader has checked the texts yet.
+
+- **Calculator.** Its own water block (`data-only="no"`), DSB's 20 litres a week
+  per person, and it opens on one week.
+- **Prices** are in kroner, "299 kr" where the App Store writes "299,00 kr".
+  `STORES` knows the English purchase names and the Norwegian ones, `GoBag+
+  Årlig` and `Livstid`.
+- **Screenshots.** `/no/` shows the English ones until `screenshots/no/` exists.
+
+## Danish
+
+The Danish guides are written for Denmark, from Danish official sources
+(kriseinformation.dk and its booklet "Forberedt på kriser", the food, weather and
+emergency agencies): 3 litres of water a day, three days of supplies, 1-1-2 and
+1-1-4, S!RENEN, DMI's three warning categories. No native reader has checked
+them yet.
+
+- **Words.** The go bag is *nødtaske*, Household Supplies *hjemmeberedskab* (the
+  authorities' word), the reader *du*, quotes “…”, no space before %.
+- **Numbers.** `holdNumbers` in `tools/build-i18n.mjs` keeps 1-1-2 and 10-15 on
+  one line. Write them with plain hyphens.
+- **Calculator.** Counts 3 litres a day and opens on three days (`data-only="da"`).
+- **Prices** are in kroner. `STORES` in `tools/prices.mjs` knows both the English
+  purchase names the Danish App Store shows today and the Danish ones.
+- **Screenshots.** Until there are Danish ones, the pages show the English set
+  (`screensOf`).
+
+## Finnish
+
+The Finnish guides are written for Finland, from Finnish sources (Suomi.fi,
+72tuntia.fi, Martat, the Red Cross, the weather institute, Liikenneturva):
+3 litres of water a day, three days at least, one number (112), iodine tablets
+at home only and only when the authorities say so. No native reader has checked
+them yet.
+
+- **Words.** Go bag *hätäreppu*, home supplies *kotivara*, document vault
+  *asiakirjaholvi*, emergency contacts *hätäyhteystiedot*, the same as in the app.
+- **Typing.** Quotes are ”…” on both sides, times 14.32, prices 24,99 €, a space
+  before %.
+- **The 72 tuntia advice** is due to be renewed in February 2027: check the
+  figures in the guides and the calculator again then.
 
 ## Adding a page
 

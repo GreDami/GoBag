@@ -21,7 +21,10 @@
     <link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/guides/tell-family-you-are-safe/">
     <link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/tell-family-you-are-safe/">
     <link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/tell-family-you-are-safe/">
+    <link rel="alternate" hreflang="sv" href="https://gobag.gredami.com/sv/guides/tell-family-you-are-safe/">
+    <link rel="alternate" hreflang="nb" href="https://gobag.gredami.com/no/guides/tell-family-you-are-safe/">
     <link rel="alternate" hreflang="da" href="https://gobag.gredami.com/da/guides/tell-family-you-are-safe/">
+    <link rel="alternate" hreflang="fi" href="https://gobag.gredami.com/fi/guides/tell-family-you-are-safe/">
     <link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/tell-family-you-are-safe/">
 
     <meta name="theme-color" content="#f6f1e6">
@@ -63,6 +66,9 @@
     <meta property="og:locale:alternate" content="pt_PT">
     <meta property="og:locale:alternate" content="ru_RU">
     <meta property="og:locale:alternate" content="ja_JP">
+    <meta property="og:locale:alternate" content="sv_SE">
+    <meta property="og:locale:alternate" content="nb_NO">
+    <meta property="og:locale:alternate" content="fi_FI">
     <meta property="og:image" content="https://gobag.gredami.com/img/og/da/tell-family-you-are-safe.jpg">
     <meta property="og:image:secure_url" content="https://gobag.gredami.com/img/og/da/tell-family-you-are-safe.jpg">
     <meta property="og:image:type" content="image/jpeg">
@@ -1636,8 +1642,8 @@
             filter: drop-shadow(0 6px 14px rgba(0,0,0,0.25));
         }
 
-        /* I'm OK: the app's round key in its socket, and the text it opens. The
-           key goes down when the card is hovered. */
+        /* I'm OK and I need help: the app's two round keys in their sockets, and
+           the text they open. The keys go down when the card is hovered. */
         .kf-ok {
             grid-area: ok;
             flex-direction: row;
@@ -1650,17 +1656,17 @@
         .kf-ok .kf-text { flex: 1; min-width: 0; }
         .kf-ok h3 { font-family: var(--display); font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 900; line-height: 1; letter-spacing: -0.2px; margin-bottom: 12px; }
         .kf-ok .kf-ok-siri { margin-top: 12px; font-weight: 600; color: var(--green-ink); }
-        .kf-ok-art { flex: 0 0 210px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+        .kf-ok-art { flex: 0 0 236px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
         .kf-ok-btn {
             position: relative;
-            width: 132px; height: 132px;
+            width: 104px; height: 104px;
             border-radius: 50%;
             background: linear-gradient(#c9c9c6, #ececea);
             box-shadow: inset 0 3px 7px rgba(22,33,61,0.28), 0 1px 0 #fff;
         }
         .kf-ok-btn i {
             position: absolute;
-            left: 9px; right: 9px; top: 1px; height: 114px;
+            left: 7px; right: 7px; top: 1px; height: 90px;
             border-radius: 50%;
             display: grid; place-items: center;
             color: #fff;
@@ -1671,7 +1677,16 @@
             transition: transform 0.18s ease, box-shadow 0.18s ease;
         }
         .kf-ok:hover .kf-ok-btn i { transform: translateY(8px); box-shadow: 0 1px 0 #218a3c, 0 2px 0 #1d7a35, 0 3px 0 #196c2e, 0 4px 0 #155c27, 0 6px 6px rgba(0,0,0,0.28); }
-        .kf-ok-btn svg { width: 62px; height: 62px; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.25)); }
+        .kf-ok-btn svg { width: 48px; height: 48px; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.25)); }
+        .kf-ok-keys { display: flex; gap: 22px; }
+        .kf-help-btn i {
+            background:
+                radial-gradient(42% 28% at 36% 20%, rgba(255,255,255,0.5), transparent 100%),
+                linear-gradient(#ff5b52, #e2342b);
+            box-shadow: 0 3px 0 #b92a22, 0 6px 0 #a5241d, 0 9px 0 #951f19, 0 12px 0 #831a15, 0 16px 12px rgba(0,0,0,0.28);
+        }
+        .kf-ok:hover .kf-help-btn i { box-shadow: 0 1px 0 #b92a22, 0 2px 0 #a5241d, 0 3px 0 #951f19, 0 4px 0 #831a15, 0 6px 6px rgba(0,0,0,0.28); }
+        .kf-ok-link { text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
         .kf-ok-msg {
             position: relative;
             padding: 10px 15px;
@@ -1736,6 +1751,7 @@
             .kf-ring { display: none; }
             .kf-ok { flex-direction: column; align-items: flex-start; gap: 26px; }
             .kf-ok-art { flex: none; align-self: center; max-width: 260px; }
+            .kf-ok .kf-text { width: 100%; }
             .kf-phone { width: min(280px, 80%); aspect-ratio: 660 / 760; margin: 26px auto 0; border-width: 7px; border-radius: 38px 38px 0 0; }
             .kf-family { padding-bottom: 92px; }
             .kf-family::after { left: 22px; bottom: 28px; }
@@ -2342,7 +2358,7 @@
         .step-dot.active::before { background: var(--green-ink); width: 26px; }
         .step-dot:hover::before { background: rgba(22,33,61,0.45); }
         .step-dot.active:hover::before { background: var(--green-ink); }
-        /* Ten 28px dots and the three 42px buttons need about 460px. Narrower
+        /* Eleven 28px dots and the three 42px buttons need about 490px. Narrower
            than that the dots take a row of their own above the buttons, and
            under 380px they shrink to 24px so the row still fits. */
         @media (max-width: 380px) {
@@ -3166,7 +3182,10 @@
                 <a class="lang-option" href="/pt/guides/tell-family-you-are-safe/" hreflang="pt" onclick="rememberLang('pt')">Português (Portugal)</a>
                 <a class="lang-option" href="/ru/guides/tell-family-you-are-safe/" hreflang="ru" onclick="rememberLang('ru')">Русский</a>
                 <a class="lang-option" href="/ja/guides/tell-family-you-are-safe/" hreflang="ja" onclick="rememberLang('ja')">日本語</a>
+                <a class="lang-option" href="/sv/guides/tell-family-you-are-safe/" hreflang="sv" onclick="rememberLang('sv')">Svenska</a>
+                <a class="lang-option" href="/no/guides/tell-family-you-are-safe/" hreflang="nb" onclick="rememberLang('no')">Norsk</a>
                 <a class="lang-option active" href="/da/guides/tell-family-you-are-safe/" hreflang="da" onclick="rememberLang('da')" aria-current="page">Dansk</a>
+                <a class="lang-option" href="/fi/guides/tell-family-you-are-safe/" hreflang="fi" onclick="rememberLang('fi')">Suomi</a>
             </div>
         </div>
 <!-- i18n:switcher:end -->
@@ -3267,7 +3286,7 @@
                     <li><a href="#who">Hvem skal have den?</a></li>
                     <li><a href="#agree">Aftal det på forhånd</a></li>
                     <li><a href="#no-signal">Hvis beskeden ikke kommer afsted</a></li>
-                    <li><a href="#gobag">I GoBag+: knappen “Jeg er okay”</a></li>
+                    <li><a href="#gobag">I GoBag+: “Jeg er okay” og “Jeg har brug for hjælp”</a></li>
                     <li><a href="#faq">Ofte stillede spørgsmål</a></li>
                     <li><a href="#sources">Kilder</a></li>
                 </ul>
@@ -3312,14 +3331,15 @@
 <h2 id="no-signal">Hvis beskeden ikke kommer afsted</h2>
 <p>Vent et par minutter, og prøv igen, eller gå hen, hvor der er bedre signal. Slå strømbesparelse til, og send ikke den samme besked hvert tiende sekund. Er der slet intet net, så gå til det mødested, I har aftalt. Det er det, det er til.</p>
 
-<h2 id="gobag">I GoBag+: knappen “Jeg er okay”</h2>
-<p>Midt i det hele er selv en kort besked svær at skrive. Åbn dine nødkontakter i GoBag+, og tryk på den grønne knap “Jeg er okay”: En besked åbner, færdigskrevet, med klokkeslættet og kun til dine kontakter under “Familie”. Tilføj, hvor du er, og tryk på Send. Du kan også sige til Siri: “Skriv med GoBag, at jeg er okay”.</p>
+<h2 id="gobag">I GoBag+: “Jeg er okay” og “Jeg har brug for hjælp”</h2>
+<p>Midt i det hele er selv en kort besked svær at skrive. Åbn dine nødkontakter i GoBag+, og tryk på den grønne knap “Jeg er okay”: En besked åbner, færdigskrevet, med klokkeslættet og kun til dine kontakter under “Familie”. Læs den igennem, og tryk på Send. Du kan også sige til Siri: “Skriv med GoBag, at jeg er okay”.</p>
+<p>Den røde knap ved siden af, “Jeg har brug for hjælp”, gør en besked klar til den modsatte situation. Slå placering til, så siger begge beskeder også, hvor du er, med et link til kortet. Placeringen bliver kun fundet, når du trykker, og den bliver aldrig gemt. Bruger din familie WhatsApp, Telegram eller en anden app, tager “Send med en anden app” den samme besked med derhen, og du vælger, hvem der får den.</p>
 <figure class="guide-shot">
-    <img src="/screenshots/en/contacts.webp" alt="Nødkontakterne i GoBag+ med den grønne knap “Jeg er okay” øverst over grupperne Familie, Læge og Myndigheder" width="660" height="1434" loading="lazy" decoding="async">
-    <figcaption>Knappen “Jeg er okay” skriver kun til dine kontakter under Familie.</figcaption>
+    <img src="/screenshots/en/contacts.webp" alt="Nødkontakterne i GoBag+ med den grønne knap “Jeg er okay” og den røde “Jeg har brug for hjælp” øverst over grupperne Familie, Læge og Myndigheder" width="660" height="1434" loading="lazy" decoding="async">
+    <figcaption>“Jeg er okay” og “Jeg har brug for hjælp” skriver til dine kontakter under Familie.</figcaption>
 </figure>
 <div class="guide-note is-app">
-    <p><strong>Gratis, med eller uden Premium.</strong> GoBag+ sender aldrig noget af sig selv: Du ser beskeden og trykker på Send. Den skal bruge et net, der virker, ligesom alle andre beskeder.</p>
+    <p><strong>Gratis, med eller uden Premium.</strong> GoBag+ sender aldrig noget af sig selv: Du ser beskeden og trykker på Send. Den skal bruge et net, der virker, ligesom alle andre beskeder. Knapperne ringer ikke til alarmcentralen: Er du i fare, så ring først <span class="nb">1-1-2</span>.</p>
     <a class="guide-note-cta" href="https://apps.apple.com/app/id6760232332" target="_blank" rel="noopener">Prøv GoBag+ gratis i 30 dage <span aria-hidden="true">→</span></a>
 </div>
 
@@ -3522,6 +3542,12 @@ const BRAZIL_TIMEZONE = /^America\/(Araguaina|Bahia|Belem|Boa_Vista|Campo_Grande
 /* Japan's page quotes yen. */
 const JAPAN_TIMEZONE = /^(Asia\/Tokyo|Japan)$/;
 
+/* Sweden's page quotes kronor. */
+const SWEDEN_TIMEZONE = /^Europe\/Stockholm$/;
+
+/* Norway's page quotes kroner; Svalbard and Jan Mayen are the same store. */
+const NORWAY_TIMEZONE = /^(Europe\/Oslo|Arctic\/Longyearbyen|Atlantic\/Jan_Mayen)$/;
+
 /* Denmark's page quotes kroner. */
 const DENMARK_TIMEZONE = /^Europe\/Copenhagen$/;
 
@@ -3532,9 +3558,9 @@ function timeZone() {
 
 /* Is the price printed on this page the one the visitor will actually be
    charged? English quotes USD, so only the US; Brazil's page quotes reais, so
-   only Brazil; Japan's yen, so only Japan; Denmark's kroner, so only Denmark;
-   the euro languages quote €, so
-   only the euro area. Russian quotes € too: a Russian speaker in the euro area
+   only Brazil; Japan's yen, so only Japan; Sweden's kronor, so only Sweden;
+   Norway's and Denmark's kroner, so only there;
+   the euro languages quote €, so only the euro area. Russian quotes € too: a Russian speaker in the euro area
    is charged that figure, so it drops the hedge there; anywhere else (roubles,
    tenge…) the € figure is a reference and keeps it.
 
@@ -3548,6 +3574,8 @@ function priceIsExact(lang) {
   if (lang === 'en') return US_TIMEZONE.test(tz);
   if (lang === 'pt-BR') return BRAZIL_TIMEZONE.test(tz);
   if (lang === 'ja') return JAPAN_TIMEZONE.test(tz);
+  if (lang === 'sv') return SWEDEN_TIMEZONE.test(tz);
+  if (lang === 'nb') return NORWAY_TIMEZONE.test(tz);
   if (lang === 'da') return DENMARK_TIMEZONE.test(tz);
   return EURO_TIMEZONE.test(tz);
 }

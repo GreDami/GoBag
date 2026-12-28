@@ -22,6 +22,9 @@
     <link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/prep-kit-for-beginners/">
     <link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/prep-kit-for-beginners/">
     <link rel="alternate" hreflang="sv" href="https://gobag.gredami.com/sv/guides/prep-kit-for-beginners/">
+    <link rel="alternate" hreflang="nb" href="https://gobag.gredami.com/no/guides/prep-kit-for-beginners/">
+    <link rel="alternate" hreflang="da" href="https://gobag.gredami.com/da/guides/prep-kit-for-beginners/">
+    <link rel="alternate" hreflang="fi" href="https://gobag.gredami.com/fi/guides/prep-kit-for-beginners/">
     <link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/prep-kit-for-beginners/">
 
     <meta name="theme-color" content="#f6f1e6">
@@ -63,6 +66,9 @@
     <meta property="og:locale:alternate" content="ru_RU">
     <meta property="og:locale:alternate" content="ja_JP">
     <meta property="og:locale:alternate" content="sv_SE">
+    <meta property="og:locale:alternate" content="nb_NO">
+    <meta property="og:locale:alternate" content="da_DK">
+    <meta property="og:locale:alternate" content="fi_FI">
     <meta property="og:image" content="https://gobag.gredami.com/img/og/de/prep-kit-for-beginners.jpg">
     <meta property="og:image:secure_url" content="https://gobag.gredami.com/img/og/de/prep-kit-for-beginners.jpg">
     <meta property="og:image:type" content="image/jpeg">
@@ -1520,7 +1526,7 @@
            own screens stand where the icons were: the big card holds the top
            of the Go Bag screen in a phone, Alerts and the Vault hold a slice of
            their screens. Every picture is the page's language (the build
-           points /screenshots/de/ at the page's own folder). Vault is the dark
+           points /screenshots/en/ at the page's own folder). Vault is the dark
            card, Family Sharing the green one, and I'm OK holds the button itself,
            drawn as the app draws it, with the message it writes. */
         .kf-bento {
@@ -3182,6 +3188,9 @@
                 <a class="lang-option" href="/ru/guides/prep-kit-for-beginners/" hreflang="ru" onclick="rememberLang('ru')">Русский</a>
                 <a class="lang-option" href="/ja/guides/prep-kit-for-beginners/" hreflang="ja" onclick="rememberLang('ja')">日本語</a>
                 <a class="lang-option" href="/sv/guides/prep-kit-for-beginners/" hreflang="sv" onclick="rememberLang('sv')">Svenska</a>
+                <a class="lang-option" href="/no/guides/prep-kit-for-beginners/" hreflang="nb" onclick="rememberLang('no')">Norsk</a>
+                <a class="lang-option" href="/da/guides/prep-kit-for-beginners/" hreflang="da" onclick="rememberLang('da')">Dansk</a>
+                <a class="lang-option" href="/fi/guides/prep-kit-for-beginners/" hreflang="fi" onclick="rememberLang('fi')">Suomi</a>
             </div>
         </div>
 <!-- i18n:switcher:end -->
@@ -3558,6 +3567,12 @@ const JAPAN_TIMEZONE = /^(Asia\/Tokyo|Japan)$/;
 /* Sweden's page quotes kronor. */
 const SWEDEN_TIMEZONE = /^Europe\/Stockholm$/;
 
+/* Norway's page quotes kroner; Svalbard and Jan Mayen are the same store. */
+const NORWAY_TIMEZONE = /^(Europe\/Oslo|Arctic\/Longyearbyen|Atlantic\/Jan_Mayen)$/;
+
+/* Denmark's page quotes kroner. */
+const DENMARK_TIMEZONE = /^Europe\/Copenhagen$/;
+
 function timeZone() {
   try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }
   catch (e) { return ''; }
@@ -3566,6 +3581,7 @@ function timeZone() {
 /* Is the price printed on this page the one the visitor will actually be
    charged? English quotes USD, so only the US; Brazil's page quotes reais, so
    only Brazil; Japan's yen, so only Japan; Sweden's kronor, so only Sweden;
+   Norway's and Denmark's kroner, so only there;
    the euro languages quote €, so only the euro area. Russian quotes € too: a Russian speaker in the euro area
    is charged that figure, so it drops the hedge there; anywhere else (roubles,
    tenge…) the € figure is a reference and keeps it.
@@ -3581,6 +3597,8 @@ function priceIsExact(lang) {
   if (lang === 'pt-BR') return BRAZIL_TIMEZONE.test(tz);
   if (lang === 'ja') return JAPAN_TIMEZONE.test(tz);
   if (lang === 'sv') return SWEDEN_TIMEZONE.test(tz);
+  if (lang === 'nb') return NORWAY_TIMEZONE.test(tz);
+  if (lang === 'da') return DENMARK_TIMEZONE.test(tz);
   return EURO_TIMEZONE.test(tz);
 }
 

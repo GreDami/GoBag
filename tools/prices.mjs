@@ -45,7 +45,11 @@ const STORES = {
   ja: { country: 'jp', sign: '¥', year: ['GoBag+ Yearly', 'GoBag+ 年額プラン'], once: ['Lifetime', '買い切り'] },
   /* Kronor are written without öre when there are none: "299 kr". The names are the
      English ones until Swedish ones are added in App Store Connect; both are known. */
-  sv: { country: 'se', sign: 'kr', year: ['GoBag+ Yearly', 'GoBag+ per år'], once: ['Lifetime', 'För alltid'] },
+  sv: { country: 'se', sign: 'kr', locale: 'sv-SE', year: ['GoBag+ Yearly', 'GoBag+ per år'], once: ['Lifetime', 'För alltid'] },
+  /* The same goes for Norwegian, Danish and Finnish. */
+  no: { country: 'no', sign: 'kr', locale: 'nb-NO', year: ['GoBag+ Yearly', 'GoBag+ Årlig'], once: ['Lifetime', 'Livstid'] },
+  da: { country: 'dk', sign: 'kr', locale: 'da-DK', year: ['GoBag+ Yearly', 'GoBag+ årligt'], once: ['Lifetime', 'Livstidsadgang'] },
+  fi: { country: 'fi', sign: '€', year: ['GoBag+ Yearly', 'GoBag+ Vuositilaus'], once: ['Lifetime', 'Elinikäinen'] },
 };
 
 /* How long Lifetime takes to pay for itself: [just over n years, under n years]. */
@@ -63,6 +67,9 @@ const PAYBACK = {
   ],
   ja: [(n) => `${n}年あまりで元が取れます`, (n) => `${n}年以内に元が取れます`],
   sv: [(n) => `Betalar sig på drygt ${n} år`, (n) => `Betalar sig på mindre än ${n} år`],
+  no: [(n) => `Lønner seg etter drøyt ${n} år`, (n) => `Lønner seg på under ${n} år`],
+  da: [(n) => `Tjent hjem på godt ${n} år`, (n) => `Tjent hjem på under ${n} år`],
+  fi: [(n) => `Maksaa itsensä takaisin reilussa ${n} vuodessa`, (n) => `Maksaa itsensä takaisin alle ${n} vuodessa`],
 };
 
 const dry = process.argv.includes('--dry');
@@ -106,9 +113,9 @@ function priceOf(list, names, store) {
     return yen[1].replace(/,/g, '');
   }
   if (store.sign === 'kr') {
-    const kronor = found[0].match(/^(\d{1,3}(?: ?\d{3})*),(\d\d) kr$/);
+    const kronor = found[0].match(/^(\d{1,3}(?:[. ]?\d{3})*),(\d\d) kr\.?$/);
     if (!kronor) throw new Error(`${where}: "${name}" costs "${found[0]}", expected a price in kr`);
-    return `${kronor[1].replace(/ /g, '')}.${kronor[2]}`;
+    return `${kronor[1].replace(/[. ]/g, '')}.${kronor[2]}`;
   }
   const m = found[0].match(/^((?:R?\$)?) ?(\d+)[.,](\d\d) ?(€?)$/);
   if (!m || (m[1] || m[4]) !== store.sign) {
@@ -147,9 +154,9 @@ function setFigure(lang, key, figure) {
     return;
   }
   if (STORES[lang].sign === 'kr') {
-    const kr = /\d[\d\u00a0]*(?:,\d\d)?(?=\u00a0kr)/;
+    const kr = /\d[\d.\u00a0]*(?:,\d\d)?(?=\u00a0kr)/;
     if (!kr.test(old)) throw new Error(`${lang}.${key}: no price in "${old}"`);
-    const text = Number(figure).toLocaleString('sv-SE', { minimumFractionDigits: 2 }).replace(/,00$/, '');
+    const text = Number(figure).toLocaleString(STORES[lang].locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/,00$/, '');
     set(lang, key, old.replace(kr, text));
     return;
   }

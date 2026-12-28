@@ -22,6 +22,9 @@
     <link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/gobag-app-guide/">
     <link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/gobag-app-guide/">
     <link rel="alternate" hreflang="sv" href="https://gobag.gredami.com/sv/guides/gobag-app-guide/">
+    <link rel="alternate" hreflang="nb" href="https://gobag.gredami.com/no/guides/gobag-app-guide/">
+    <link rel="alternate" hreflang="da" href="https://gobag.gredami.com/da/guides/gobag-app-guide/">
+    <link rel="alternate" hreflang="fi" href="https://gobag.gredami.com/fi/guides/gobag-app-guide/">
     <link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/gobag-app-guide/">
 
     <meta name="theme-color" content="#f6f1e6">
@@ -63,6 +66,9 @@
     <meta property="og:locale:alternate" content="ru_RU">
     <meta property="og:locale:alternate" content="ja_JP">
     <meta property="og:locale:alternate" content="sv_SE">
+    <meta property="og:locale:alternate" content="nb_NO">
+    <meta property="og:locale:alternate" content="da_DK">
+    <meta property="og:locale:alternate" content="fi_FI">
     <meta property="og:image" content="https://gobag.gredami.com/img/og/pt-br/gobag-app-guide.jpg">
     <meta property="og:image:secure_url" content="https://gobag.gredami.com/img/og/pt-br/gobag-app-guide.jpg">
     <meta property="og:image:type" content="image/jpeg">
@@ -115,7 +121,7 @@
   "mainEntityOfPage": "https://gobag.gredami.com/pt-br/guides/gobag-app-guide/",
   "image": "https://gobag.gredami.com/img/og/pt-br/gobag-app-guide.jpg",
   "datePublished": "2026-12-23",
-  "dateModified": "2026-12-27",
+  "dateModified": "2026-12-28",
   "articleSection": "Guias",
   "isPartOf": {
     "@type": "WebSite",
@@ -1518,7 +1524,7 @@
            own screens stand where the icons were: the big card holds the top
            of the Go Bag screen in a phone, Alerts and the Vault hold a slice of
            their screens. Every picture is the page's language (the build
-           points /screenshots/pt-br/ at the page's own folder). Vault is the dark
+           points /screenshots/en/ at the page's own folder). Vault is the dark
            card, Family Sharing the green one, and I'm OK holds the button itself,
            drawn as the app draws it, with the message it writes. */
         .kf-bento {
@@ -3180,6 +3186,9 @@
                 <a class="lang-option" href="/ru/guides/gobag-app-guide/" hreflang="ru" onclick="rememberLang('ru')">Русский</a>
                 <a class="lang-option" href="/ja/guides/gobag-app-guide/" hreflang="ja" onclick="rememberLang('ja')">日本語</a>
                 <a class="lang-option" href="/sv/guides/gobag-app-guide/" hreflang="sv" onclick="rememberLang('sv')">Svenska</a>
+                <a class="lang-option" href="/no/guides/gobag-app-guide/" hreflang="nb" onclick="rememberLang('no')">Norsk</a>
+                <a class="lang-option" href="/da/guides/gobag-app-guide/" hreflang="da" onclick="rememberLang('da')">Dansk</a>
+                <a class="lang-option" href="/fi/guides/gobag-app-guide/" hreflang="fi" onclick="rememberLang('fi')">Suomi</a>
             </div>
         </div>
 <!-- i18n:switcher:end -->
@@ -3261,7 +3270,7 @@
             <p class="page-head-label"><a href="/pt-br/guides/" data-i18n="guides_label">Guias</a></p>
             <h1>Como usar o <span>GoBag+</span></h1>
 <p class="page-head-lead">Monte a mochila de emergência, o estoque de casa, os contatos de emergência e o cofre de documentos em cerca de dez minutos, tela por tela.</p>
-            <p class="guide-updated">Atualizado em <time datetime="2026-12-27">27 de dezembro de 2026</time></p>
+            <p class="guide-updated">Atualizado em <time datetime="2026-12-28">28 de dezembro de 2026</time></p>
         </div>
     </div>
 </section>
@@ -3316,7 +3325,7 @@
 </figure>
 <p>Depois pense no lugar onde você mora. Quando você cria uma mochila, o GoBag+ pergunta o que pode acontecer ali: enchente, deslizamento, temporal, incêndio florestal ou outra coisa. Ele sugere o que adicionar, e você desmarca o que não for precisar. Para uma mochila que você já tem, toque em “Adicionar itens para…” embaixo das categorias.</p>
 <figure class="guide-shot">
-    <img src="/screenshots/pt-br/disasters.webp" alt="A pergunta do GoBag+ “O que pode acontecer onde você mora?” com botões para incêndio florestal, enchente, temporal, terremoto, erupção vulcânica e acidente" width="660" height="1434" loading="lazy" decoding="async">
+    <img src="/screenshots/en/disasters.webp" alt="A pergunta do GoBag+ “O que pode acontecer onde você mora?” com botões para incêndio florestal, enchente, temporal, terremoto, erupção vulcânica e acidente" width="660" height="1434" loading="lazy" decoding="async">
     <figcaption>Escolha o que pode acontecer onde você mora, e o app sugere o que adicionar.</figcaption>
 </figure>
 <p>Com o Premium você pode ter até seis mochilas, uma por pessoa ou por carro. Na lista, cada uma vai enchendo conforme você a prepara. Não sabe o que levar? O <a href="/pt-br/guides/go-bag-checklist/">checklist da mochila de emergência</a> passa por todas as categorias.</p>
@@ -3571,6 +3580,12 @@ const JAPAN_TIMEZONE = /^(Asia\/Tokyo|Japan)$/;
 /* Sweden's page quotes kronor. */
 const SWEDEN_TIMEZONE = /^Europe\/Stockholm$/;
 
+/* Norway's page quotes kroner; Svalbard and Jan Mayen are the same store. */
+const NORWAY_TIMEZONE = /^(Europe\/Oslo|Arctic\/Longyearbyen|Atlantic\/Jan_Mayen)$/;
+
+/* Denmark's page quotes kroner. */
+const DENMARK_TIMEZONE = /^Europe\/Copenhagen$/;
+
 function timeZone() {
   try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }
   catch (e) { return ''; }
@@ -3579,6 +3594,7 @@ function timeZone() {
 /* Is the price printed on this page the one the visitor will actually be
    charged? English quotes USD, so only the US; Brazil's page quotes reais, so
    only Brazil; Japan's yen, so only Japan; Sweden's kronor, so only Sweden;
+   Norway's and Denmark's kroner, so only there;
    the euro languages quote €, so only the euro area. Russian quotes € too: a Russian speaker in the euro area
    is charged that figure, so it drops the hedge there; anywhere else (roubles,
    tenge…) the € figure is a reference and keeps it.
@@ -3594,6 +3610,8 @@ function priceIsExact(lang) {
   if (lang === 'pt-BR') return BRAZIL_TIMEZONE.test(tz);
   if (lang === 'ja') return JAPAN_TIMEZONE.test(tz);
   if (lang === 'sv') return SWEDEN_TIMEZONE.test(tz);
+  if (lang === 'nb') return NORWAY_TIMEZONE.test(tz);
+  if (lang === 'da') return DENMARK_TIMEZONE.test(tz);
   return EURO_TIMEZONE.test(tz);
 }
 

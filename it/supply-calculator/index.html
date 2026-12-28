@@ -22,6 +22,9 @@
     <link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/supply-calculator/">
     <link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/supply-calculator/">
     <link rel="alternate" hreflang="sv" href="https://gobag.gredami.com/sv/supply-calculator/">
+    <link rel="alternate" hreflang="nb" href="https://gobag.gredami.com/no/supply-calculator/">
+    <link rel="alternate" hreflang="da" href="https://gobag.gredami.com/da/supply-calculator/">
+    <link rel="alternate" hreflang="fi" href="https://gobag.gredami.com/fi/supply-calculator/">
     <link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/supply-calculator/">
 
     <meta name="theme-color" content="#f6f1e6">
@@ -63,6 +66,9 @@
     <meta property="og:locale:alternate" content="ru_RU">
     <meta property="og:locale:alternate" content="ja_JP">
     <meta property="og:locale:alternate" content="sv_SE">
+    <meta property="og:locale:alternate" content="nb_NO">
+    <meta property="og:locale:alternate" content="da_DK">
+    <meta property="og:locale:alternate" content="fi_FI">
     <meta property="og:image" content="https://gobag.gredami.com/img/og/it/supply-calculator.jpg">
     <meta property="og:image:secure_url" content="https://gobag.gredami.com/img/og/it/supply-calculator.jpg">
     <meta property="og:image:type" content="image/jpeg">
@@ -1472,7 +1478,7 @@
            own screens stand where the icons were: the big card holds the top
            of the Go Bag screen in a phone, Alerts and the Vault hold a slice of
            their screens. Every picture is the page's language (the build
-           points /screenshots/it/ at the page's own folder). Vault is the dark
+           points /screenshots/en/ at the page's own folder). Vault is the dark
            card, Family Sharing the green one, and I'm OK holds the button itself,
            drawn as the app draws it, with the message it writes. */
         .kf-bento {
@@ -3134,6 +3140,9 @@
                 <a class="lang-option" href="/ru/supply-calculator/" hreflang="ru" onclick="rememberLang('ru')">Русский</a>
                 <a class="lang-option" href="/ja/supply-calculator/" hreflang="ja" onclick="rememberLang('ja')">日本語</a>
                 <a class="lang-option" href="/sv/supply-calculator/" hreflang="sv" onclick="rememberLang('sv')">Svenska</a>
+                <a class="lang-option" href="/no/supply-calculator/" hreflang="nb" onclick="rememberLang('no')">Norsk</a>
+                <a class="lang-option" href="/da/supply-calculator/" hreflang="da" onclick="rememberLang('da')">Dansk</a>
+                <a class="lang-option" href="/fi/supply-calculator/" hreflang="fi" onclick="rememberLang('fi')">Suomi</a>
             </div>
         </div>
 <!-- i18n:switcher:end -->
@@ -3197,7 +3206,9 @@
      the other pages by the build; data-not="ja" is the reverse.
 
      Sweden counts 3 to 5 litres a day per adult with simple hygiene, and a
-     week at home; its page leads with 3 and names its own sources. -->
+     week at home; its page leads with 3 and names its own sources. Norway has
+     its own water figure, DSB's 20 litres per person for a week. Denmark and
+     Finland count 3 litres a day and three days at home. -->
 
 <!-- PAGE HEAD -->
 <section class="page-head">
@@ -3372,16 +3383,19 @@
    English page leads with gallons; the others with the 2-litre minimum.
    The Japanese page counts as its government does: 3 L a day per person for
    drinking and cooking, 5 portable toilets a day, 6 gas canisters a week.
-   The Swedish one gives its authorities' 3 L, and their upper 5 L beside it. */
+   The Swedish one gives its authorities' 3 L, and their upper 5 L beside it.
+   The Norwegian page counts DSB's 20 L per person for a week, the Danish and the
+   Finnish one their authorities' 3 L; Finland also 2,300 kcal per adult. */
 (function () {
   var form = document.getElementById('calc');
   if (!form) return;
   var lang = document.documentElement.lang || 'en';
   var en = lang === 'en';
   var ja = lang === 'ja';
+  var fi = lang === 'fi';
   var GAL = 3.785;
   /* Litres a day per person: the least, and with more for washing. */
-  var rate = lang === 'sv' ? [3, 5] : [2, GAL];
+  var rate = { sv: [3, 5], nb: [20 / 7, GAL], da: [3, GAL], fi: [3, GAL] }[lang] || [2, GAL];
   var num = new Intl.NumberFormat(lang);
   var plural = new Intl.PluralRules(lang);
   var $ = function (id) { return document.getElementById(id); };
@@ -3397,8 +3411,10 @@
 
   /* Germany's BBK counts ten days, so the German page opens on ten. */
   if (lang === 'de') form.querySelector('input[name="days"][value="10"]').checked = true;
-  /* Japan's government advises a week, and so do Sweden's authorities. */
-  if (ja || lang === 'sv') form.querySelector('input[name="days"][value="7"]').checked = true;
+  /* Japan's government advises a week, and so do Sweden's and Norway's authorities. */
+  if (ja || lang === 'sv' || lang === 'nb') form.querySelector('input[name="days"][value="7"]').checked = true;
+  /* Denmark's and Finland's authorities advise three days. */
+  if (lang === 'da' || lang === 'fi') form.querySelector('input[name="days"][value="3"]').checked = true;
   /* Only the English page shows gallons, with litres beside them. */
   if ($('outWaterAltWrap')) $('outWaterAltWrap').hidden = !en;
 
@@ -3433,7 +3449,7 @@
       put('outWater2', full);
     }
     $('outPetNote').hidden = !(dogs + cats);
-    put('outKcal', (adults * 2000 + children * 1400) * days);
+    put('outKcal', (adults * (fi ? 2300 : 2000) + children * 1400) * days);
     put('outMeals', (adults + children) * 3 * days);
     put('outLights', adults + children);
     put('outBanks', adults);
@@ -3594,6 +3610,12 @@ const JAPAN_TIMEZONE = /^(Asia\/Tokyo|Japan)$/;
 /* Sweden's page quotes kronor. */
 const SWEDEN_TIMEZONE = /^Europe\/Stockholm$/;
 
+/* Norway's page quotes kroner; Svalbard and Jan Mayen are the same store. */
+const NORWAY_TIMEZONE = /^(Europe\/Oslo|Arctic\/Longyearbyen|Atlantic\/Jan_Mayen)$/;
+
+/* Denmark's page quotes kroner. */
+const DENMARK_TIMEZONE = /^Europe\/Copenhagen$/;
+
 function timeZone() {
   try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }
   catch (e) { return ''; }
@@ -3602,6 +3624,7 @@ function timeZone() {
 /* Is the price printed on this page the one the visitor will actually be
    charged? English quotes USD, so only the US; Brazil's page quotes reais, so
    only Brazil; Japan's yen, so only Japan; Sweden's kronor, so only Sweden;
+   Norway's and Denmark's kroner, so only there;
    the euro languages quote €, so only the euro area. Russian quotes € too: a Russian speaker in the euro area
    is charged that figure, so it drops the hedge there; anywhere else (roubles,
    tenge…) the € figure is a reference and keeps it.
@@ -3617,6 +3640,8 @@ function priceIsExact(lang) {
   if (lang === 'pt-BR') return BRAZIL_TIMEZONE.test(tz);
   if (lang === 'ja') return JAPAN_TIMEZONE.test(tz);
   if (lang === 'sv') return SWEDEN_TIMEZONE.test(tz);
+  if (lang === 'nb') return NORWAY_TIMEZONE.test(tz);
+  if (lang === 'da') return DENMARK_TIMEZONE.test(tz);
   return EURO_TIMEZONE.test(tz);
 }
 

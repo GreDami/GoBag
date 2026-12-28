@@ -22,6 +22,9 @@
     <link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/guides/gobag-app-guide/">
     <link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/guides/gobag-app-guide/">
     <link rel="alternate" hreflang="sv" href="https://gobag.gredami.com/sv/guides/gobag-app-guide/">
+    <link rel="alternate" hreflang="nb" href="https://gobag.gredami.com/no/guides/gobag-app-guide/">
+    <link rel="alternate" hreflang="da" href="https://gobag.gredami.com/da/guides/gobag-app-guide/">
+    <link rel="alternate" hreflang="fi" href="https://gobag.gredami.com/fi/guides/gobag-app-guide/">
     <link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/guides/gobag-app-guide/">
 
     <meta name="theme-color" content="#f6f1e6">
@@ -61,6 +64,9 @@
     <meta property="og:locale:alternate" content="pt_PT">
     <meta property="og:locale:alternate" content="ru_RU">
     <meta property="og:locale:alternate" content="sv_SE">
+    <meta property="og:locale:alternate" content="nb_NO">
+    <meta property="og:locale:alternate" content="da_DK">
+    <meta property="og:locale:alternate" content="fi_FI">
     <meta property="og:image" content="https://gobag.gredami.com/img/og/ja/gobag-app-guide.jpg">
     <meta property="og:image:secure_url" content="https://gobag.gredami.com/img/og/ja/gobag-app-guide.jpg">
     <meta property="og:image:type" content="image/jpeg">
@@ -113,7 +119,7 @@
   "mainEntityOfPage": "https://gobag.gredami.com/ja/guides/gobag-app-guide/",
   "image": "https://gobag.gredami.com/img/og/ja/gobag-app-guide.jpg",
   "datePublished": "2026-12-27",
-  "dateModified": "2026-12-27",
+  "dateModified": "2026-12-28",
   "articleSection": "ガイド",
   "isPartOf": {
     "@type": "WebSite",
@@ -1564,7 +1570,7 @@
            own screens stand where the icons were: the big card holds the top
            of the Go Bag screen in a phone, Alerts and the Vault hold a slice of
            their screens. Every picture is the page's language (the build
-           points /screenshots/ja/ at the page's own folder). Vault is the dark
+           points /screenshots/en/ at the page's own folder). Vault is the dark
            card, Family Sharing the green one, and I'm OK holds the button itself,
            drawn as the app draws it, with the message it writes. */
         .kf-bento {
@@ -3226,6 +3232,9 @@
                 <a class="lang-option" href="/ru/guides/gobag-app-guide/" hreflang="ru" onclick="rememberLang('ru')">Русский</a>
                 <a class="lang-option active" href="/ja/guides/gobag-app-guide/" hreflang="ja" onclick="rememberLang('ja')" aria-current="page">日本語</a>
                 <a class="lang-option" href="/sv/guides/gobag-app-guide/" hreflang="sv" onclick="rememberLang('sv')">Svenska</a>
+                <a class="lang-option" href="/no/guides/gobag-app-guide/" hreflang="nb" onclick="rememberLang('no')">Norsk</a>
+                <a class="lang-option" href="/da/guides/gobag-app-guide/" hreflang="da" onclick="rememberLang('da')">Dansk</a>
+                <a class="lang-option" href="/fi/guides/gobag-app-guide/" hreflang="fi" onclick="rememberLang('fi')">Suomi</a>
             </div>
         </div>
 <!-- i18n:switcher:end -->
@@ -3307,7 +3316,7 @@
             <p class="page-head-label"><a href="/ja/guides/" data-i18n="guides_label">ガイド</a></p>
             <h1>GoBag+の<span><wbr>使い方</span></h1>
 <p class="page-head-lead">防災リュック、<wbr>備蓄品、<wbr>緊急連絡先、<wbr>書類保管庫。<wbr>約10分で<wbr>終わる<wbr>最初の<wbr>設定を、<wbr>画面に<wbr>沿って<wbr>説明します。</p>
-            <p class="guide-updated">更新日： <time datetime="2026-12-27">2026年12月27日</time></p>
+            <p class="guide-updated">更新日： <time datetime="2026-12-28">2026年12月28日</time></p>
         </div>
     </div>
 </section>
@@ -3362,7 +3371,7 @@
 </figure>
 <p>次に、お住まいの地域のことを考えましょう。リュックを作るときに、起こりうる災害（地震、洪水、台風、山火事など）を選ぶと、追加するとよい物が提案されます。不要な物は、チェックを外してください。すでにあるリュックでは、カテゴリの下の「災害に備えて追加」をタップします。</p>
 <figure class="guide-shot">
-    <img src="/screenshots/ja/disasters.webp" alt="お住まいの地域で起こりうる災害を選ぶGoBag+の画面。山火事、洪水、台風、地震、火山噴火、事故のボタンが並ぶ" width="660" height="1434" loading="lazy" decoding="async">
+    <img src="/screenshots/en/disasters.webp" alt="お住まいの地域で起こりうる災害を選ぶGoBag+の画面。山火事、洪水、台風、地震、火山噴火、事故のボタンが並ぶ" width="660" height="1434" loading="lazy" decoding="async">
     <figcaption>起こりうる災害を選ぶと、追加するとよい物が提案されます。</figcaption>
 </figure>
 <p>プレミアムでは、家族用、車用など、リュックを6個まで作れます。一覧では、物を入れるほどリュックの絵に色が満ちていきます。何を入れるか迷ったら、<a href="/ja/guides/go-bag-checklist/">防災リュックの中身リスト</a>をご覧ください。</p>
@@ -3621,6 +3630,12 @@ const JAPAN_TIMEZONE = /^(Asia\/Tokyo|Japan)$/;
 /* Sweden's page quotes kronor. */
 const SWEDEN_TIMEZONE = /^Europe\/Stockholm$/;
 
+/* Norway's page quotes kroner; Svalbard and Jan Mayen are the same store. */
+const NORWAY_TIMEZONE = /^(Europe\/Oslo|Arctic\/Longyearbyen|Atlantic\/Jan_Mayen)$/;
+
+/* Denmark's page quotes kroner. */
+const DENMARK_TIMEZONE = /^Europe\/Copenhagen$/;
+
 function timeZone() {
   try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }
   catch (e) { return ''; }
@@ -3629,6 +3644,7 @@ function timeZone() {
 /* Is the price printed on this page the one the visitor will actually be
    charged? English quotes USD, so only the US; Brazil's page quotes reais, so
    only Brazil; Japan's yen, so only Japan; Sweden's kronor, so only Sweden;
+   Norway's and Denmark's kroner, so only there;
    the euro languages quote €, so only the euro area. Russian quotes € too: a Russian speaker in the euro area
    is charged that figure, so it drops the hedge there; anywhere else (roubles,
    tenge…) the € figure is a reference and keeps it.
@@ -3644,6 +3660,8 @@ function priceIsExact(lang) {
   if (lang === 'pt-BR') return BRAZIL_TIMEZONE.test(tz);
   if (lang === 'ja') return JAPAN_TIMEZONE.test(tz);
   if (lang === 'sv') return SWEDEN_TIMEZONE.test(tz);
+  if (lang === 'nb') return NORWAY_TIMEZONE.test(tz);
+  if (lang === 'da') return DENMARK_TIMEZONE.test(tz);
   return EURO_TIMEZONE.test(tz);
 }
 
