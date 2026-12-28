@@ -21,6 +21,7 @@
     <link rel="alternate" hreflang="pt" href="https://gobag.gredami.com/pt/">
     <link rel="alternate" hreflang="ru" href="https://gobag.gredami.com/ru/">
     <link rel="alternate" hreflang="ja" href="https://gobag.gredami.com/ja/">
+    <link rel="alternate" hreflang="da" href="https://gobag.gredami.com/da/">
     <link rel="alternate" hreflang="x-default" href="https://gobag.gredami.com/">
 
     <meta name="theme-color" content="#f6f1e6">
@@ -61,6 +62,7 @@
     <meta property="og:locale:alternate" content="pt_PT">
     <meta property="og:locale:alternate" content="ru_RU">
     <meta property="og:locale:alternate" content="ja_JP">
+    <meta property="og:locale:alternate" content="da_DK">
     <meta property="og:image" content="https://gobag.gredami.com/screenshots/og.jpg">
     <meta property="og:image:secure_url" content="https://gobag.gredami.com/screenshots/og.jpg">
     <meta property="og:image:type" content="image/jpeg">
@@ -829,6 +831,9 @@
            broke across two lines in German. Breaks stay at the real spaces,
            which the split leaves as ordinary text nodes. */
         .hero h1 .rw { font-style: normal; white-space: nowrap; }
+
+        /* A number written with hyphens, 1-1-2 or 10-15, stays on one line. */
+        .nb { white-space: nowrap; }
 
         .hero h1 .rc {
             position: relative;
@@ -3090,6 +3095,7 @@
                 <a class="lang-option" href="/pt/" hreflang="pt" onclick="rememberLang('pt')">Português (Portugal)</a>
                 <a class="lang-option" href="/ru/" hreflang="ru" onclick="rememberLang('ru')">Русский</a>
                 <a class="lang-option" href="/ja/" hreflang="ja" onclick="rememberLang('ja')">日本語</a>
+                <a class="lang-option" href="/da/" hreflang="da" onclick="rememberLang('da')">Dansk</a>
             </div>
         </div>
 <!-- i18n:switcher:end -->
@@ -3485,7 +3491,7 @@
             <li><b data-i18n="about_f2_t">Kein Tracking</b><span data-i18n="about_f2">Keine Analyse, keine Werbung, kein Tracking. Deine Daten bleiben auf deinem Gerät und in deiner eigenen iCloud.</span></li>
             <li><b data-i18n="about_f3_t">Die ganze Familie</b><span data-i18n="about_f3">Die Apple-Familienfreigabe deckt bis zu 6 Personen mit einem Abo ab, synchron auf iPhone und iPad.</span></li>
             <li><b data-i18n="about_f4_t">Scannen statt tippen</b><span data-i18n="about_f4">Scanne ein Etikett, um Name und Ablaufdatum einzutragen, oder einen Barcode, um den Bestand zu ändern.</span></li>
-            <li><b data-i18n="about_f5_t">Neun Sprachen</b><span data-i18n="about_f5">Deutsch, Englisch, Französisch, Spanisch, Italienisch, Russisch, Japanisch und Portugiesisch (Portugal und Brasilien).</span></li>
+            <li><b data-i18n="about_f5_t">Zehn Sprachen</b><span data-i18n="about_f5">Deutsch, Englisch, Französisch, Spanisch, Italienisch, Russisch, Japanisch, Dänisch und Portugiesisch (Portugal und Brasilien).</span></li>
             <li><b data-i18n="about_f6_t">Kostenlose Ratgeber</b><span data-i18n-html="about_f6"><a href="/de/guides/">Checklisten zum Ausdrucken</a> für jeden Notfall und ein <a href="/de/supply-calculator/">Notvorrat-Rechner</a> für deinen Haushalt.</span></li>
         </ul>
     </div>
@@ -3706,6 +3712,9 @@ const BRAZIL_TIMEZONE = /^America\/(Araguaina|Bahia|Belem|Boa_Vista|Campo_Grande
 /* Japan's page quotes yen. */
 const JAPAN_TIMEZONE = /^(Asia\/Tokyo|Japan)$/;
 
+/* Denmark's page quotes kroner. */
+const DENMARK_TIMEZONE = /^Europe\/Copenhagen$/;
+
 function timeZone() {
   try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }
   catch (e) { return ''; }
@@ -3713,7 +3722,8 @@ function timeZone() {
 
 /* Is the price printed on this page the one the visitor will actually be
    charged? English quotes USD, so only the US; Brazil's page quotes reais, so
-   only Brazil; Japan's yen, so only Japan; the euro languages quote €, so
+   only Brazil; Japan's yen, so only Japan; Denmark's kroner, so only Denmark;
+   the euro languages quote €, so
    only the euro area. Russian quotes € too: a Russian speaker in the euro area
    is charged that figure, so it drops the hedge there; anywhere else (roubles,
    tenge…) the € figure is a reference and keeps it.
@@ -3728,6 +3738,7 @@ function priceIsExact(lang) {
   if (lang === 'en') return US_TIMEZONE.test(tz);
   if (lang === 'pt-BR') return BRAZIL_TIMEZONE.test(tz);
   if (lang === 'ja') return JAPAN_TIMEZONE.test(tz);
+  if (lang === 'da') return DENMARK_TIMEZONE.test(tz);
   return EURO_TIMEZONE.test(tz);
 }
 

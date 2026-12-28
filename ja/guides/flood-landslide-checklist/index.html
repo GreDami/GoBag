@@ -955,6 +955,9 @@
            which the split leaves as ordinary text nodes. */
         .hero h1 .rw { font-style: normal; white-space: nowrap; }
 
+        /* A number written with hyphens, 1-1-2 or 10-15, stays on one line. */
+        .nb { white-space: nowrap; }
+
         .hero h1 .rc {
             position: relative;
             display: inline-block;
@@ -3215,6 +3218,7 @@
                 <a class="lang-option" href="/pt/guides/" hreflang="pt" onclick="rememberLang('pt')">Português (Portugal)</a>
                 <a class="lang-option" href="/ru/guides/" hreflang="ru" onclick="rememberLang('ru')">Русский</a>
                 <a class="lang-option active" href="/ja/guides/flood-landslide-checklist/" hreflang="ja" onclick="rememberLang('ja')" aria-current="page">日本語</a>
+                <a class="lang-option" href="/da/guides/" hreflang="da" onclick="rememberLang('da')">Dansk</a>
             </div>
         </div>
 <!-- i18n:switcher:end -->
@@ -3640,6 +3644,9 @@ const BRAZIL_TIMEZONE = /^America\/(Araguaina|Bahia|Belem|Boa_Vista|Campo_Grande
 /* Japan's page quotes yen. */
 const JAPAN_TIMEZONE = /^(Asia\/Tokyo|Japan)$/;
 
+/* Denmark's page quotes kroner. */
+const DENMARK_TIMEZONE = /^Europe\/Copenhagen$/;
+
 function timeZone() {
   try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }
   catch (e) { return ''; }
@@ -3647,7 +3654,8 @@ function timeZone() {
 
 /* Is the price printed on this page the one the visitor will actually be
    charged? English quotes USD, so only the US; Brazil's page quotes reais, so
-   only Brazil; Japan's yen, so only Japan; the euro languages quote €, so
+   only Brazil; Japan's yen, so only Japan; Denmark's kroner, so only Denmark;
+   the euro languages quote €, so
    only the euro area. Russian quotes € too: a Russian speaker in the euro area
    is charged that figure, so it drops the hedge there; anywhere else (roubles,
    tenge…) the € figure is a reference and keeps it.
@@ -3662,6 +3670,7 @@ function priceIsExact(lang) {
   if (lang === 'en') return US_TIMEZONE.test(tz);
   if (lang === 'pt-BR') return BRAZIL_TIMEZONE.test(tz);
   if (lang === 'ja') return JAPAN_TIMEZONE.test(tz);
+  if (lang === 'da') return DENMARK_TIMEZONE.test(tz);
   return EURO_TIMEZONE.test(tz);
 }
 
