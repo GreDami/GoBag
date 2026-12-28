@@ -1,0 +1,22 @@
+{
+  // gobagplus.com on Cloudflare Workers: static files only, no Worker code.
+  // Workers Builds deploys every push to main (build command: none, the built
+  // pages are committed; deploy command: npx wrangler deploy).
+  "name": "gobag-site",
+  "compatibility_date": "2026-12-01",
+  // gobagplus.com is a Custom Domain attached to this Worker in the dashboard,
+  // not listed under "routes": a deploy would then own the whole set.
+  //
+  // The workers.dev copy is on while the site moves here from GitHub Pages;
+  // set it to false once gobagplus.com answers.
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    // The repository root is the site, as it was for GitHub Pages; what is not
+    // the site is listed in .assetsignore.
+    "directory": "./",
+    // Pages are <page>/index.html, linked and canonical with the slash.
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

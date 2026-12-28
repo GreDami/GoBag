@@ -1,0 +1,20 @@
+# Files in the repository root that wrangler leaves out of the deploy
+# (gitignore syntax). Cloudflare serves whatever is uploaded; GitHub Pages hid
+# _guides/ and _pages/ because Jekyll skips folders starting with "_".
+/_guides/
+/_pages/
+/i18n/
+/tools/
+/README.md
+/CNAME
+/.git
+/.gitignore
+/.github/
+/.assetsignore
+/.wrangler/
+/wrangler.jsonc
+/node_modules/
+/package.json
+/package-lock.json
+.DS_Store
+._*

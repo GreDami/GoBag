@@ -12,3 +12,4 @@
 # Node — there are no dependencies today, but `npm install` would create these
 node_modules/
 npm-debug.log*
+.wrangler/
