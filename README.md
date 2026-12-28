@@ -5,14 +5,14 @@ Static site for <https://gobag.gredami.com>, served from GitHub Pages.
 ## Pages and languages
 
 Home, pricing, FAQ, the supply calculator and the guides — an index and seventeen to
-nineteen articles — in thirteen languages, Brazil's Portuguese (`pt-br`) and Portugal's (`pt`) apart. Each language is its
+nineteen articles — in fourteen languages, Brazil's Portuguese (`pt-br`) and Portugal's (`pt`) apart. Each language is its
 own URL, with the copy already in the HTML — no runtime translation. That is
 what lets Google index and rank them all separately; before, they shared
 one URL and only English was ever indexed.
 
 ```
 /            /pricing/        /faq/          /guides/      /guides/<slug>/      en
-/fr/         /fr/pricing/     /fr/faq/       /fr/guides/   /fr/guides/<slug>/   … and de es it pt-br pt ru ja sv no da fi
+/fr/         /fr/pricing/     /fr/faq/       /fr/guides/   /fr/guides/<slug>/   … and de es it pt-br pt ru ja sv no da fi tr
 ```
 
 You edit, by hand, in English:
@@ -24,7 +24,7 @@ You edit, by hand, in English:
   style, the bar or a script exists once and reaches every page. The
   underscore keeps these sources off the published site.
 
-Everything else — `pricing/`, `faq/`, `guides/` and the twelve language directories — is
+Everything else — `pricing/`, `faq/`, `guides/` and the thirteen language directories — is
 generated and overwritten on every build. Never edit it.
 
 Links between pages are written in English form (`/pricing/`, `/#features`,
@@ -188,7 +188,8 @@ its words in `calc_*` strings; the script at its foot does the arithmetic with
 the rates the guides use (Ready.gov's gallon with hygiene, 2 L for drinking
 and cooking, 2,000 / 1,400 kcal). English leads with gallons, the others with
 the 2-litre minimum; the German page opens on BBK's ten days, the Finnish
-one counts Suomi.fi's 3 litres and opens on three days. Units that take
+one counts Suomi.fi's 3 litres and opens on three days, and the Turkish one
+counts AFAD's 2 litres (4 with hygiene) and opens on three days. Units that take
 a plural carry their forms in `calc_days_forms` (`день|дня|дней` in Russian,
 one form per plural category). The bar lights Guides on it, and its
 structured data is a `WebApplication` plus the `FAQPage` of its three
@@ -218,14 +219,15 @@ Titles and meta descriptions are `seo.<id>Title` / `seo.<id>Description` in
 `i18n/translations.json`, as for any page; `guide_<id>_title` and
 `guide_<id>_desc` are the card in the guides index and under every other
 guide. To add a guide, add `{ id, slug }` to `GUIDES` in
-`tools/build-i18n.mjs`, write `_guides/<lang>/<slug>.html` for all thirteen
+`tools/build-i18n.mjs`, write `_guides/<lang>/<slug>.html` for all fourteen
 languages, add those four strings to every language, and build. The slug is
 the same in every language, as `/fr/pricing/` is.
 
 A guide that only makes sense in some countries takes `only: ['pt-br']` or
 `not: ['pt-br']` in `GUIDES`: Brazil has floods and landslides
 (`flood-landslide-checklist`) where the others have the winter storm, Norway has both,
-and Japan has `earthquake-preparedness-checklist` besides. The build
+and Japan has `earthquake-preparedness-checklist` besides. Turkey has the
+earthquake one too, and `first: ['tr']` puts it at the head of the Turkish list. The build
 then leaves it out of the other languages' index, cards, `hreflang` and
 sitemap, and the language switcher on it leads to their guides index.
 
@@ -324,6 +326,26 @@ them yet.
   before %.
 - **The 72 tuntia advice** is due to be renewed in February 2027: check the
   figures in the guides and the calculator again then.
+
+## Turkish
+
+The Turkish guides are written for Turkey, the earthquake first, from Turkish
+sources (AFAD and its provinces, HASUDER, Hacettepe University, the weather and
+road authorities, DASK): the first 72 hours, 2 litres of water a day or 4 with
+hygiene, 7 days of medicine, a check every six months, one number (112). Where no
+Turkish figure was found (food in a fridge without power, first aid kit amounts)
+the guide says whose it is. No native reader has checked them yet.
+
+- **Words.** Go bag *afet çantası* (people also say *deprem çantası*), home
+  supplies *ev stoğu*, document vault *belge kasası*, emergency contacts *acil
+  durum kişileri*, the same as in the app. The reader is *siz*.
+- **Typing.** The percent sign comes first (%50), the noun stays singular after a
+  number (3 gün), prices are ₺1.499,99, times 14.30. An ending on a name takes ’
+  (AFAD’ın); GoBag+ takes none (GoBag+ uygulaması).
+- **İ and i, I and ı** are two letters. `lang="tr"` makes the capitals of
+  `text-transform` right for Turkish and wrong for English words (WİDGET): keep
+  those out of the labels set in capitals.
+- **Prices** are in lira, with the sign first (`₺` in `tools/prices.mjs`).
 
 ## Adding a page
 

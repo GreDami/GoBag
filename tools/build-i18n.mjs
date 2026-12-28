@@ -7,16 +7,16 @@
  *   _guides/_layout.html  the <main> every guide is set in, in English
  *   _guides/<lang>/*.html each guide, written whole in its own language
  *   pricing/ faq/ guides/ generated English pages
- *   fr|de|es|it|pt-br|pt|ru|ja|sv|no|da|fi/  generated, overwritten on every run, each with
+ *   fr|de|es|it|pt-br|pt|ru|ja|sv|no|da|fi|tr/  generated, overwritten on every run, each with
  *                         its own pricing/, faq/ and guides/
  *   sitemap.xml           regenerated with hreflang alternates
  *
  * Hand-edit index.html and _pages/*.html in English, and the matching strings
- * in i18n/translations.json for the other twelve, then re-run `npm run build`.
+ * in i18n/translations.json for the other thirteen, then re-run `npm run build`.
  * The guides are the exception: each language has its own file, see GUIDES.
  * Everything between the <!-- i18n:head --> and <!-- i18n:switcher --> markers
  * is machine-written — including in index.html itself, so English never drifts
- * out of sync with the other twelve.
+ * out of sync with the other thirteen.
  */
 import fs from 'fs';
 import path from 'path';
@@ -25,12 +25,12 @@ import { createHash } from 'crypto';
 
 const ORIGIN = 'https://gobag.gredami.com';
 const APP_STORE = 'https://apps.apple.com/app/id6760232332';
-const LANGS = ['en', 'fr', 'de', 'es', 'it', 'pt-br', 'pt', 'ru', 'ja', 'sv', 'no', 'da', 'fi'];
-const LANG_CODES = { en: 'EN', fr: 'FR', de: 'DE', es: 'ES', it: 'IT', 'pt-br': 'BR', pt: 'PT', ru: 'RU', ja: 'JA', sv: 'SV', no: 'NO', da: 'DA', fi: 'FI' };
+const LANGS = ['en', 'fr', 'de', 'es', 'it', 'pt-br', 'pt', 'ru', 'ja', 'sv', 'no', 'da', 'fi', 'tr'];
+const LANG_CODES = { en: 'EN', fr: 'FR', de: 'DE', es: 'ES', it: 'IT', 'pt-br': 'BR', pt: 'PT', ru: 'RU', ja: 'JA', sv: 'SV', no: 'NO', da: 'DA', fi: 'FI', tr: 'TR' };
 const LANG_LABELS = {
   en: 'English', fr: 'Français', de: 'Deutsch', es: 'Español',
   it: 'Italiano', 'pt-br': 'Português (Brasil)', pt: 'Português (Portugal)', ru: 'Русский',
-  ja: '日本語', sv: 'Svenska', no: 'Norsk', da: 'Dansk', fi: 'Suomi',
+  ja: '日本語', sv: 'Svenska', no: 'Norsk', da: 'Dansk', fi: 'Suomi', tr: 'Türkçe',
 };
 
 /* Portuguese is written twice, for Brazil and for Portugal, and they differ in
@@ -60,11 +60,12 @@ const LANG_OFFER = {
   no: 'Vis denne siden på norsk',
   da: 'Se siden på dansk',
   fi: 'Katso tämä sivu suomeksi',
+  tr: 'Bu sayfayı Türkçe görüntüle',
 };
 const LANG_DISMISS = {
   fr: 'Fermer', de: 'Schließen', es: 'Cerrar',
   it: 'Chiudi', 'pt-br': 'Fechar', pt: 'Fechar', ru: 'Закрыть',
-  ja: '閉じる', sv: 'Stäng', no: 'Lukk', da: 'Luk', fi: 'Sulje',
+  ja: '閉じる', sv: 'Stäng', no: 'Lukk', da: 'Luk', fi: 'Sulje', tr: 'Kapat',
 };
 
 const tr = JSON.parse(fs.readFileSync('i18n/translations.json', 'utf8'));
@@ -109,13 +110,13 @@ const jaCss = fs.readFileSync('i18n/ja.css', 'utf8').trimEnd();
    A guide that only makes sense in some places says so: `only` lists the
    languages it is written in, `not` the ones that go without. Brazil has
    floods and landslides where the others have snow, Norway has both, and
-   Japan has both, with typhoons, and earthquakes besides. Such a page names only
+   Japan has both, with typhoons, and earthquakes besides, as Turkey has. Such a page names only
    its own languages in hreflang and the sitemap, and the switcher leads the
    rest to their guides index. */
 const GUIDES = [
   { id: 'checklist', slug: 'go-bag-checklist' },
   { id: 'flood', slug: 'flood-landslide-checklist', only: ['pt-br', 'ja', 'no'] },
-  { id: 'quake', slug: 'earthquake-preparedness-checklist', only: ['ja'] },
+  { id: 'quake', slug: 'earthquake-preparedness-checklist', only: ['ja', 'tr'], first: ['tr'] },
   { id: 'kinds', slug: 'go-bag-vs-bug-out-bag' },
   { id: 'start', slug: 'prep-kit-for-beginners' },
   { id: 'storage', slug: 'emergency-water-and-food' },
@@ -153,7 +154,13 @@ const GUIDES_INDEX = PAGES.find((p) => p.id === 'guides');
 const has = (page, lang) => !page.guide
   || ((!page.guide.only || page.guide.only.includes(lang)) && !(page.guide.not || []).includes(lang));
 const langsOf = (page) => LANGS.filter((l) => has(page, l));
-const guidesIn = (lang) => PAGES.filter((p) => p.guide && has(p, lang));
+/* In GUIDES order; a guide that is `first` in a language opens its list: in
+   Turkey the earthquake is the reason most people start. */
+const guidesIn = (lang) => {
+  const all = PAGES.filter((p) => p.guide && has(p, lang));
+  const first = (p) => Boolean(p.guide.first?.includes(lang));
+  return [...all.filter(first), ...all.filter((p) => !first(p))];
+};
 
 const pathFor = (lang, page = HOME) => (lang === 'en' ? '/' : `/${lang}/`) + page.path;
 const urlFor = (lang, page = HOME) => ORIGIN + pathFor(lang, page);
@@ -608,13 +615,16 @@ ${alternates}
          face once it has matched an element to it, which is a layout pass too
          late: the headline paints in Inter and swaps. Preloading the one subset
          this page can actually use removes that swap. Only the two faces above
-         the fold are listed — preloading more would compete with the hero
+         the fold are listed (Turkish needs a second file of the headline's: its
+         ğ, ı, ş and İ are in latin-ext) — preloading more would compete with the hero
          image for the same early bandwidth. The crossorigin attribute is
          required even same-origin, or the fetch is made twice. No backticks in
          this comment: it lives inside a JS template literal. -->
 ${lang === 'ja' ? '' : `    <link rel="preload" as="font" type="font/woff2" crossorigin
           href="/fonts/alumni-sans-700-900-${lang === 'ru' ? 'cyrillic' : 'latin'}.woff2">
-`}    <link rel="preload" as="font" type="font/woff2" crossorigin
+`}${lang === 'tr' ? `    <link rel="preload" as="font" type="font/woff2" crossorigin
+          href="/fonts/alumni-sans-700-900-latin-ext.woff2">
+` : ''}    <link rel="preload" as="font" type="font/woff2" crossorigin
           href="/fonts/inter-300-900-${lang === 'ru' ? 'cyrillic' : 'latin'}.woff2">
 
     <!-- Safari on iOS turns this into a native App Store banner above the page,

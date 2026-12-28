@@ -50,6 +50,8 @@ const STORES = {
   no: { country: 'no', sign: 'kr', locale: 'nb-NO', year: ['GoBag+ Yearly', 'GoBag+ Årlig'], once: ['Lifetime', 'Livstid'] },
   da: { country: 'dk', sign: 'kr', locale: 'da-DK', year: ['GoBag+ Yearly', 'GoBag+ årligt'], once: ['Lifetime', 'Livstidsadgang'] },
   fi: { country: 'fi', sign: '€', year: ['GoBag+ Yearly', 'GoBag+ Vuositilaus'], once: ['Lifetime', 'Elinikäinen'] },
+  /* And for Turkish, whose lira stands before the figure: "₺1.499,99". */
+  tr: { country: 'tr', sign: '₺', year: ['GoBag+ Yearly', 'GoBag+ Yıllık'], once: ['Lifetime', 'Ömür Boyu'] },
 };
 
 /* How long Lifetime takes to pay for itself: [just over n years, under n years]. */
@@ -70,6 +72,7 @@ const PAYBACK = {
   no: [(n) => `Lønner seg etter drøyt ${n} år`, (n) => `Lønner seg på under ${n} år`],
   da: [(n) => `Tjent hjem på godt ${n} år`, (n) => `Tjent hjem på under ${n} år`],
   fi: [(n) => `Maksaa itsensä takaisin reilussa ${n} vuodessa`, (n) => `Maksaa itsensä takaisin alle ${n} vuodessa`],
+  tr: [(n) => `${n} yıldan biraz uzun sürede kendini amorti eder`, (n) => `${n} yıldan kısa sürede kendini amorti eder`],
 };
 
 const dry = process.argv.includes('--dry');
@@ -117,6 +120,11 @@ function priceOf(list, names, store) {
     if (!kronor) throw new Error(`${where}: "${name}" costs "${found[0]}", expected a price in kr`);
     return `${kronor[1].replace(/[. ]/g, '')}.${kronor[2]}`;
   }
+  if (store.sign === '₺') {
+    const lira = found[0].match(/^₺ ?(\d{1,3}(?:\.\d{3})*),(\d\d)$/);
+    if (!lira) throw new Error(`${where}: "${name}" costs "${found[0]}", expected a price in ₺`);
+    return `${lira[1].replace(/\./g, '')}.${lira[2]}`;
+  }
   const m = found[0].match(/^((?:R?\$)?) ?(\d+)[.,](\d\d) ?(€?)$/);
   if (!m || (m[1] || m[4]) !== store.sign) {
     throw new Error(`${where}: "${name}" costs "${found[0]}", expected a price in ${store.sign}`);
@@ -158,6 +166,12 @@ function setFigure(lang, key, figure) {
     if (!kr.test(old)) throw new Error(`${lang}.${key}: no price in "${old}"`);
     const text = Number(figure).toLocaleString(STORES[lang].locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/,00$/, '');
     set(lang, key, old.replace(kr, text));
+    return;
+  }
+  if (STORES[lang].sign === '₺') {
+    const lira = /₺\d[\d.]*,\d\d/;
+    if (!lira.test(old)) throw new Error(`${lang}.${key}: no price in "${old}"`);
+    set(lang, key, old.replace(lira, () => `₺${Number(figure).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`));
     return;
   }
   if (!/\d+[.,]\d\d/.test(old)) throw new Error(`${lang}.${key}: no price in "${old}"`);
