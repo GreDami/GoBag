@@ -332,7 +332,7 @@ function jaPhrases(text, before) {
    stays with the one before it, a figure with what it counts, and the names the pages
    use most stay whole. */
 const zhWords = new Intl.Segmenter('zh-Hant', { granularity: 'word' });
-const ZH_WHOLE = /緊急避難包|避難包|防災包|急救包|居家儲備量?|文件保險箱|緊急聯絡人|有效期限|有效日期|保存期限|集合地點|消防署|試算表|行事曆|手電筒|收音機|行動電源|嬰幼兒|寵物|颱風|停電|淹水|土石流|年繳方案|終身版|家人共享|信用卡|小工具|主畫面|計算機|重要證件|每[人天日]|報平安|防災準備|就能|開啟|先吃舊的|「[^「」]{1,9}」|GoBag\+ ?(?:Premium)?|App Store/gu;
+const ZH_WHOLE = /緊急避難包|避難包|防災包|急救包|居家儲備量?|文件保險箱|緊急聯絡人|有效期限|有效日期|保存期限|集合地點|消防署|試算表|行事曆|手電筒|收音機|行動電源|嬰幼兒|寵物|颱風|停電|淹水|土石流|年繳方案|終身版|家人共享|信用卡|小工具|主畫面|計算機|重要證件|每[人天日]|報平安|防災準備|就能|開啟|先吃舊的|有什麼不同|「[^「」]{1,9}」|GoBag\+ ?(?:Premium)?|App Store/gu;
 const ZH_ENDS = /[，。、：；？！」）》]$/u;
 const ZH_NEVER_FIRST = /^[，。、：；？！」）》⋯％%\s]/u;
 function zhPhrases(text, before) {
