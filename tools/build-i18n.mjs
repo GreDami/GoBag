@@ -7,16 +7,16 @@
  *   _guides/_layout.html  the <main> every guide is set in, in English
  *   _guides/<lang>/*.html each guide, written whole in its own language
  *   pricing/ faq/ guides/ generated English pages
- *   fr|de|es|it|pt-br|pt|ru|ja|sv|no|da|fi/  generated, overwritten on every run, each with
+ *   fr|de|es|it|pt-br|pt|ru|ja|sv|no|da|fi|nl/  generated, overwritten on every run, each with
  *                         its own pricing/, faq/ and guides/
  *   sitemap.xml           regenerated with hreflang alternates
  *
  * Hand-edit index.html and _pages/*.html in English, and the matching strings
- * in i18n/translations.json for the other twelve, then re-run `npm run build`.
+ * in i18n/translations.json for the other thirteen, then re-run `npm run build`.
  * The guides are the exception: each language has its own file, see GUIDES.
  * Everything between the <!-- i18n:head --> and <!-- i18n:switcher --> markers
  * is machine-written — including in index.html itself, so English never drifts
- * out of sync with the other twelve.
+ * out of sync with the other thirteen.
  */
 import fs from 'fs';
 import path from 'path';
@@ -540,7 +540,7 @@ function renderHead(lang, page) {
   }
   if (guideList) blocks.push(guideList);
 
-  /* Root only: a visitor whose browser asks for one of the other twelve is offered
+  /* Root only: a visitor whose browser asks for one of the other thirteen is offered
      that page. It used to call location.replace() and move them, which meant
      someone who chose an English result in Google could land on /fr/ instead —
      a bait-and-switch against the snippet they clicked, and a redirect Google

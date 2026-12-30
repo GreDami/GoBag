@@ -24,7 +24,7 @@ You edit, by hand, in English:
   style, the bar or a script exists once and reaches every page. The
   underscore keeps these sources off the published site.
 
-Everything else — `pricing/`, `faq/`, `guides/` and the twelve language directories — is
+Everything else — `pricing/`, `faq/`, `guides/` and the thirteen language directories — is
 generated and overwritten on every build. Never edit it.
 
 Links between pages are written in English form (`/pricing/`, `/#features`,
@@ -36,7 +36,7 @@ elsewhere; the key for the page being shown is lit and gets
 ## Changing copy
 
 1. Edit the English text in `index.html` or `_pages/*.html`.
-2. Edit the matching key in `i18n/translations.json` — for the other twelve, and
+2. Edit the matching key in `i18n/translations.json` — for the other thirteen, and
    for English too: the English block feeds the titles and the structured
    data, so the build fails if it says something different from the page.
    Elements are paired to keys by their `data-i18n` / `data-i18n-html`
