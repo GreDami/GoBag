@@ -3809,6 +3809,9 @@ const NORWAY_TIMEZONE = /^(Europe\/Oslo|Arctic\/Longyearbyen|Atlantic\/Jan_Mayen
 /* Denmark's page quotes kroner. */
 const DENMARK_TIMEZONE = /^Europe\/Copenhagen$/;
 
+/* The Chinese page quotes Taiwan's dollars. */
+const TAIWAN_TIMEZONE = /^Asia\/Taipei$/;
+
 function timeZone() {
   try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }
   catch (e) { return ''; }
@@ -3835,6 +3838,7 @@ function priceIsExact(lang) {
   if (lang === 'sv') return SWEDEN_TIMEZONE.test(tz);
   if (lang === 'nb') return NORWAY_TIMEZONE.test(tz);
   if (lang === 'da') return DENMARK_TIMEZONE.test(tz);
+  if (lang === 'zh-Hant') return TAIWAN_TIMEZONE.test(tz);
   return EURO_TIMEZONE.test(tz);
 }
 

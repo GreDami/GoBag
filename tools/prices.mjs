@@ -50,6 +50,8 @@ const STORES = {
   no: { country: 'no', sign: 'kr', locale: 'nb-NO', year: ['GoBag+ Yearly', 'GoBag+ Årlig'], once: ['Lifetime', 'Livstid'] },
   da: { country: 'dk', sign: 'kr', locale: 'da-DK', year: ['GoBag+ Yearly', 'GoBag+ årligt'], once: ['Lifetime', 'Livstidsadgang'] },
   fi: { country: 'fi', sign: '€', year: ['GoBag+ Yearly', 'GoBag+ Vuositilaus'], once: ['Lifetime', 'Elinikäinen'] },
+  /* Taiwan's store writes « $2,290.00 »; the site says NT$, for its readers in Hong Kong. */
+  'zh-hant': { country: 'tw', sign: 'NT$', year: ['GoBag+ Yearly', 'GoBag+ 年繳方案'], once: ['Lifetime', '終身版'] },
 };
 
 /* How long Lifetime takes to pay for itself: [just over n years, under n years]. */
@@ -70,6 +72,7 @@ const PAYBACK = {
   no: [(n) => `Lønner seg etter drøyt ${n} år`, (n) => `Lønner seg på under ${n} år`],
   da: [(n) => `Tjent hjem på godt ${n} år`, (n) => `Tjent hjem på under ${n} år`],
   fi: [(n) => `Maksaa itsensä takaisin reilussa ${n} vuodessa`, (n) => `Maksaa itsensä takaisin alle ${n} vuodessa`],
+  'zh-hant': [(n) => `${n}年多就能回本`, (n) => `不到${n}年就能回本`],
 };
 
 const dry = process.argv.includes('--dry');
@@ -112,6 +115,11 @@ function priceOf(list, names, store) {
     if (!yen) throw new Error(`${where}: "${name}" costs "${found[0]}", expected a price in ¥`);
     return yen[1].replace(/,/g, '');
   }
+  if (store.sign === 'NT$') {
+    const dollars = found[0].match(/^(?:NT)?\$ ?(\d{1,3}(?:,\d{3})*)(?:\.00)?$/);
+    if (!dollars) throw new Error(`${where}: "${name}" costs "${found[0]}", expected a price in NT$`);
+    return dollars[1].replace(/,/g, '');
+  }
   if (store.sign === 'kr') {
     const kronor = found[0].match(/^(\d{1,3}(?:[. ]?\d{3})*),(\d\d) kr\.?$/);
     if (!kronor) throw new Error(`${where}: "${name}" costs "${found[0]}", expected a price in kr`);
@@ -148,7 +156,7 @@ function set(lang, key, value) {
 /* Puts a new figure into a string, keeping the words and the sign around it. */
 function setFigure(lang, key, figure) {
   const old = strings[lang].strings[key];
-  if (STORES[lang].sign === '¥') {
+  if (['¥', 'NT$'].includes(STORES[lang].sign)) {
     if (!/\d[\d,]*/.test(old)) throw new Error(`${lang}.${key}: no price in "${old}"`);
     set(lang, key, old.replace(/\d[\d,]*/, Math.round(figure).toLocaleString('en-US')));
     return;

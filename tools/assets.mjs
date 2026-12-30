@@ -29,7 +29,7 @@ import crypto from 'crypto';
 
 const { chromium } = await import(process.env.PLAYWRIGHT ?? 'playwright');
 
-const LANGS = ['en', 'fr', 'de', 'es', 'it', 'pt-br', 'pt', 'ru', 'ja', 'sv', 'no', 'da', 'fi'];
+const LANGS = ['en', 'fr', 'de', 'es', 'it', 'pt-br', 'pt', 'ru', 'ja', 'sv', 'no', 'da', 'fi', 'zh-hant'];
 const prefix = (lang) => (lang === 'en' ? '' : `${lang}/`);
 /* Not every guide is written in every language (see `only` and `not` in
    build-i18n.mjs): a guide is drawn in the languages that have its file. */
@@ -66,7 +66,7 @@ function headOf(html) {
   return { h1: clean, label: label ? label[1].trim() : '' };
 }
 
-/* Japanese letters are square and come from the machine's own font; a line
+/* Japanese and Chinese letters are square and come from the machine's own font; a line
    breaks only at the <wbr>s the build puts between phrases. */
 const JA_OG = `h1 { font-family: 'Inter', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 78px; line-height: 1.28;
     letter-spacing: 0; word-break: keep-all; }
@@ -75,7 +75,7 @@ const JA_OG = `h1 { font-family: 'Inter', 'Hiragino Sans', 'Noto Sans JP', sans-
 function ogPage({ h1, label }, lang) {
   const text = h1.replace(/<[^>]+>/g, '');
   const size = text.length > 44 ? 74 : text.length > 30 ? 86 : 100;
-  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8">
+  return `<!doctype html><html lang="${lang === 'zh-hant' ? 'zh-Hant' : lang}"><head><meta charset="utf-8">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <style>
   * { margin: 0; box-sizing: border-box; }
@@ -96,7 +96,7 @@ function ogPage({ h1, label }, lang) {
     letter-spacing: -0.5px; text-wrap: balance; }
   h1 span { color: #79d9a0; }
   .foot { font-size: 24px; color: rgba(255,255,255,0.78); }
-  ${lang === 'ja' ? JA_OG : ''}
+  ${lang === 'ja' ? JA_OG : lang === 'zh-hant' ? JA_OG.replaceAll("'Hiragino Sans', 'Noto Sans JP'", "'PingFang TC', 'Noto Sans TC'") : ''}
 </style></head><body>
   <div class="photo"></div><div class="shade"></div>
   <div class="copy">
