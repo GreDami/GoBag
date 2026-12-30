@@ -5,14 +5,14 @@ Static site for <https://gobag.gredami.com>, served from GitHub Pages.
 ## Pages and languages
 
 Home, pricing, FAQ, the supply calculator and the guides — an index and seventeen to
-nineteen articles — in thirteen languages, Brazil's Portuguese (`pt-br`) and Portugal's (`pt`) apart. Each language is its
+nineteen articles — in fourteen languages, Brazil's Portuguese (`pt-br`) and Portugal's (`pt`) apart. Each language is its
 own URL, with the copy already in the HTML — no runtime translation. That is
 what lets Google index and rank them all separately; before, they shared
 one URL and only English was ever indexed.
 
 ```
 /            /pricing/        /faq/          /guides/      /guides/<slug>/      en
-/fr/         /fr/pricing/     /fr/faq/       /fr/guides/   /fr/guides/<slug>/   … and de es it pt-br pt ru ja sv no da fi
+/fr/         /fr/pricing/     /fr/faq/       /fr/guides/   /fr/guides/<slug>/   … and de es it pt-br pt ru ja sv no da fi zh-hant
 ```
 
 You edit, by hand, in English:
@@ -24,7 +24,7 @@ You edit, by hand, in English:
   style, the bar or a script exists once and reaches every page. The
   underscore keeps these sources off the published site.
 
-Everything else — `pricing/`, `faq/`, `guides/` and the twelve language directories — is
+Everything else — `pricing/`, `faq/`, `guides/` and the thirteen language directories — is
 generated and overwritten on every build. Never edit it.
 
 Links between pages are written in English form (`/pricing/`, `/#features`,
@@ -188,7 +188,8 @@ its words in `calc_*` strings; the script at its foot does the arithmetic with
 the rates the guides use (Ready.gov's gallon with hygiene, 2 L for drinking
 and cooking, 2,000 / 1,400 kcal). English leads with gallons, the others with
 the 2-litre minimum; the German page opens on BBK's ten days, the Finnish
-one counts Suomi.fi's 3 litres and opens on three days. Units that take
+one counts Suomi.fi's 3 litres and opens on three days, and the Chinese one
+counts the fire agency's 3 litres in 2-litre bottles and opens on a week. Units that take
 a plural carry their forms in `calc_days_forms` (`день|дня|дней` in Russian,
 one form per plural category). The bar lights Guides on it, and its
 structured data is a `WebApplication` plus the `FAQPage` of its three
@@ -218,14 +219,15 @@ Titles and meta descriptions are `seo.<id>Title` / `seo.<id>Description` in
 `i18n/translations.json`, as for any page; `guide_<id>_title` and
 `guide_<id>_desc` are the card in the guides index and under every other
 guide. To add a guide, add `{ id, slug }` to `GUIDES` in
-`tools/build-i18n.mjs`, write `_guides/<lang>/<slug>.html` for all thirteen
+`tools/build-i18n.mjs`, write `_guides/<lang>/<slug>.html` for all fourteen
 languages, add those four strings to every language, and build. The slug is
 the same in every language, as `/fr/pricing/` is.
 
 A guide that only makes sense in some countries takes `only: ['pt-br']` or
 `not: ['pt-br']` in `GUIDES`: Brazil has floods and landslides
 (`flood-landslide-checklist`) where the others have the winter storm, Norway has both,
-and Japan has `earthquake-preparedness-checklist` besides. The build
+and Japan has `earthquake-preparedness-checklist` besides; Taiwan has the flood
+and the earthquake ones and no winter storm. The build
 then leaves it out of the other languages' index, cards, `hreflang` and
 sitemap, and the language switcher on it leads to their guides index.
 
@@ -324,6 +326,27 @@ them yet.
   before %.
 - **The 72 tuntia advice** is due to be renewed in February 2027: check the
   figures in the guides and the calculator again then.
+
+## Traditional Chinese
+
+`/zh-hant/` is written for Taiwan and offered in Hong Kong too: `hreflang` is
+`zh-Hant`, and a browser that asks for Simplified characters is not offered it.
+The guides come from Taiwanese sources (the National Fire Agency, NCDR, the
+Central Weather Administration, the Water Resources Agency): 3 litres a day,
+three days at least, 119 and 110, the typhoon and the earthquake guides and no
+winter storm. No native reader has checked them yet.
+
+- **Words.** Go bag *緊急避難包* (short: *避難包*), home supplies *居家儲備*,
+  document vault *文件保險箱*, emergency contacts *緊急聯絡人*, the same as in
+  the app. The reader is *你*.
+- **Typing.** Full-width punctuation, quotes 「」, no space between Chinese and
+  Latin letters or digits, prices NT$790.
+- **Line breaks.** `zhPhrases` puts a `<wbr>` between the words of headings and
+  short texts, as for Japanese; `ZH_WHOLE` lists the words it must not cut, and
+  `i18n/zh-hant.css` holds the fonts and the rest.
+- **1991**, the message line, is named by its number only: its website did not
+  answer when the guides were written (December 2026).
+- Never quote the Defence Ministry's household guide: it speaks of war.
 
 ## Adding a page
 
