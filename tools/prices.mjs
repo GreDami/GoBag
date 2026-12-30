@@ -50,6 +50,8 @@ const STORES = {
   no: { country: 'no', sign: 'kr', locale: 'nb-NO', year: ['GoBag+ Yearly', 'GoBag+ Årlig'], once: ['Lifetime', 'Livstid'] },
   da: { country: 'dk', sign: 'kr', locale: 'da-DK', year: ['GoBag+ Yearly', 'GoBag+ årligt'], once: ['Lifetime', 'Livstidsadgang'] },
   fi: { country: 'fi', sign: '€', year: ['GoBag+ Yearly', 'GoBag+ Vuositilaus'], once: ['Lifetime', 'Elinikäinen'] },
+  /* Złote are written with their grosze: "99,99 zł". */
+  pl: { country: 'pl', sign: 'zł', year: ['GoBag+ Yearly', 'GoBag+ Subskrypcja roczna'], once: ['Lifetime', 'Dożywotni dostęp'] },
 };
 
 /* How long Lifetime takes to pay for itself: [just over n years, under n years]. */
@@ -70,6 +72,7 @@ const PAYBACK = {
   no: [(n) => `Lønner seg etter drøyt ${n} år`, (n) => `Lønner seg på under ${n} år`],
   da: [(n) => `Tjent hjem på godt ${n} år`, (n) => `Tjent hjem på under ${n} år`],
   fi: [(n) => `Maksaa itsensä takaisin reilussa ${n} vuodessa`, (n) => `Maksaa itsensä takaisin alle ${n} vuodessa`],
+  pl: [(n) => `Zwraca się po nieco ponad ${n} latach`, (n) => `Zwraca się w niecałe ${n} ${n < 5 ? 'lata' : 'lat'}`],
 };
 
 const dry = process.argv.includes('--dry');
@@ -116,6 +119,11 @@ function priceOf(list, names, store) {
     const kronor = found[0].match(/^(\d{1,3}(?:[. ]?\d{3})*),(\d\d) kr\.?$/);
     if (!kronor) throw new Error(`${where}: "${name}" costs "${found[0]}", expected a price in kr`);
     return `${kronor[1].replace(/[. ]/g, '')}.${kronor[2]}`;
+  }
+  if (store.sign === 'zł') {
+    const zlote = found[0].match(/^(\d{1,3}(?: ?\d{3})*),(\d\d) zł$/);
+    if (!zlote) throw new Error(`${where}: "${name}" costs "${found[0]}", expected a price in zł`);
+    return `${zlote[1].replace(/ /g, '')}.${zlote[2]}`;
   }
   const m = found[0].match(/^((?:R?\$)?) ?(\d+)[.,](\d\d) ?(€?)$/);
   if (!m || (m[1] || m[4]) !== store.sign) {

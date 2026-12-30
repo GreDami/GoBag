@@ -5,14 +5,14 @@ Static site for <https://gobagplus.com>, served from Cloudflare Workers: a push 
 ## Pages and languages
 
 Home, pricing, FAQ, the supply calculator and the guides — an index and seventeen to
-nineteen articles — in thirteen languages, Brazil's Portuguese (`pt-br`) and Portugal's (`pt`) apart. Each language is its
+nineteen articles — in fourteen languages, Brazil's Portuguese (`pt-br`) and Portugal's (`pt`) apart. Each language is its
 own URL, with the copy already in the HTML — no runtime translation. That is
 what lets Google index and rank them all separately; before, they shared
 one URL and only English was ever indexed.
 
 ```
 /            /pricing/        /faq/          /guides/      /guides/<slug>/      en
-/fr/         /fr/pricing/     /fr/faq/       /fr/guides/   /fr/guides/<slug>/   … and de es it pt-br pt ru ja sv no da fi
+/fr/         /fr/pricing/     /fr/faq/       /fr/guides/   /fr/guides/<slug>/   … and de es it pt-br pt ru ja sv no da fi pl
 ```
 
 You edit, by hand, in English:
@@ -188,7 +188,8 @@ its words in `calc_*` strings; the script at its foot does the arithmetic with
 the rates the guides use (Ready.gov's gallon with hygiene, 2 L for drinking
 and cooking, 2,000 / 1,400 kcal). English leads with gallons, the others with
 the 2-litre minimum; the German page opens on BBK's ten days, the Finnish
-one counts Suomi.fi's 3 litres and opens on three days. Units that take
+one counts Suomi.fi's 3 litres and opens on three days, the Polish one counts
+gov.pl's 3 litres and opens on three days. Units that take
 a plural carry their forms in `calc_days_forms` (`день|дня|дней` in Russian,
 one form per plural category). The bar lights Guides on it, and its
 structured data is a `WebApplication` plus the `FAQPage` of its three
@@ -218,7 +219,7 @@ Titles and meta descriptions are `seo.<id>Title` / `seo.<id>Description` in
 `i18n/translations.json`, as for any page; `guide_<id>_title` and
 `guide_<id>_desc` are the card in the guides index and under every other
 guide. To add a guide, add `{ id, slug }` to `GUIDES` in
-`tools/build-i18n.mjs`, write `_guides/<lang>/<slug>.html` for all thirteen
+`tools/build-i18n.mjs`, write `_guides/<lang>/<slug>.html` for all fourteen
 languages, add those four strings to every language, and build. The slug is
 the same in every language, as `/fr/pricing/` is.
 
@@ -324,6 +325,30 @@ them yet.
   before %.
 - **The 72 tuntia advice** is due to be renewed in February 2027: check the
   figures in the guides and the calculator again then.
+
+## Polish
+
+The Polish guides are written for Poland, from Polish sources: the government's
+« Poradnik bezpieczeństwa » on gov.pl, the Government Centre for Security (RCB),
+IMGW for the weather warnings, the city of Warsaw for household quantities, EFSA
+for food in a power cut. 3 litres of water a day at least, three days at least,
+112. No iodine tablets: they are not on the Polish lists. No native reader has
+checked them yet.
+
+- **Words.** Go bag *plecak ewakuacyjny*, home supplies *zapasy domowe*, document
+  vault *sejf na dokumenty*, emergency contacts *kontakty alarmowe*, rescue
+  services *służby ratownicze*, the same as in the app. The reader is *ty*.
+- **Typing.** Quotes are „…”, times 14:32, prices 24,99 zł. One-letter words
+  (a, i, o, u, w, z) and numbers with their unit are held to the next word by a
+  no-break space, so none is left alone at the end of a line.
+- **Siri** speaks no Polish, so no page promises it: `kfeat6_siri` is empty and the
+  row on the home page hides itself.
+- **Calculator.** Counts 3 to 5 litres a day and opens on three days
+  (`data-only="pl"`).
+- **Prices** are in złoty. `STORES` in `tools/prices.mjs` knows both the English
+  purchase names the Polish App Store shows today and the Polish ones.
+- **Screenshots.** Until there are Polish ones, the pages show the English set
+  (`screensOf`).
 
 ## Adding a page
 

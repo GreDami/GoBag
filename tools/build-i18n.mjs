@@ -25,12 +25,13 @@ import { createHash } from 'crypto';
 
 const ORIGIN = 'https://gobagplus.com';
 const APP_STORE = 'https://apps.apple.com/app/id6760232332';
-const LANGS = ['en', 'fr', 'de', 'es', 'it', 'pt-br', 'pt', 'ru', 'ja', 'sv', 'no', 'da', 'fi'];
-const LANG_CODES = { en: 'EN', fr: 'FR', de: 'DE', es: 'ES', it: 'IT', 'pt-br': 'BR', pt: 'PT', ru: 'RU', ja: 'JA', sv: 'SV', no: 'NO', da: 'DA', fi: 'FI' };
+const LANGS = ['en', 'fr', 'de', 'es', 'it', 'pt-br', 'pt', 'ru', 'ja', 'sv', 'no', 'da', 'fi', 'pl'];
+const LANG_CODES = { en: 'EN', fr: 'FR', de: 'DE', es: 'ES', it: 'IT', 'pt-br': 'BR', pt: 'PT', ru: 'RU', ja: 'JA', sv: 'SV', no: 'NO', da: 'DA', fi: 'FI', pl: 'PL' };
 const LANG_LABELS = {
   en: 'English', fr: 'Français', de: 'Deutsch', es: 'Español',
   it: 'Italiano', 'pt-br': 'Português (Brasil)', pt: 'Português (Portugal)', ru: 'Русский',
   ja: '日本語', sv: 'Svenska', no: 'Norsk', da: 'Dansk', fi: 'Suomi',
+  pl: 'Polski',
 };
 
 /* Portuguese is written twice, for Brazil and for Portugal, and they differ in
@@ -60,11 +61,12 @@ const LANG_OFFER = {
   no: 'Vis denne siden på norsk',
   da: 'Se siden på dansk',
   fi: 'Katso tämä sivu suomeksi',
+  pl: 'Zobacz tę stronę po polsku',
 };
 const LANG_DISMISS = {
   fr: 'Fermer', de: 'Schließen', es: 'Cerrar',
   it: 'Chiudi', 'pt-br': 'Fechar', pt: 'Fechar', ru: 'Закрыть',
-  ja: '閉じる', sv: 'Stäng', no: 'Lukk', da: 'Luk', fi: 'Sulje',
+  ja: '閉じる', sv: 'Stäng', no: 'Lukk', da: 'Luk', fi: 'Sulje', pl: 'Zamknij',
 };
 
 const tr = JSON.parse(fs.readFileSync('i18n/translations.json', 'utf8'));
@@ -1131,7 +1133,7 @@ ${entries}
 
 > GoBag+ is an iPhone and iPad app for emergency preparedness: it builds a go bag (bug-out bag, 72-hour kit) in nine categories, tracks a home reserve of water, food and medicine sized to the household, warns before items expire, keeps emergency contacts one tap away offline and stores document copies in a Face ID vault. Made by GreDami. Download: ${APP_STORE}
 
-The site also publishes free, sourced guides to emergency preparedness — checklists and how-tos based on official guidance (Ready.gov, the American Red Cross, Germany's BBK, Brazil's Defesa Civil, Japan's Cabinet Office, Sweden's MCF, Norway's DSB, Denmark's kriseinformation.dk, Finland's Suomi.fi and other national civil-protection agencies) — in thirteen languages, with Portuguese written separately for Portugal and for Brazil.
+The site also publishes free, sourced guides to emergency preparedness — checklists and how-tos based on official guidance (Ready.gov, the American Red Cross, Germany's BBK, Brazil's Defesa Civil, Japan's Cabinet Office, Sweden's MCF, Norway's DSB, Denmark's kriseinformation.dk, Finland's Suomi.fi, Poland's gov.pl and other national civil-protection agencies) — in fourteen languages, with Portuguese written separately for Portugal and for Brazil.
 
 ## App
 
