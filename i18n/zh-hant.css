@@ -1,0 +1,48 @@
+/* Chinese pages only, written after the @font-face rules by
+   tools/build-i18n.mjs. Alumni Sans has no Chinese letters, and a Chinese
+   web font weighs megabytes, so the letters come from the reader's device and
+   only Latin and digits stay in Inter. A Chinese letter is square: twice as
+   wide as Alumni's, so the headlines are smaller, with more air between lines. */
+:root:lang(zh-Hant) {
+    --zh: 'PingFang TC', 'PingFang HK', 'Noto Sans TC', 'Noto Sans CJK TC', 'Microsoft JhengHei', sans-serif;
+    --display: 'Inter', var(--zh);
+    --mono: 'Inter', var(--zh);
+}
+:lang(zh-Hant) body { font-family: 'Inter', var(--zh); line-break: strict; }
+/* Headings and short texts break only where the build put a <wbr>, between
+   phrases; JA_SHORT in tools/build-i18n.mjs names the same elements. */
+:lang(zh-Hant) :is(h1, h2, h3, summary, dt, label, .section-sub, .pricing-note, .pricing-trial, .calc-hint, .page-head-lead,
+    [data-i18n^="rev"][data-i18n$="_quote"], [data-i18n^="pp_same"], [data-i18n="hero_p"], [data-i18n="cta_p"], [data-i18n^="step"][data-i18n$="_p"]) { word-break: keep-all; overflow-wrap: anywhere; }
+/* Tables: the names of rows and columns stay whole, the prose in the cells may
+   break anywhere, but no column shrinks to one letter a line. */
+:lang(zh-Hant) :is(th, .compare td) { word-break: keep-all; overflow-wrap: break-word; }
+:lang(zh-Hant) .guide-table td { min-width: 6.6em; }
+@media (max-width: 480px) {
+    :lang(zh-Hant) .guide-table { font-size: 0.88rem; }
+    :lang(zh-Hant) .guide-table :is(th, td) { padding: 11px 9px; }
+    :lang(zh-Hant) .guide-table td { min-width: 5.6em; }
+}
+:lang(zh-Hant) :is(h1, h2, h3) { text-wrap: balance; letter-spacing: 0; text-spacing-trim: trim-start; }
+:lang(zh-Hant) .hero h1 { font-size: clamp(2.1rem, 10.6vw, 2.9rem); line-height: 1.25; letter-spacing: 0; }
+@media (min-width: 901px) { :lang(zh-Hant) .hero h1 { font-size: clamp(3rem, 5.4vw, 4.4rem); } }
+:lang(zh-Hant) .page-head h1 { font-size: clamp(1.85rem, 4vw, 3.1rem); line-height: 1.32; letter-spacing: 0; }
+:lang(zh-Hant) .section-title { font-size: clamp(1.55rem, 3vw, 2.15rem); line-height: 1.4; letter-spacing: 0; }
+:lang(zh-Hant) :is(.kf-main, .kf-family, .kf-ok) h3 { font-size: clamp(1.4rem, 2.5vw, 1.95rem); line-height: 1.4; letter-spacing: 0; max-width: none; }
+:lang(zh-Hant) .kf-big { font-family: 'Alumni Sans', var(--zh); }
+:lang(zh-Hant) .rv-quote .rv-title { font-size: clamp(1.4rem, 2.8vw, 2rem); line-height: 1.4; letter-spacing: 0; }
+:lang(zh-Hant) .rv-quote p { max-width: 36em; font-size: clamp(1.05rem, 1.9vw, 1.35rem); line-height: 1.8; letter-spacing: 0; }
+:lang(zh-Hant) .rv-note { font-style: normal; }
+:lang(zh-Hant) .cta-section h2 { font-size: clamp(1.6rem, 4vw, 2.5rem); line-height: 1.4; letter-spacing: 0; }
+:lang(zh-Hant) :is(.faq-group, .guide) h2 { font-size: clamp(1.4rem, 2.5vw, 1.8rem); line-height: 1.45; letter-spacing: 0; }
+:lang(zh-Hant) .guide h3 { line-height: 1.55; }
+:lang(zh-Hant) :is(.guide-card h2, .guide-card h3) { font-size: 1.06rem; line-height: 1.55; }
+/* Small labels are spaced-out capitals elsewhere; Chinese has neither. */
+:lang(zh-Hant) :is(.hero .hero-text p.hero-eyebrow, .page-head-label, .section-label, .pricing-badge,
+    .guide-rail-label, .guide-answer-label, .calc-legend) { letter-spacing: 0.06em; }
+:lang(zh-Hant) .calc-big { font-family: 'Alumni Sans', var(--zh); }
+:lang(zh-Hant) .calc-plural { margin-left: -0.25em; }
+:lang(zh-Hant) .rv-source { flex-wrap: wrap; white-space: nowrap; }
+@media (max-width: 480px) {
+    :lang(zh-Hant) .compare thead th:first-child { width: 36%; }
+    :lang(zh-Hant) .compare thead th:nth-child(2) { width: 22%; }
+}

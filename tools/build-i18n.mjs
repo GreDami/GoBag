@@ -41,9 +41,15 @@ const LANG_LABELS = {
    reader from any other Portuguese-speaking country is sent there.
 
    Norwegian lives in /no/, the address Norwegians expect, and its tag is nb,
-   for bokmål, which is what it is written in. */
-const TAGS = { 'pt-br': 'pt-BR', no: 'nb' };
+   for bokmål, which is what it is written in.
+
+   Chinese is written in Traditional characters, for Taiwan first, and is read
+   in Hong Kong and Macau too: its tag names the script, not a country. */
+const TAGS = { 'pt-br': 'pt-BR', no: 'nb', 'zh-hant': 'zh-Hant' };
 const tagOf = (lang) => TAGS[lang] ?? lang;
+/* Written without spaces, in square letters from the reader's own device: these have
+   their own styles in i18n/<lang>.css and their headlines cut into phrases. */
+const NO_SPACES = ['ja', 'zh-hant'];
 
 /* Chrome, not page copy — the same reason LANG_LABELS lives here rather than in
    translations.json. Shown on the root page only, in the visitor's own
@@ -74,10 +80,10 @@ const tr = JSON.parse(fs.readFileSync('i18n/translations.json', 'utf8'));
    the origin and none of them costs a round trip. Refresh with
    `node tools/fetch-fonts.mjs`, then rebuild. */
 const fontCss = fs.readFileSync('fonts/fonts.css', 'utf8').trimEnd();
-/* Japanese is set in the fonts the reader's device already has, in smaller
-   headlines with more air between the lines. The rules go into the Japanese
+/* Japanese and Chinese are set in the fonts the reader's device already has, in
+   smaller headlines with more air between the lines. The rules go into their own
    pages only. */
-const jaCss = fs.readFileSync('i18n/ja.css', 'utf8').trimEnd();
+const ownCss = Object.fromEntries(NO_SPACES.map((l) => [l, fs.readFileSync(`i18n/${l}.css`, 'utf8').trimEnd()]));
 /* ── pages ────────────────────────────────────────────────────────────────────
 
    The home page is index.html itself. Every other page is only its <main>,
@@ -125,7 +131,7 @@ const GUIDES = [
   { id: 'upkeep', slug: 'emergency-kit-maintenance' },
   { id: 'dates', slug: 'track-expiration-dates' },
   { id: 'power', slug: 'power-outage-checklist' },
-  { id: 'winter', slug: 'winter-storm-checklist', not: ['pt-br'] },
+  { id: 'winter', slug: 'winter-storm-checklist', not: ['pt-br', 'zh-hant'] },
   { id: 'car', slug: 'car-emergency-kit' },
   { id: 'pets', slug: 'pet-emergency-kit' },
   { id: 'kids', slug: 'go-bag-for-kids' },
@@ -322,15 +328,49 @@ function jaPhrases(text, before) {
   }
   return out;
 }
-/* i18n/ja.css names the same elements. */
+
+/* ── Chinese headlines ────────────────────────────────────────────────────────
+
+   The same for Chinese, which has no hiragana to tell where a phrase starts: a line
+   may break after punctuation and between words, but a word of one letter (的, 要, 包)
+   stays with the one before it, a figure with what it counts, and the names the pages
+   use most stay whole. */
+const zhWords = new Intl.Segmenter('zh-Hant', { granularity: 'word' });
+const ZH_WHOLE = /緊急避難包|避難包|防災包|急救包|居家儲備量?|文件保險箱|緊急聯絡人|有效期限|有效日期|保存期限|集合地點|消防署|試算表|行事曆|手電筒|收音機|行動電源|嬰幼兒|寵物|颱風|停電|淹水|土石流|年繳方案|終身版|家人共享|信用卡|小工具|主畫面|計算機|重要證件|每[人天日]|報平安|防災準備|就能|開啟|先吃舊的|有什麼不同|「[^「」]{1,9}」|GoBag\+ ?(?:Premium)?|App Store/gu;
+const ZH_ENDS = /[，。、：；？！」）》]$/u;
+const ZH_NEVER_FIRST = /^[，。、：；？！」）》⋯％%\s]/u;
+function zhPhrases(text, before) {
+  const words = [];
+  let at = 0;
+  const cut = (part) => { for (const { segment } of zhWords.segment(part)) words.push([segment, false]); };
+  for (const m of text.matchAll(ZH_WHOLE)) {
+    cut(text.slice(at, m.index));
+    words.push([m[0], true]);
+    at = m.index + m[0].length;
+  }
+  cut(text.slice(at));
+  let out = '';
+  for (const [word, whole] of words) {
+    const all = before + out;
+    const glued = !all || ZH_NEVER_FIRST.test(word) || /[「（《\s]$/u.test(all)
+      || (!ZH_ENDS.test(all) && ((!whole && [...word].length === 1 && !/[「（《]/u.test(word))
+        || (/[0-9]$/.test(all) && /^\p{Script=Han}/u.test(word))
+        || (/[A-Za-z0-9+]$/.test(all) && /^[A-Za-z0-9+]/.test(word))));
+    out += (glued ? '' : '<wbr>') + word;
+  }
+  return out;
+}
+const PHRASES = { ja: jaPhrases, 'zh-hant': zhPhrases };
+
+/* i18n/ja.css and i18n/zh-hant.css name the same elements. */
 const JA_SHORT = new RegExp('(<(h[1-3]|summary|t[hd]|dt|label)\\b[^>]*>|'
   + '<(p|div|li)\\b[^>]*(?:class="[^"]*\\b(?:section-sub|pricing-note|pricing-trial|calc-hint|page-head-lead)\\b[^"]*"|'
   + 'data-i18n="(?:hero_p|cta_p|step[a-z0-9_]+_p|rev\\d_quote|pp_same_[a-z]+)")[^>]*>)([\\s\\S]*?)(</(?:\\2|\\3)>)', 'g');
-const breakShortTexts = (html) => html.replace(JA_SHORT, (m, open, t1, t2, inner, close) => {
+const breakShortTexts = (html, lang) => html.replace(JA_SHORT, (m, open, t1, t2, inner, close) => {
   let before = '';
   const body = inner.replace(/<br\s*\/?>|<[^>]+>|[^<]+/g, (part) => {
     if (part.startsWith('<')) { if (/^<br/.test(part)) before = ''; return part; }
-    const out = jaPhrases(part, before.trimEnd());
+    const out = PHRASES[lang](part, before.trimEnd());
     before += part;
     return out;
   });
@@ -568,6 +608,9 @@ function renderHead(lang, page) {
       var asks = (navigator.language || '').toLowerCase();
       /* Browsers say nb, nn or no for Norwegian. */
       if (/^n[bno](-|$)/.test(asks)) asks = 'no';
+      /* Chinese is offered to those who read Traditional characters, however the
+         browser says so, and not to those who read Simplified ones. */
+      if (/^(zh|yue)(-|$)/.test(asks)) asks = /hans|-cn|-sg|^zh$/.test(asks) ? '' : 'zh-hant';
       var pick = read('gobag_lang') || (OFFER[asks] ? asks : asks.slice(0, 2));
       var text = OFFER[pick];
       if (!text) return;
@@ -621,7 +664,7 @@ ${alternates}
          image for the same early bandwidth. The crossorigin attribute is
          required even same-origin, or the fetch is made twice. No backticks in
          this comment: it lives inside a JS template literal. -->
-${lang === 'ja' ? '' : `    <link rel="preload" as="font" type="font/woff2" crossorigin
+${NO_SPACES.includes(lang) ? '' : `    <link rel="preload" as="font" type="font/woff2" crossorigin
           href="/fonts/alumni-sans-700-900-${lang === 'ru' ? 'cyrillic' : 'latin'}.woff2">
 `}${lang === 'tr' ? `    <link rel="preload" as="font" type="font/woff2" crossorigin
           href="/fonts/alumni-sans-700-900-latin-ext.woff2">
@@ -1053,8 +1096,8 @@ for (const page of PAGES) {
     html = html.replace(/<html lang="[^"]*">/, `<html lang="${tagOf(lang)}">`);
     html = replaceRegion(html, 'head', renderHead(lang, page));
     html = replaceRegion(html, 'switcher', renderSwitcher(lang, page));
-    html = replaceRegion(html, 'fonts', lang === 'ja' ? `${fontCss}\n${jaCss}` : fontCss, 'css');
-    if (lang === 'ja') html = breakShortTexts(html);
+    html = replaceRegion(html, 'fonts', ownCss[lang] ? `${fontCss}\n${ownCss[lang]}` : fontCss, 'css');
+    if (NO_SPACES.includes(lang)) html = breakShortTexts(html, lang);
     if (lang === 'da') html = holdNumbers(html);
     /* The calculator's script picks the plural; without it, fourteen takes the last form. */
     html = html.replace(/(<span class="calc-plural" data-forms="(?:[^"]*\|)?([^"|]+)"[^>]*>)days(?=<)/g, '$1$2');

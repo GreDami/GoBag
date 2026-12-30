@@ -15,7 +15,8 @@
      Sweden counts 3 to 5 litres a day per adult with simple hygiene, and a
      week at home; its page leads with 3 and names its own sources. Norway has
      its own water figure, DSB's 20 litres per person for a week. Denmark and
-     Finland count 3 litres a day and three days at home. -->
+     Finland count 3 litres a day and three days at home. Taiwan counts its 3
+     litres in bottles as Japan does, and names its own sources. -->
 
 <!-- PAGE HEAD -->
 <section class="page-head">
@@ -109,13 +110,13 @@
 
             <div class="calc-output" aria-live="polite">
                 <p class="calc-legend" data-i18n="calc_result">What to store</p>
-                <div class="calc-figure" data-not="ja no">
+                <div class="calc-figure" data-not="ja no zh-hant">
                     <p class="calc-figure-label" data-i18n="calc_water">Water</p>
                     <p class="calc-big"><output id="outWater">28</output> <span class="calc-unit" data-i18n="calc_unit_main">gal</span> <span class="calc-alt" id="outWaterAltWrap">≈ <output id="outWaterAlt">106</output> <span data-i18n="calc_unit_l">L</span></span></p>
                     <p class="calc-note"><span data-i18n="calc_water_note">Minimum for drinking and cooking, at 2 liters a day:</span> <output id="outWater2">56</output> <span data-i18n="calc_unit_l">L</span></p>
                     <p class="calc-note" id="outPetNote" hidden data-i18n="calc_pet_water">Includes water for your pets.</p>
                 </div>
-                <div class="calc-figure" data-only="ja">
+                <div class="calc-figure" data-only="ja zh-hant">
                     <p class="calc-figure-label" data-i18n="calc_water">Water</p>
                     <p class="calc-big"><output id="outWater">84</output> <span class="calc-unit" data-i18n="calc_unit_main">L</span></p>
                     <p class="calc-note"><span data-i18n="calc_water_note">In 2-liter bottles:</span> <output id="outWater2">42</output> <span data-i18n="calc_unit_l">bottles</span></p>
@@ -181,6 +182,11 @@
                 <li><a href="https://www.maff.go.jp/j/zyukyu/foodstock/" target="_blank" rel="noopener">農林水産省：家庭備蓄ポータル</a></li>
                 <li><a href="https://www.meti.go.jp/policy/mono_info_service/mono/jyutaku/toirebichiku.html" target="_blank" rel="noopener">経済産業省：トイレ備蓄 忘れていませんか</a></li>
             </ul>
+            <ul class="calc-sources" data-only="zh-hant">
+                <li><a href="https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/323/relfile/69442/197633/cc6d52a5-4fbc-405d-ba7f-c99171b23d3c.pdf" target="_blank" rel="noopener">內政部消防署：居家防災食物準備指引（PDF）</a></li>
+                <li><a href="https://www.ncdr.nat.gov.tw/UploadFile/PageItem/240391377a704669bd5d39be3b49bdc9.pdf" target="_blank" rel="noopener">國家災害防救科技中心：家庭地震應變計畫指引（PDF）</a></li>
+                <li><a href="https://www.nfa.gov.tw/cht/index.php?code=list&amp;flag=detail&amp;ids=1468&amp;article_id=18936" target="_blank" rel="noopener">內政部消防署：緊急避難包準備清單</a></li>
+            </ul>
             <ul class="calc-sources" data-only="sv">
                 <li><a href="https://www.mcf.se/sv/rad-till-privatpersoner/hemberedskap---preppa-for-en-vecka/vatten/tillgang-till-vatten-i-kris/" target="_blank" rel="noopener">Myndigheten för civilt försvar: Tillgång till vatten i kris</a></li>
                 <li><a href="https://www.mcf.se/sv/rad-till-privatpersoner/hemberedskap---preppa-for-en-vecka/grunder-i-hemberedskap/" target="_blank" rel="noopener">Myndigheten för civilt försvar: Grunder i hemberedskap</a></li>
@@ -245,6 +251,8 @@
   var lang = document.documentElement.lang || 'en';
   var en = lang === 'en';
   var ja = lang === 'ja';
+  /* Japan's government and Taiwan's fire agency count 3 L a day, shown in 2-litre bottles. */
+  var bottles = ja || lang === 'zh-Hant';
   var fi = lang === 'fi';
   var GAL = 3.785;
   /* Litres a day per person: the least, and with more for washing. */
@@ -291,12 +299,14 @@
       put('outWater', Math.ceil(people * days + petL / GAL));
       put('outWaterAlt', full);
       put('outWater2', drink);
-    } else if (ja) {
+    } else if (bottles) {
       var litres = Math.ceil(people * 3 * days + petL);
       put('outWater', litres);
       put('outWater2', Math.ceil(litres / 2));
-      put('outToilets', (adults + children) * 5 * days);
-      put('outGas', Math.ceil((adults + children) * 6 * days / 7));
+      if (ja) {
+        put('outToilets', (adults + children) * 5 * days);
+        put('outGas', Math.ceil((adults + children) * 6 * days / 7));
+      }
     } else {
       put('outWater', drink);
       put('outWater2', full);

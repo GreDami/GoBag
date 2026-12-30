@@ -337,6 +337,8 @@
   /* The yen has no cents, and Japanese sets its sign full width: "￥3,500" here
      beside "¥3,500" in the cards above. */
   if (currency === 'JPY') money.format = function (v) { return whole.format(v).replace('￥', '¥'); };
+  /* Taiwan pays in whole dollars too; NT$ tells them from Hong Kong's. */
+  if (currency === 'TWD') money.format = function (v) { return 'NT$' + new Intl.NumberFormat(lang, { maximumFractionDigits: 0 }).format(v); };
   var plural = new Intl.PluralRules(lang);
   var forms = box.getAttribute('data-forms').split('|');
   var ladder = document.getElementById('ppLadder');
@@ -345,7 +347,7 @@
   function people(n) {
     var cat = plural.select(n);
     var word = forms.length === 3 ? forms[cat === 'one' ? 0 : cat === 'few' ? 1 : 2] : forms[cat === 'one' ? 0 : forms.length - 1];
-    return n + (lang === 'ja' ? '' : ' ') + word;
+    return n + (lang === 'ja' || lang === 'zh-Hant' ? '' : ' ') + word;
   }
   function plan() { return box.querySelector('input[name="ppPlan"]:checked').value; }
   function each(p, n) { return p === 'year' ? price.year / 12 / n : price.once / n; }

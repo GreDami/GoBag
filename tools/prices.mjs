@@ -115,6 +115,11 @@ function priceOf(list, names, store) {
     if (!yen) throw new Error(`${where}: "${name}" costs "${found[0]}", expected a price in ¥`);
     return yen[1].replace(/,/g, '');
   }
+  if (store.sign === 'NT$') {
+    const dollars = found[0].match(/^(?:NT)?\$ ?(\d{1,3}(?:,\d{3})*)(?:\.00)?$/);
+    if (!dollars) throw new Error(`${where}: "${name}" costs "${found[0]}", expected a price in NT$`);
+    return dollars[1].replace(/,/g, '');
+  }
   if (store.sign === 'kr') {
     const kronor = found[0].match(/^(\d{1,3}(?:[. ]?\d{3})*),(\d\d) kr\.?$/);
     if (!kronor) throw new Error(`${where}: "${name}" costs "${found[0]}", expected a price in kr`);
@@ -156,7 +161,7 @@ function set(lang, key, value) {
 /* Puts a new figure into a string, keeping the words and the sign around it. */
 function setFigure(lang, key, figure) {
   const old = strings[lang].strings[key];
-  if (STORES[lang].sign === '¥') {
+  if (['¥', 'NT$'].includes(STORES[lang].sign)) {
     if (!/\d[\d,]*/.test(old)) throw new Error(`${lang}.${key}: no price in "${old}"`);
     set(lang, key, old.replace(/\d[\d,]*/, Math.round(figure).toLocaleString('en-US')));
     return;
