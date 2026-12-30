@@ -52,6 +52,13 @@ const STORES = {
   fi: { country: 'fi', sign: '€', year: ['GoBag+ Yearly', 'GoBag+ Vuositilaus'], once: ['Lifetime', 'Elinikäinen'] },
   /* Złote are written with their grosze: "99,99 zł". */
   pl: { country: 'pl', sign: 'zł', year: ['GoBag+ Yearly', 'GoBag+ Subskrypcja roczna'], once: ['Lifetime', 'Dożywotni dostęp'] },
+  /* And for Dutch. One page for the Netherlands and Belgium, with the Dutch store's prices,
+     which it writes with the sign first: "€ 24,99". */
+  nl: { country: 'nl', sign: '€', year: ['GoBag+ Yearly', 'GoBag+ per jaar'], once: ['Lifetime', 'GoBag+ voor altijd'] },
+  /* And for Turkish, whose lira stands before the figure: "₺1.499,99". */
+  tr: { country: 'tr', sign: '₺', year: ['GoBag+ Yearly', 'GoBag+ Yıllık'], once: ['Lifetime', 'Ömür Boyu'] },
+  /* Taiwan's store writes « $2,290.00 »; the site says NT$, for its readers in Hong Kong. */
+  'zh-hant': { country: 'tw', sign: 'NT$', year: ['GoBag+ Yearly', 'GoBag+ 年繳方案'], once: ['Lifetime', '終身版'] },
 };
 
 /* How long Lifetime takes to pay for itself: [just over n years, under n years]. */
@@ -73,6 +80,9 @@ const PAYBACK = {
   da: [(n) => `Tjent hjem på godt ${n} år`, (n) => `Tjent hjem på under ${n} år`],
   fi: [(n) => `Maksaa itsensä takaisin reilussa ${n} vuodessa`, (n) => `Maksaa itsensä takaisin alle ${n} vuodessa`],
   pl: [(n) => `Zwraca się po nieco ponad ${n} latach`, (n) => `Zwraca się w niecałe ${n} ${n < 5 ? 'lata' : 'lat'}`],
+  nl: [(n) => `Terugverdiend na ruim ${n} jaar`, (n) => `Terugverdiend binnen ${n} jaar`],
+  tr: [(n) => `${n} yıldan biraz uzun sürede kendini amorti eder`, (n) => `${n} yıldan kısa sürede kendini amorti eder`],
+  'zh-hant': [(n) => `${n}年多就能回本`, (n) => `不到${n}年就能回本`],
 };
 
 const dry = process.argv.includes('--dry');
@@ -125,12 +135,17 @@ function priceOf(list, names, store) {
     if (!kronor) throw new Error(`${where}: "${name}" costs "${found[0]}", expected a price in kr`);
     return `${kronor[1].replace(/[. ]/g, '')}.${kronor[2]}`;
   }
+  if (store.sign === '₺') {
+    const lira = found[0].match(/^₺ ?(\d{1,3}(?:\.\d{3})*),(\d\d)$/);
+    if (!lira) throw new Error(`${where}: "${name}" costs "${found[0]}", expected a price in ₺`);
+    return `${lira[1].replace(/\./g, '')}.${lira[2]}`;
+  }
   if (store.sign === 'zł') {
     const zlote = found[0].match(/^(\d{1,3}(?: ?\d{3})*),(\d\d) zł$/);
     if (!zlote) throw new Error(`${where}: "${name}" costs "${found[0]}", expected a price in zł`);
     return `${zlote[1].replace(/ /g, '')}.${zlote[2]}`;
   }
-  const m = found[0].match(/^((?:R?\$)?) ?(\d+)[.,](\d\d) ?(€?)$/);
+  const m = found[0].match(/^((?:R?\$|€)?) ?(\d+)[.,](\d\d) ?(€?)$/);
   if (!m || (m[1] || m[4]) !== store.sign) {
     throw new Error(`${where}: "${name}" costs "${found[0]}", expected a price in ${store.sign}`);
   }

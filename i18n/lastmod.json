@@ -1,11 +1,11 @@
 {
   "https://gobagplus.com/": {
-    "hash": "651fbfb1845e8dfa",
-    "date": "2026-12-28"
+    "hash": "f4d543637409e4db",
+    "date": "2026-12-30"
   },
   "https://gobagplus.com/da/": {
-    "hash": "ad0874a04877329c",
-    "date": "2026-12-28"
+    "hash": "c56e048ea3fcf492",
+    "date": "2026-12-30"
   },
   "https://gobagplus.com/da/faq/": {
     "hash": "7e247887bc36fd95",
@@ -92,8 +92,8 @@
     "date": "2026-12-28"
   },
   "https://gobagplus.com/de/": {
-    "hash": "7ab3c6ce0a2d90f7",
-    "date": "2026-12-28"
+    "hash": "675d929ef0b5dab7",
+    "date": "2026-12-30"
   },
   "https://gobagplus.com/de/faq/": {
     "hash": "4530c12c77972773",
@@ -180,8 +180,8 @@
     "date": "2026-12-27"
   },
   "https://gobagplus.com/es/": {
-    "hash": "e9b2a0f64eac8e62",
-    "date": "2026-12-28"
+    "hash": "9f5b97895dbc0de7",
+    "date": "2026-12-30"
   },
   "https://gobagplus.com/es/faq/": {
     "hash": "d3d2a8e9657dc438",
@@ -272,8 +272,8 @@
     "date": "2026-12-28"
   },
   "https://gobagplus.com/fi/": {
-    "hash": "ceaab6aa12c4de1a",
-    "date": "2026-12-28"
+    "hash": "13a39b405046d76f",
+    "date": "2026-12-30"
   },
   "https://gobagplus.com/fi/faq/": {
     "hash": "468ab6b77928fff2",
@@ -360,8 +360,8 @@
     "date": "2026-12-28"
   },
   "https://gobagplus.com/fr/": {
-    "hash": "a0077468843df299",
-    "date": "2026-12-28"
+    "hash": "f6812c20ca0b5369",
+    "date": "2026-12-30"
   },
   "https://gobagplus.com/fr/faq/": {
     "hash": "11781e6ce37b392f",
@@ -520,8 +520,8 @@
     "date": "2026-12-23"
   },
   "https://gobagplus.com/it/": {
-    "hash": "8e0d291468fea027",
-    "date": "2026-12-28"
+    "hash": "0873f0f7e6d9553a",
+    "date": "2026-12-30"
   },
   "https://gobagplus.com/it/faq/": {
     "hash": "fe005e53ecfca761",
@@ -608,8 +608,8 @@
     "date": "2026-12-27"
   },
   "https://gobagplus.com/ja/": {
-    "hash": "49f93436eaa9611b",
-    "date": "2026-12-28"
+    "hash": "8a15b463f4a8749a",
+    "date": "2026-12-30"
   },
   "https://gobagplus.com/ja/faq/": {
     "hash": "6c26ff4a29ae8613",
@@ -703,9 +703,97 @@
     "hash": "d7f936f979fc6aea",
     "date": "2026-12-27"
   },
+  "https://gobagplus.com/nl/": {
+    "hash": "52d7a6837969d8f0",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/nl/faq/": {
+    "hash": "ec40a2e7634db411",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/nl/guides/": {
+    "hash": "d4cd49c30e48896f",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/nl/guides/car-emergency-kit/": {
+    "hash": "c015d6b81025179d",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/nl/guides/emergency-documents/": {
+    "hash": "f5c22fea20348216",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/nl/guides/emergency-kit-maintenance/": {
+    "hash": "6647da687db29a02",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/nl/guides/emergency-water-and-food/": {
+    "hash": "b261ae59ccc8966b",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/nl/guides/family-emergency-plan/": {
+    "hash": "9a78aa1ae8c2e484",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/nl/guides/first-aid-kit-checklist/": {
+    "hash": "439fea98893cb4aa",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/nl/guides/go-bag-checklist/": {
+    "hash": "a403fd570c8ee976",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/nl/guides/go-bag-for-kids/": {
+    "hash": "bbf8c9ba0c64fcc0",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/nl/guides/go-bag-hacks/": {
+    "hash": "13ff84be1306a08a",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/nl/guides/go-bag-vs-bug-out-bag/": {
+    "hash": "9577686601812aaf",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/nl/guides/gobag-app-guide/": {
+    "hash": "e5fd0acc0f6f2f8e",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/nl/guides/pet-emergency-kit/": {
+    "hash": "3888817bcc153188",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/nl/guides/power-outage-checklist/": {
+    "hash": "b9455f19cad8c105",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/nl/guides/prep-kit-for-beginners/": {
+    "hash": "7acf506f8ece394e",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/nl/guides/tell-family-you-are-safe/": {
+    "hash": "f47590dc0e5f3729",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/nl/guides/track-expiration-dates/": {
+    "hash": "eae268f6f588aaba",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/nl/guides/winter-storm-checklist/": {
+    "hash": "72ffbf8669225f2c",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/nl/pricing/": {
+    "hash": "0fd1b2eabcf8edcf",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/nl/supply-calculator/": {
+    "hash": "922164534c3e45c4",
+    "date": "2026-12-30"
+  },
   "https://gobagplus.com/no/": {
-    "hash": "3f4d381617c10958",
-    "date": "2026-12-28"
+    "hash": "fd1e78f6cc6adb8b",
+    "date": "2026-12-30"
   },
   "https://gobagplus.com/no/faq/": {
     "hash": "a0485ffb23a16086",
@@ -795,13 +883,101 @@
     "hash": "9cfd7f33f3cf74e6",
     "date": "2026-12-28"
   },
+  "https://gobagplus.com/pl/": {
+    "hash": "7e0ef0df91c05f38",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/pl/faq/": {
+    "hash": "c2580c2e8f0e4c67",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/pl/guides/": {
+    "hash": "ff7a1a475a523036",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/pl/guides/car-emergency-kit/": {
+    "hash": "76befa0a9f9187df",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/pl/guides/emergency-documents/": {
+    "hash": "7e28ef8c7c34d608",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/pl/guides/emergency-kit-maintenance/": {
+    "hash": "2c66d4108194d3d2",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/pl/guides/emergency-water-and-food/": {
+    "hash": "9190535a9acae85f",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/pl/guides/family-emergency-plan/": {
+    "hash": "3f000cf7f0508ce3",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/pl/guides/first-aid-kit-checklist/": {
+    "hash": "81dd578a26ea1723",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/pl/guides/go-bag-checklist/": {
+    "hash": "560eb140eaa9521b",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/pl/guides/go-bag-for-kids/": {
+    "hash": "ec408c210d4f7f0c",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/pl/guides/go-bag-hacks/": {
+    "hash": "a50649703d192799",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/pl/guides/go-bag-vs-bug-out-bag/": {
+    "hash": "e7b66d3ecf4ddf88",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/pl/guides/gobag-app-guide/": {
+    "hash": "dbd8b46b2522f018",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/pl/guides/pet-emergency-kit/": {
+    "hash": "7a6a2902350e83e7",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/pl/guides/power-outage-checklist/": {
+    "hash": "ac5f6acb87086f1f",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/pl/guides/prep-kit-for-beginners/": {
+    "hash": "3d44c92bc7ba49c2",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/pl/guides/tell-family-you-are-safe/": {
+    "hash": "b85ff8bf7ff793b0",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/pl/guides/track-expiration-dates/": {
+    "hash": "798cc6707f932f40",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/pl/guides/winter-storm-checklist/": {
+    "hash": "7b07d93330161e1a",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/pl/pricing/": {
+    "hash": "4ece1a3cbb97b6ec",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/pl/supply-calculator/": {
+    "hash": "b40896239c94aa74",
+    "date": "2026-12-30"
+  },
   "https://gobagplus.com/pricing/": {
     "hash": "c3020b9ad6894df8",
     "date": "2026-12-27"
   },
   "https://gobagplus.com/pt-br/": {
-    "hash": "5981534ea9a1b213",
-    "date": "2026-12-28"
+    "hash": "b4076f20ac4066a9",
+    "date": "2026-12-30"
   },
   "https://gobagplus.com/pt-br/faq/": {
     "hash": "f76b4898ff6804c3",
@@ -888,8 +1064,8 @@
     "date": "2026-12-27"
   },
   "https://gobagplus.com/pt/": {
-    "hash": "ac181c862a79b018",
-    "date": "2026-12-28"
+    "hash": "e6570f5ea257b059",
+    "date": "2026-12-30"
   },
   "https://gobagplus.com/pt/faq/": {
     "hash": "f7c3e577acdf94b2",
@@ -976,8 +1152,8 @@
     "date": "2026-12-27"
   },
   "https://gobagplus.com/ru/": {
-    "hash": "97120a0dfa3f6fc3",
-    "date": "2026-12-28"
+    "hash": "9b68743557c4779d",
+    "date": "2026-12-30"
   },
   "https://gobagplus.com/ru/faq/": {
     "hash": "7c4337a85b1d8efd",
@@ -1068,8 +1244,8 @@
     "date": "2026-12-22"
   },
   "https://gobagplus.com/sv/": {
-    "hash": "53da5c7f7f83d677",
-    "date": "2026-12-28"
+    "hash": "2d0cbfb4380b63ce",
+    "date": "2026-12-30"
   },
   "https://gobagplus.com/sv/faq/": {
     "hash": "e9fa9bd76817dea0",
@@ -1154,5 +1330,189 @@
   "https://gobagplus.com/sv/supply-calculator/": {
     "hash": "9a27b23638fcc4af",
     "date": "2026-12-28"
+  },
+  "https://gobagplus.com/tr/": {
+    "hash": "3c0cd5e8217d6d7a",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/tr/faq/": {
+    "hash": "ee44c5e26abbe83f",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/tr/guides/": {
+    "hash": "12091f51c5d0dd5b",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/tr/guides/car-emergency-kit/": {
+    "hash": "c50b5690a046d644",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/tr/guides/earthquake-preparedness-checklist/": {
+    "hash": "88df70578c0f2211",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/tr/guides/emergency-documents/": {
+    "hash": "4fa38f5e57f246cf",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/tr/guides/emergency-kit-maintenance/": {
+    "hash": "2e203a035afa469f",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/tr/guides/emergency-water-and-food/": {
+    "hash": "00f4a80892b1f587",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/tr/guides/family-emergency-plan/": {
+    "hash": "fc5a0218d0282a21",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/tr/guides/first-aid-kit-checklist/": {
+    "hash": "1dcea10f90853f06",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/tr/guides/go-bag-checklist/": {
+    "hash": "d2c9c2b2fe7fc08d",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/tr/guides/go-bag-for-kids/": {
+    "hash": "59c65a727f62b2f7",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/tr/guides/go-bag-hacks/": {
+    "hash": "172a6425e6541a0e",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/tr/guides/go-bag-vs-bug-out-bag/": {
+    "hash": "ef627b6dbabd274d",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/tr/guides/gobag-app-guide/": {
+    "hash": "3d955f94724e7c4d",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/tr/guides/pet-emergency-kit/": {
+    "hash": "f07d1ed1c9e9299a",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/tr/guides/power-outage-checklist/": {
+    "hash": "93120eab18543510",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/tr/guides/prep-kit-for-beginners/": {
+    "hash": "789edcabea897897",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/tr/guides/tell-family-you-are-safe/": {
+    "hash": "8a060f9065cb30ca",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/tr/guides/track-expiration-dates/": {
+    "hash": "617ca73b1042d9fd",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/tr/guides/winter-storm-checklist/": {
+    "hash": "272b0e0d0a13c834",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/tr/pricing/": {
+    "hash": "84fd988f91030bed",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/tr/supply-calculator/": {
+    "hash": "6e94434554657545",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/zh-hant/": {
+    "hash": "4bab9a1fc3c8a10a",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/zh-hant/faq/": {
+    "hash": "a047cf62d8e53dd0",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/zh-hant/guides/": {
+    "hash": "d52cea4d3b25667d",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/zh-hant/guides/car-emergency-kit/": {
+    "hash": "afce047e0e8740c0",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/zh-hant/guides/earthquake-preparedness-checklist/": {
+    "hash": "3b00d0c39b8da18a",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/zh-hant/guides/emergency-documents/": {
+    "hash": "c2ec9b734b320cbf",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/zh-hant/guides/emergency-kit-maintenance/": {
+    "hash": "b04484d6009fe136",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/zh-hant/guides/emergency-water-and-food/": {
+    "hash": "90d33a806d9b131c",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/zh-hant/guides/family-emergency-plan/": {
+    "hash": "422a7a9cbabddd1c",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/zh-hant/guides/first-aid-kit-checklist/": {
+    "hash": "0a81f5e32fadb600",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/zh-hant/guides/flood-landslide-checklist/": {
+    "hash": "181e99d53a9e88aa",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/zh-hant/guides/go-bag-checklist/": {
+    "hash": "90aa99016b364b56",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/zh-hant/guides/go-bag-for-kids/": {
+    "hash": "47d5ee6a10c7d7d6",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/zh-hant/guides/go-bag-hacks/": {
+    "hash": "9f62a01b51499661",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/zh-hant/guides/go-bag-vs-bug-out-bag/": {
+    "hash": "bfc34e2a87350c9c",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/zh-hant/guides/gobag-app-guide/": {
+    "hash": "ed08d33ad6bef1ff",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/zh-hant/guides/pet-emergency-kit/": {
+    "hash": "46e565d848d885c2",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/zh-hant/guides/power-outage-checklist/": {
+    "hash": "0c3f3f324e9395f3",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/zh-hant/guides/prep-kit-for-beginners/": {
+    "hash": "5e8807cbf11ca467",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/zh-hant/guides/tell-family-you-are-safe/": {
+    "hash": "998fe233c4e04f5e",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/zh-hant/guides/track-expiration-dates/": {
+    "hash": "f638d5575778e95f",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/zh-hant/pricing/": {
+    "hash": "abf44971b986afd4",
+    "date": "2026-12-30"
+  },
+  "https://gobagplus.com/zh-hant/supply-calculator/": {
+    "hash": "0ff5bb9c05e19051",
+    "date": "2026-12-30"
   }
 }

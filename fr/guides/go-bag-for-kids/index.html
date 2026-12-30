@@ -25,6 +25,10 @@
     <link rel="alternate" hreflang="nb" href="https://gobagplus.com/no/guides/go-bag-for-kids/">
     <link rel="alternate" hreflang="da" href="https://gobagplus.com/da/guides/go-bag-for-kids/">
     <link rel="alternate" hreflang="fi" href="https://gobagplus.com/fi/guides/go-bag-for-kids/">
+    <link rel="alternate" hreflang="pl" href="https://gobagplus.com/pl/guides/go-bag-for-kids/">
+    <link rel="alternate" hreflang="nl" href="https://gobagplus.com/nl/guides/go-bag-for-kids/">
+    <link rel="alternate" hreflang="tr" href="https://gobagplus.com/tr/guides/go-bag-for-kids/">
+    <link rel="alternate" hreflang="zh-Hant" href="https://gobagplus.com/zh-hant/guides/go-bag-for-kids/">
     <link rel="alternate" hreflang="x-default" href="https://gobagplus.com/guides/go-bag-for-kids/">
 
     <meta name="theme-color" content="#f6f1e6">
@@ -36,7 +40,8 @@
          face once it has matched an element to it, which is a layout pass too
          late: the headline paints in Inter and swaps. Preloading the one subset
          this page can actually use removes that swap. Only the two faces above
-         the fold are listed — preloading more would compete with the hero
+         the fold are listed (Turkish needs a second file of the headline's: its
+         ğ, ı, ş and İ are in latin-ext) — preloading more would compete with the hero
          image for the same early bandwidth. The crossorigin attribute is
          required even same-origin, or the fetch is made twice. No backticks in
          this comment: it lives inside a JS template literal. -->
@@ -69,6 +74,10 @@
     <meta property="og:locale:alternate" content="nb_NO">
     <meta property="og:locale:alternate" content="da_DK">
     <meta property="og:locale:alternate" content="fi_FI">
+    <meta property="og:locale:alternate" content="pl_PL">
+    <meta property="og:locale:alternate" content="nl_NL">
+    <meta property="og:locale:alternate" content="tr_TR">
+    <meta property="og:locale:alternate" content="zh_TW">
     <meta property="og:image" content="https://gobagplus.com/img/og/fr/go-bag-for-kids.jpg">
     <meta property="og:image:secure_url" content="https://gobagplus.com/img/og/fr/go-bag-for-kids.jpg">
     <meta property="og:image:type" content="image/jpeg">
@@ -1797,6 +1806,8 @@
         .rv-quote p { max-width: 54ch; font-size: clamp(1.15rem, 2.3vw, 1.6rem); line-height: 1.5; color: var(--text); font-weight: 500; letter-spacing: -0.012em; text-wrap: pretty; }
         .rv-quote .rv-title { font-family: var(--display); font-weight: 900; font-size: clamp(2.1rem, 4vw, 3rem); line-height: 1; letter-spacing: -0.2px; margin-bottom: 16px; }
         .rv-title:empty, .rv-note:empty { display: none; }
+        /* Siri speaks no Polish, so that line is empty there. */
+        .kf-ok-siri:empty { display: none; }
         .rv-note { margin-top: 14px; font-size: 0.82rem; color: var(--muted); font-style: italic; }
         .rv-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 16px; margin-top: clamp(26px, 3.5vw, 38px); padding-top: 24px; border-top: 1px solid rgba(22,33,61,0.08); }
         .rv-avatar {
@@ -3201,6 +3212,10 @@
                 <a class="lang-option" href="/no/guides/go-bag-for-kids/" hreflang="nb" onclick="rememberLang('no')">Norsk</a>
                 <a class="lang-option" href="/da/guides/go-bag-for-kids/" hreflang="da" onclick="rememberLang('da')">Dansk</a>
                 <a class="lang-option" href="/fi/guides/go-bag-for-kids/" hreflang="fi" onclick="rememberLang('fi')">Suomi</a>
+                <a class="lang-option" href="/pl/guides/go-bag-for-kids/" hreflang="pl" onclick="rememberLang('pl')">Polski</a>
+                <a class="lang-option" href="/nl/guides/go-bag-for-kids/" hreflang="nl" onclick="rememberLang('nl')">Nederlands</a>
+                <a class="lang-option" href="/tr/guides/go-bag-for-kids/" hreflang="tr" onclick="rememberLang('tr')">Türkçe</a>
+                <a class="lang-option" href="/zh-hant/guides/go-bag-for-kids/" hreflang="zh-Hant" onclick="rememberLang('zh-hant')">繁體中文</a>
             </div>
         </div>
 <!-- i18n:switcher:end -->
@@ -3586,6 +3601,15 @@ const NORWAY_TIMEZONE = /^(Europe\/Oslo|Arctic\/Longyearbyen|Atlantic\/Jan_Mayen
 /* Denmark's page quotes kroner. */
 const DENMARK_TIMEZONE = /^Europe\/Copenhagen$/;
 
+/* Poland's page quotes zlotys. */
+const POLAND_TIMEZONE = /^Europe\/Warsaw$|^Poland$/;
+
+/* The Chinese page quotes Taiwan's dollars. */
+const TAIWAN_TIMEZONE = /^Asia\/Taipei$/;
+
+/* Turkey's page quotes lira. */
+const TURKEY_TIMEZONE = /^(Europe|Asia)\/Istanbul$|^Turkey$/;
+
 function timeZone() {
   try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }
   catch (e) { return ''; }
@@ -3594,7 +3618,7 @@ function timeZone() {
 /* Is the price printed on this page the one the visitor will actually be
    charged? English quotes USD, so only the US; Brazil's page quotes reais, so
    only Brazil; Japan's yen, so only Japan; Sweden's kronor, so only Sweden;
-   Norway's and Denmark's kroner, so only there;
+   Norway's and Denmark's kroner, so only there; Turkey's lira, so only Turkey;
    the euro languages quote €, so only the euro area. Russian quotes € too: a Russian speaker in the euro area
    is charged that figure, so it drops the hedge there; anywhere else (roubles,
    tenge…) the € figure is a reference and keeps it.
@@ -3612,6 +3636,9 @@ function priceIsExact(lang) {
   if (lang === 'sv') return SWEDEN_TIMEZONE.test(tz);
   if (lang === 'nb') return NORWAY_TIMEZONE.test(tz);
   if (lang === 'da') return DENMARK_TIMEZONE.test(tz);
+  if (lang === 'pl') return POLAND_TIMEZONE.test(tz);
+  if (lang === 'tr') return TURKEY_TIMEZONE.test(tz);
+  if (lang === 'zh-Hant') return TAIWAN_TIMEZONE.test(tz);
   return EURO_TIMEZONE.test(tz);
 }
 

@@ -2,7 +2,7 @@
 
 > GoBag+ is an iPhone and iPad app for emergency preparedness: it builds a go bag (bug-out bag, 72-hour kit) in nine categories, tracks a home reserve of water, food and medicine sized to the household, warns before items expire, keeps emergency contacts one tap away offline and stores document copies in a Face ID vault. Made by GreDami. Download: https://apps.apple.com/app/id6760232332
 
-The site also publishes free, sourced guides to emergency preparedness — checklists and how-tos based on official guidance (Ready.gov, the American Red Cross, Germany's BBK, Brazil's Defesa Civil, Japan's Cabinet Office, Sweden's MCF, Norway's DSB, Denmark's kriseinformation.dk, Finland's Suomi.fi and other national civil-protection agencies) — in thirteen languages, with Portuguese written separately for Portugal and for Brazil.
+The site also publishes free, sourced guides to emergency preparedness — checklists and how-tos based on official guidance (Ready.gov, the American Red Cross, Germany's BBK, Brazil's Defesa Civil, Japan's Cabinet Office, Sweden's MCF, Norway's DSB, Denmark's kriseinformation.dk, Finland's Suomi.fi, Poland's gov.pl, the Netherlands' Denk vooruit, Belgium's Crisiscentrum, Turkey's AFAD, Taiwan's National Fire Agency and other national civil-protection agencies) — in seventeen languages, with Portuguese written separately for Portugal and for Brazil.
 
 ## App
 
@@ -65,3 +65,7 @@ The site also publishes free, sourced guides to emergency preparedness — check
 - Norsk: https://gobagplus.com/no/ (guides: https://gobagplus.com/no/guides/)
 - Dansk: https://gobagplus.com/da/ (guides: https://gobagplus.com/da/guides/)
 - Suomi: https://gobagplus.com/fi/ (guides: https://gobagplus.com/fi/guides/)
+- Polski: https://gobagplus.com/pl/ (guides: https://gobagplus.com/pl/guides/)
+- Nederlands: https://gobagplus.com/nl/ (guides: https://gobagplus.com/nl/guides/)
+- Türkçe: https://gobagplus.com/tr/ (guides: https://gobagplus.com/tr/guides/)
+- 繁體中文: https://gobagplus.com/zh-hant/ (guides: https://gobagplus.com/zh-hant/guides/)

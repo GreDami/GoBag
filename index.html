@@ -10,14 +10,17 @@
     (function () {
       var p = location.pathname;
       if (p !== '/' && p !== '/index.html') return;
-      var OFFER = {"fr":"Voir cette page en français","de":"Diese Seite auf Deutsch ansehen","es":"Ver esta página en español","it":"Vedi questa pagina in italiano","pt-br":"Ver esta página em português","pt":"Ver esta página em português","ru":"Открыть эту страницу на русском","ja":"このページを日本語で見る","sv":"Visa sidan på svenska","no":"Vis denne siden på norsk","da":"Se siden på dansk","fi":"Katso tämä sivu suomeksi"};
-      var DISMISS = {"fr":"Fermer","de":"Schließen","es":"Cerrar","it":"Chiudi","pt-br":"Fechar","pt":"Fechar","ru":"Закрыть","ja":"閉じる","sv":"Stäng","no":"Lukk","da":"Luk","fi":"Sulje"};
+      var OFFER = {"fr":"Voir cette page en français","de":"Diese Seite auf Deutsch ansehen","es":"Ver esta página en español","it":"Vedi questa pagina in italiano","pt-br":"Ver esta página em português","pt":"Ver esta página em português","ru":"Открыть эту страницу на русском","ja":"このページを日本語で見る","sv":"Visa sidan på svenska","no":"Vis denne siden på norsk","da":"Se siden på dansk","fi":"Katso tämä sivu suomeksi","pl":"Zobacz tę stronę po polsku","nl":"Bekijk deze pagina in het Nederlands","tr":"Bu sayfayı Türkçe görüntüle","zh-hant":"以繁體中文瀏覽此頁"};
+      var DISMISS = {"fr":"Fermer","de":"Schließen","es":"Cerrar","it":"Chiudi","pt-br":"Fechar","pt":"Fechar","ru":"Закрыть","ja":"閉じる","sv":"Stäng","no":"Lukk","da":"Luk","fi":"Sulje","pl":"Zamknij","nl":"Sluiten","tr":"Kapat","zh-hant":"關閉"};
       var read = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
       var write = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
       if (read('gobag_lang_offer') === 'dismissed') return;
       var asks = (navigator.language || '').toLowerCase();
       /* Browsers say nb, nn or no for Norwegian. */
       if (/^n[bno](-|$)/.test(asks)) asks = 'no';
+      /* Chinese is offered to those who read Traditional characters, however the
+         browser says so, and not to those who read Simplified ones. */
+      if (/^(zh|yue)(-|$)/.test(asks)) asks = /hans|-cn|-sg|^zh$/.test(asks) ? '' : 'zh-hant';
       var pick = read('gobag_lang') || (OFFER[asks] ? asks : asks.slice(0, 2));
       var text = OFFER[pick];
       if (!text) return;
@@ -27,7 +30,7 @@
         box.className = 'lang-offer';
         var a = document.createElement('a');
         a.href = '/' + pick + '/';
-        a.setAttribute('hreflang', {"pt-br":"pt-BR","no":"nb"}[pick] || pick);
+        a.setAttribute('hreflang', {"pt-br":"pt-BR","no":"nb","zh-hant":"zh-Hant"}[pick] || pick);
         a.textContent = text;
         a.addEventListener('click', function () { write('gobag_lang', pick); });
         var x = document.createElement('button');
@@ -66,6 +69,10 @@
     <link rel="alternate" hreflang="nb" href="https://gobagplus.com/no/">
     <link rel="alternate" hreflang="da" href="https://gobagplus.com/da/">
     <link rel="alternate" hreflang="fi" href="https://gobagplus.com/fi/">
+    <link rel="alternate" hreflang="pl" href="https://gobagplus.com/pl/">
+    <link rel="alternate" hreflang="nl" href="https://gobagplus.com/nl/">
+    <link rel="alternate" hreflang="tr" href="https://gobagplus.com/tr/">
+    <link rel="alternate" hreflang="zh-Hant" href="https://gobagplus.com/zh-hant/">
     <link rel="alternate" hreflang="x-default" href="https://gobagplus.com/">
 
     <meta name="theme-color" content="#f6f1e6">
@@ -77,7 +84,8 @@
          face once it has matched an element to it, which is a layout pass too
          late: the headline paints in Inter and swaps. Preloading the one subset
          this page can actually use removes that swap. Only the two faces above
-         the fold are listed — preloading more would compete with the hero
+         the fold are listed (Turkish needs a second file of the headline's: its
+         ğ, ı, ş and İ are in latin-ext) — preloading more would compete with the hero
          image for the same early bandwidth. The crossorigin attribute is
          required even same-origin, or the fetch is made twice. No backticks in
          this comment: it lives inside a JS template literal. -->
@@ -110,6 +118,10 @@
     <meta property="og:locale:alternate" content="nb_NO">
     <meta property="og:locale:alternate" content="da_DK">
     <meta property="og:locale:alternate" content="fi_FI">
+    <meta property="og:locale:alternate" content="pl_PL">
+    <meta property="og:locale:alternate" content="nl_NL">
+    <meta property="og:locale:alternate" content="tr_TR">
+    <meta property="og:locale:alternate" content="zh_TW">
     <meta property="og:image" content="https://gobagplus.com/screenshots/og.jpg">
     <meta property="og:image:secure_url" content="https://gobagplus.com/screenshots/og.jpg">
     <meta property="og:image:type" content="image/jpeg">
@@ -3168,6 +3180,10 @@
                 <a class="lang-option" href="/no/" hreflang="nb" onclick="rememberLang('no')">Norsk</a>
                 <a class="lang-option" href="/da/" hreflang="da" onclick="rememberLang('da')">Dansk</a>
                 <a class="lang-option" href="/fi/" hreflang="fi" onclick="rememberLang('fi')">Suomi</a>
+                <a class="lang-option" href="/pl/" hreflang="pl" onclick="rememberLang('pl')">Polski</a>
+                <a class="lang-option" href="/nl/" hreflang="nl" onclick="rememberLang('nl')">Nederlands</a>
+                <a class="lang-option" href="/tr/" hreflang="tr" onclick="rememberLang('tr')">Türkçe</a>
+                <a class="lang-option" href="/zh-hant/" hreflang="zh-Hant" onclick="rememberLang('zh-hant')">繁體中文</a>
             </div>
         </div>
 <!-- i18n:switcher:end -->
@@ -3581,7 +3597,7 @@
             <li><b data-i18n="about_f2_t">No tracking</b><span data-i18n="about_f2">No analytics, no ads, no tracking. Your data stays on your device and in your own iCloud.</span></li>
             <li><b data-i18n="about_f3_t">The whole family</b><span data-i18n="about_f3">Apple Family Sharing covers up to 6 people on one subscription, in sync on iPhone and iPad.</span></li>
             <li><b data-i18n="about_f4_t">Scan instead of typing</b><span data-i18n="about_f4">Scan a label to fill in the name and expiry date, or a barcode to update the count.</span></li>
-            <li><b data-i18n="about_f5_t">Thirteen languages</b><span data-i18n="about_f5">English, French, German, Spanish, Italian, Russian, Japanese, Swedish, Norwegian, Danish, Finnish, and Portuguese for Portugal and for Brazil.</span></li>
+            <li><b data-i18n="about_f5_t">Seventeen languages</b><span data-i18n="about_f5">English, French, German, Spanish, Italian, Dutch, Polish, Russian, Turkish, Japanese, Traditional Chinese, Swedish, Norwegian, Danish, Finnish, and Portuguese for Portugal and for Brazil.</span></li>
             <li><b data-i18n="about_f6_t">Free guides</b><span data-i18n-html="about_f6">Printable <a href="/guides/">checklists</a> for every kind of emergency, and a <a href="/supply-calculator/">supply calculator</a> for your household.</span></li>
         </ul>
     </div>
@@ -3811,6 +3827,12 @@ const NORWAY_TIMEZONE = /^(Europe\/Oslo|Arctic\/Longyearbyen|Atlantic\/Jan_Mayen
 /* Denmark's page quotes kroner. */
 const DENMARK_TIMEZONE = /^Europe\/Copenhagen$/;
 
+/* Poland's page quotes zlotys. */
+const POLAND_TIMEZONE = /^Europe\/Warsaw$|^Poland$/;
+
+/* The Chinese page quotes Taiwan's dollars. */
+const TAIWAN_TIMEZONE = /^Asia\/Taipei$/;
+
 /* Turkey's page quotes lira. */
 const TURKEY_TIMEZONE = /^(Europe|Asia)\/Istanbul$|^Turkey$/;
 
@@ -3840,7 +3862,9 @@ function priceIsExact(lang) {
   if (lang === 'sv') return SWEDEN_TIMEZONE.test(tz);
   if (lang === 'nb') return NORWAY_TIMEZONE.test(tz);
   if (lang === 'da') return DENMARK_TIMEZONE.test(tz);
+  if (lang === 'pl') return POLAND_TIMEZONE.test(tz);
   if (lang === 'tr') return TURKEY_TIMEZONE.test(tz);
+  if (lang === 'zh-Hant') return TAIWAN_TIMEZONE.test(tz);
   return EURO_TIMEZONE.test(tz);
 }
 

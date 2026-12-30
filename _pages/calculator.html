@@ -213,7 +213,18 @@
                 <li><a href="https://www.gov.pl/web/poradnikbezpieczenstwa/przygotuj-swoje-otoczenie" target="_blank" rel="noopener">Gov.pl, „Poradnik bezpieczeństwa”: Przygotuj swoje otoczenie</a></li>
                 <li><a href="https://warszawa19115.pl/documents/20184/15526047/Broszura+Domowe+zapasy+na+sytuacje+kryzysowe.pdf/3b574109-3391-72a3-f93a-e6fd3dbf045b" target="_blank" rel="noopener">Miasto Warszawa: Domowe zapasy na sytuacje kryzysowe (PDF)</a></li>
             </ul>
-            <ul class="calc-sources" data-not="ja sv no da fi pl">
+            <ul class="calc-sources" data-only="nl">
+                <li><a href="https://www.denkvooruit.nl/bereid-je-voor/stel-je-noodpakket-samen" target="_blank" rel="noopener">Denk vooruit: Stel je noodpakket samen</a></li>
+                <li><a href="https://crisiscentrum.be/nl/wat-kan-jij-doen/maak-een-noodpakket/een-noodpakket-bij-je-thuis" target="_blank" rel="noopener">Crisiscentrum: Een noodpakket bij je thuis</a></li>
+                <li><a href="https://www.ready.gov/water" target="_blank" rel="noopener">Ready.gov: Water (Engels)</a></li>
+            </ul>
+            <ul class="calc-sources" data-only="tr">
+                <li><a href="https://dosyahastane.saglik.gov.tr/Eklenti/148965/0/aile-afet-ve-acil-durum-planipdf.pdf" target="_blank" rel="noopener">AFAD: Aile Afet ve Acil Durum Planı (PDF)</a></li>
+                <li><a href="https://canakkale.afad.gov.tr/afet-ve-acil-durum-cantasi" target="_blank" rel="noopener">AFAD Çanakkale: Afet ve Acil Durum Çantası</a></li>
+                <li><a href="https://www.afad.gov.tr/afete-hazir-aile" target="_blank" rel="noopener">AFAD: Afete Hazır Aile</a></li>
+                <li><a href="https://www.ready.gov/water" target="_blank" rel="noopener">Ready.gov: Water (İngilizce)</a></li>
+            </ul>
+            <ul class="calc-sources" data-not="ja sv no da fi pl nl tr zh-hant">
                 <li><a href="https://www.ready.gov/water" target="_blank" rel="noopener">Ready.gov: Water</a></li>
                 <li><a href="https://www.redcross.org/get-help/how-to-prepare-for-emergencies/survival-kit-supplies.html" target="_blank" rel="noopener">American Red Cross: Survival Kit Supplies</a></li>
                 <li><a href="https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/So-koennen-Sie-sich-vorbereiten/so-koennen-sie-sich-vorbereiten_node.html" target="_blank" rel="noopener">BBK: So können Sie sich vorbereiten</a></li>
@@ -242,9 +253,10 @@
    The Japanese page counts as its government does: 3 L a day per person for
    drinking and cooking, 5 portable toilets a day, 6 gas canisters a week.
    The Swedish one gives its authorities' 3 L, and their upper 5 L beside it.
-   The Norwegian page counts DSB's 20 L per person for a week, the Danish and the
-   Finnish one their authorities' 3 L; Finland also 2,300 kcal per adult.
-   The Polish one gives its government's 3 L, and with Warsaw's least for washing 5 L. */
+   The Norwegian page counts DSB's 20 L per person for a week, the Danish, the
+   Finnish and the Dutch one their authorities' 3 L; Finland also 2,300 kcal per adult.
+   The Polish one gives its government's 3 L, and with Warsaw's least for washing 5 L.
+   The Turkish one gives AFAD's 2 L, and beside it the 4 L it counts with washing. */
 (function () {
   var form = document.getElementById('calc');
   if (!form) return;
@@ -256,7 +268,7 @@
   var fi = lang === 'fi';
   var GAL = 3.785;
   /* Litres a day per person: the least, and with more for washing. */
-  var rate = { sv: [3, 5], nb: [20 / 7, GAL], da: [3, GAL], fi: [3, GAL], pl: [3, 5] }[lang] || [2, GAL];
+  var rate = { sv: [3, 5], nb: [20 / 7, GAL], da: [3, GAL], fi: [3, GAL], pl: [3, 5], nl: [3, GAL], tr: [2, 4] }[lang] || [2, GAL];
   var num = new Intl.NumberFormat(lang);
   var plural = new Intl.PluralRules(lang);
   var $ = function (id) { return document.getElementById(id); };
@@ -272,10 +284,12 @@
 
   /* Germany's BBK counts ten days, so the German page opens on ten. */
   if (lang === 'de') form.querySelector('input[name="days"][value="10"]').checked = true;
-  /* Japan's government advises a week, and so do Sweden's and Norway's authorities. */
-  if (ja || lang === 'sv' || lang === 'nb') form.querySelector('input[name="days"][value="7"]').checked = true;
-  /* Denmark's, Finland's and Poland's authorities advise three days. */
-  if (lang === 'da' || lang === 'fi' || lang === 'pl') form.querySelector('input[name="days"][value="3"]').checked = true;
+  /* Japan's government advises a week, and so do Sweden's and Norway's authorities;
+     Taiwan's say three days at least, and food for a week to ten days. */
+  if (bottles || lang === 'sv' || lang === 'nb') form.querySelector('input[name="days"][value="7"]').checked = true;
+  /* Denmark's, Finland's, Poland's, the Netherlands' and Belgium's authorities advise three
+     days, and Turkey's the first 72 hours. */
+  if (['da', 'fi', 'pl', 'nl', 'tr'].indexOf(lang) >= 0) form.querySelector('input[name="days"][value="3"]').checked = true;
   /* Only the English page shows gallons, with litres beside them. */
   if ($('outWaterAltWrap')) $('outWaterAltWrap').hidden = !en;
 
