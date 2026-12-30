@@ -168,6 +168,12 @@ function setFigure(lang, key, figure) {
     set(lang, key, old.replace(kr, text));
     return;
   }
+  if (STORES[lang].sign === '₺') {
+    const lira = /₺\d[\d.]*,\d\d/;
+    if (!lira.test(old)) throw new Error(`${lang}.${key}: no price in "${old}"`);
+    set(lang, key, old.replace(lira, () => `₺${Number(figure).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`));
+    return;
+  }
   if (!/\d+[.,]\d\d/.test(old)) throw new Error(`${lang}.${key}: no price in "${old}"`);
   set(lang, key, old.replace(/\d+[.,]\d\d/, lang === 'en' ? figure : figure.replace('.', ',')));
 }
