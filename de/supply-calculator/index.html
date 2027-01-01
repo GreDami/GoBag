@@ -414,29 +414,13 @@
             align-items: center;
             gap: 18px;
             padding: 13px 34px;
-            background: rgba(246,241,230,0.82);
-            backdrop-filter: blur(18px) saturate(1.25);
-            -webkit-backdrop-filter: blur(18px) saturate(1.25);
-            border-bottom: 1px solid rgba(22,33,61,0.07);
-            transition: padding .28s ease, background .28s ease, box-shadow .28s ease;
+            /* The bar has no face of its own, at the top of the page or
+               scrolled (user, 2027-01-01): the keys stand straight on the
+               page. Being clear, it must let taps through between the keys,
+               or it would be an invisible strip over the links below it. */
+            pointer-events: none;
         }
-        /* At the top of the page the bar is clear: the keys stand straight
-           on the hero (or the page head), and she and the film run up to
-           the top edge of the window. Scrolled, it takes its frosted face
-           back so the keys never float over the text below. */
-        nav:not(.scrolled) {
-            background: transparent;
-            border-bottom-color: transparent;
-            backdrop-filter: none;
-            -webkit-backdrop-filter: none;
-        }
-        nav.scrolled {
-            padding-top: 8px;
-            padding-bottom: 8px;
-            background: rgba(246,241,230,0.94);
-            box-shadow: 0 6px 22px rgba(22,33,61,0.10);
-        }
-
+        nav > * { pointer-events: auto; }
         /* ── the deck: a recessed tray the keys sit in ───────────────────── */
         .nav-keys {
             display: flex;
@@ -461,7 +445,7 @@
              1-2 inset  lit top edge, shaded bottom edge of the face
              3-4 hard   the side wall and its darker bottom lip
              5   soft   the contact shadow thrown on the deck            */
-        .nav-key, .nav-cta, .lang-trigger, .nav-burger, .nav-logo {
+        .nav-key, .nav-cta, .lang-trigger, .lang-option, .nav-burger, .nav-logo {
             position: relative;
             display: inline-flex;
             align-items: center;
@@ -490,7 +474,7 @@
                         box-shadow .17s cubic-bezier(.2,.7,.3,1);
         }
         /* specular bloom across the top of the face */
-        .nav-key::after, .nav-cta::after, .lang-trigger::after, .nav-burger::after, .nav-logo::after {
+        .nav-key::after, .nav-cta::after, .lang-trigger::after, .lang-option::after, .nav-burger::after, .nav-logo::after {
             content: '';
             position: absolute;
             inset: 1px 1px auto;
@@ -504,7 +488,7 @@
         .nav-key svg { width: 17px; height: 17px; flex-shrink: 0; opacity: 0.72; }
 
         /* bottoming out */
-        .nav-key:active, .nav-cta:active, .lang-trigger:active, .nav-burger:active, .nav-logo:active {
+        .nav-key:active, .nav-cta:active, .lang-trigger:active, .lang-option:active, .nav-burger:active, .nav-logo:active {
             transform: translateY(3px) translateZ(0);
             box-shadow:
                 inset 0 1px 0 rgba(255,255,255,0.7),
@@ -531,7 +515,7 @@
         .nav-logo span { color: var(--green-ink); }
 
         /* ── the key for the section you are currently in ────────────────── */
-        .nav-key.current {
+        .nav-key.current, .lang-option.active {
             color: #1c5c39;
             border-color: rgba(47,138,82,0.32);
             background: linear-gradient(180deg, var(--key-on-hi) 0%, var(--key-on) 100%);
@@ -579,24 +563,33 @@
                 0 2px 5px rgba(24,80,46,0.4);
         }
 
-        /* ── language switcher — same keycap, existing markup and JS ─────── */
+        /* ── language switcher ───────────────────────────────────────────────
+           Every language is a key, all seventeen in sight at once. On a
+           computer they sit on a panel under the globe; where the bar has a
+           burger they stand on the season's sky, which opens from the globe
+           the way the menu opens from the burger (see the 1080px query).
+           Filled column by column, so the alphabet reads downwards. */
         .lang-switcher { position: relative; flex-shrink: 0; }
-        .lang-trigger { font-family: var(--mono); font-size: 0.76rem; padding: 0 11px; }
-        .lang-trigger .arrow { font-size: 0.5rem; opacity: 0.55; transition: transform .2s ease; }
-        .lang-switcher.open .lang-trigger .arrow { transform: rotate(180deg); }
+        .lang-trigger { font-size: 0.82rem; padding: 0 12px; gap: 7px; }
+        .lang-trigger svg { width: 17px; height: 17px; flex-shrink: 0; opacity: 0.75; }
+        .lang-trigger .lang-x { display: none; }
         .lang-dropdown {
             position: absolute;
             top: calc(100% + 12px);
             right: 0;
-            min-width: 158px;
-            padding: 7px;
-            border-radius: 14px;
-            background: var(--card);
+            width: 540px;
+            max-height: calc(100vh - 96px);
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            padding: 16px 16px 20px;
+            border-radius: 18px;
+            background: var(--cream);
             border: 1px solid rgba(22,33,61,0.10);
             box-shadow: 0 18px 40px rgba(22,33,61,0.22), 0 2px 6px rgba(22,33,61,0.08);
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
+            display: grid;
+            grid-template: repeat(6, auto) / repeat(3, 1fr);
+            grid-auto-flow: column;
+            gap: 11px 9px;
             z-index: 220;
             opacity: 0;
             visibility: hidden;
@@ -605,25 +598,7 @@
             transition: opacity .2s ease, transform .2s cubic-bezier(.2,.7,.3,1), visibility .2s;
         }
         .lang-switcher.open .lang-dropdown { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
-        .lang-option {
-            background: none;
-            border: none;
-            display: flex;
-            align-items: center;
-            text-decoration: none;
-            color: var(--text);
-            font-family: inherit;
-            font-size: 0.86rem;
-            font-weight: 500;
-            min-height: 44px;              /* iOS HIG minimum touch target */
-            padding: 0 12px;
-            border-radius: 9px;
-            cursor: pointer;
-            text-align: left;
-            transition: background .15s, color .15s;
-        }
-        .lang-option:hover { background: rgba(22,33,61,0.06); }
-        .lang-option.active { color: #1c5c39; background: rgba(47,138,82,0.13); font-weight: 600; }
+        .lang-option { justify-content: center; padding: 0 8px; font-size: 0.84rem; text-align: center; }
 
         /* ── burger, also a key ──────────────────────────────────────────── */
         .nav-burger {
@@ -759,31 +734,86 @@
             nav .nav-keys { display: none; }          /* the deck moves into the drawer */
             .nav-burger { display: inline-flex; }
             .nav-end .nav-cta { display: none; }      /* lives in the drawer instead */
-            /* The bar stands clear on the open sky, however far down the
-               page the menu was opened, and while the sky draws back. */
-            body.nav-open nav,
-            body.nav-closing nav {
-                background: transparent;
-                border-bottom-color: transparent;
+            /* The languages on the sky: the panel becomes the whole window,
+               behind the logo and the keys of the bar. */
+            .lang-dropdown {
+                --menu-x: calc(100% - 100px);
+                --menu-y: 36px;
+                position: fixed;
+                inset: 0;
+                z-index: -1;
+                width: auto;
+                max-height: none;
+                padding: 88px 16px 24px;
+                padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+                border: 0;
+                border-radius: 0;
                 box-shadow: none;
-                -webkit-backdrop-filter: none;
-                backdrop-filter: none;
+                background-color: var(--storm);
+                grid-template: repeat(9, auto) / repeat(2, minmax(0, 190px));
+                gap: 12px;
+                /* safe: a window too short for the keys scrolls from the
+                   first one instead of cutting it off */
+                align-content: safe center;
+                justify-content: center;
+                opacity: 1;
+                transform: none;
+                clip-path: circle(0px at var(--menu-x) var(--menu-y));
+                transition: clip-path .34s cubic-bezier(.5,0,.75,.4), visibility 0s .34s;
             }
-            /* Only here: a computer never opens this menu, so it never
-               fetches its picture. */
-            .nav-drawer {
+            .lang-switcher.open .lang-dropdown {
+                transform: none;
+                clip-path: circle(142% at var(--menu-x) var(--menu-y));
+                transition: clip-path .56s cubic-bezier(.3,.1,.2,1), visibility 0s;
+            }
+            .season-fire .lang-dropdown { background-color: var(--smoke); }
+            .lang-option {
+                min-height: clamp(44px, calc((100vh - 220px) / 9), 54px);
+                font-size: 0.92rem;
+                opacity: 0;
+                transition: opacity .13s ease, transform .17s cubic-bezier(.2,.7,.3,1), box-shadow .17s cubic-bezier(.2,.7,.3,1);
+            }
+            /* An animation, not a transition: the key's own transform stays
+               free for its press. */
+            .lang-switcher.open .lang-option {
+                opacity: 1;
+                animation: lang-key-in .5s cubic-bezier(.3,1.55,.5,1) backwards;
+                animation-delay: calc(.1s + var(--i, 0) * .022s);
+            }
+            .lang-switcher.open .lang-globe { display: none; }
+            .lang-switcher.open .lang-x { display: block; }
+
+            /* Only here: a computer never opens these on the sky, so it never
+               fetches the picture. */
+            .nav-drawer, .lang-dropdown {
                 background-image: linear-gradient(180deg, rgba(15,21,25,.30), rgba(15,21,25,.12) 45%, rgba(15,21,25,.55)),
                                   url(/img/hero-film-poster-1280.webp);
                 background-size: cover;
                 background-position: 50% 50%, 66% 50%;
             }
-            .season-fire .nav-drawer {
+            .season-fire .nav-drawer, .season-fire .lang-dropdown {
                 background-image: linear-gradient(180deg, rgba(21,16,12,.45), rgba(21,16,12,.25) 45%, rgba(21,16,12,.5)),
                                   url(/img/menu-sky-fire.webp);
                 background-position: 50% 50%, 50% 100%;
             }
         }
+        @keyframes lang-key-in {
+            from { opacity: 0; transform: translateY(60px) scale(.9); }
+        }
+        /* the smallest iPhones: all nine rows fit without a scroll */
+        @media (max-width: 619px) and (max-height: 620px) {
+            .lang-dropdown { padding-top: 76px; padding-bottom: 14px; gap: 9px; }
+            .lang-option { min-height: 42px; }
+        }
+        /* a tablet, or a phone on its side */
+        @media (min-width: 620px) and (max-width: 1080px) {
+            .lang-dropdown { grid-template: repeat(6, auto) / repeat(3, minmax(0, 200px)); }
+        }
+        @media (max-width: 1080px) and (orientation: landscape) and (max-height: 520px) {
+            .lang-dropdown { padding-top: 76px; grid-template: repeat(5, auto) / repeat(4, minmax(0, 190px)); gap: 11px; }
+        }
         @media (max-width: 380px) {
+            .lang-option { font-size: 0.84rem; white-space: normal; line-height: 1.15; }
             .nav-logo { font-size: 0; padding: 0 9px; }   /* icon only; wordmark would wrap */
             .nav-logo img { margin-right: 0; }
         }
@@ -792,10 +822,11 @@
            is removed: the sky menu fades in, whole, with its keys in place. */
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
-            .nav-key, .nav-cta, .lang-trigger, .nav-logo, .nav-burger i, .lang-dropdown {
+            .nav-key, .nav-cta, .lang-trigger, .lang-option, .nav-logo, .nav-burger i, .lang-dropdown {
                 transition-duration: .001ms !important;
             }
-            .nav-key:active, .nav-cta:active, .lang-trigger:active, .nav-logo:active { transform: none; }
+            .nav-key:active, .nav-cta:active, .lang-trigger:active, .lang-option:active, .nav-logo:active { transform: none; }
+            .lang-switcher.open .lang-option { animation: none; }
             .nav-drawer, body.nav-open .nav-drawer { clip-path: none; }
             .nav-drawer { opacity: 0; transition: opacity .15s ease, visibility 0s .15s; }
             body.nav-open .nav-drawer { opacity: 1; transition: opacity .15s ease, visibility 0s; }
@@ -3030,27 +3061,28 @@
         <!-- i18n:switcher:start -->
         <div class="lang-switcher" id="langSwitcher">
             <button class="lang-trigger" onclick="toggleLangMenu(event)" aria-haspopup="true" aria-expanded="false" aria-label="Sprache">
+                <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.6 6 3.6 9s-.6 6-3.6 9c-3-3-3.6-6-3.6-9S9 6 12 3z"/></svg>
+                <svg class="lang-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
                 <span id="currentLangCode">DE</span>
-                <span class="arrow" aria-hidden="true">▼</span>
             </button>
             <div class="lang-dropdown">
-                <a class="lang-option" href="/supply-calculator/" hreflang="en" onclick="rememberLang('en')">English</a>
-                <a class="lang-option" href="/fr/supply-calculator/" hreflang="fr" onclick="rememberLang('fr')">Français</a>
-                <a class="lang-option active" href="/de/supply-calculator/" hreflang="de" onclick="rememberLang('de')" aria-current="page">Deutsch</a>
-                <a class="lang-option" href="/es/supply-calculator/" hreflang="es" onclick="rememberLang('es')">Español</a>
-                <a class="lang-option" href="/it/supply-calculator/" hreflang="it" onclick="rememberLang('it')">Italiano</a>
-                <a class="lang-option" href="/pt-br/supply-calculator/" hreflang="pt-BR" onclick="rememberLang('pt-br')">Português (Brasil)</a>
-                <a class="lang-option" href="/pt/supply-calculator/" hreflang="pt" onclick="rememberLang('pt')">Português (Portugal)</a>
-                <a class="lang-option" href="/ru/supply-calculator/" hreflang="ru" onclick="rememberLang('ru')">Русский</a>
-                <a class="lang-option" href="/ja/supply-calculator/" hreflang="ja" onclick="rememberLang('ja')">日本語</a>
-                <a class="lang-option" href="/sv/supply-calculator/" hreflang="sv" onclick="rememberLang('sv')">Svenska</a>
-                <a class="lang-option" href="/no/supply-calculator/" hreflang="nb" onclick="rememberLang('no')">Norsk</a>
-                <a class="lang-option" href="/da/supply-calculator/" hreflang="da" onclick="rememberLang('da')">Dansk</a>
-                <a class="lang-option" href="/fi/supply-calculator/" hreflang="fi" onclick="rememberLang('fi')">Suomi</a>
-                <a class="lang-option" href="/pl/supply-calculator/" hreflang="pl" onclick="rememberLang('pl')">Polski</a>
-                <a class="lang-option" href="/nl/supply-calculator/" hreflang="nl" onclick="rememberLang('nl')">Nederlands</a>
-                <a class="lang-option" href="/tr/supply-calculator/" hreflang="tr" onclick="rememberLang('tr')">Türkçe</a>
-                <a class="lang-option" href="/zh-hant/supply-calculator/" hreflang="zh-Hant" onclick="rememberLang('zh-hant')">繁體中文</a>
+                <a class="lang-option" href="/da/supply-calculator/" hreflang="da" lang="da" style="--i:0" onclick="rememberLang('da')">Dansk</a>
+                <a class="lang-option active" href="/de/supply-calculator/" hreflang="de" lang="de" style="--i:1" onclick="rememberLang('de')" aria-current="page">Deutsch</a>
+                <a class="lang-option" href="/supply-calculator/" hreflang="en" lang="en" style="--i:2" onclick="rememberLang('en')">English</a>
+                <a class="lang-option" href="/es/supply-calculator/" hreflang="es" lang="es" style="--i:3" onclick="rememberLang('es')">Español</a>
+                <a class="lang-option" href="/fr/supply-calculator/" hreflang="fr" lang="fr" style="--i:4" onclick="rememberLang('fr')">Français</a>
+                <a class="lang-option" href="/it/supply-calculator/" hreflang="it" lang="it" style="--i:5" onclick="rememberLang('it')">Italiano</a>
+                <a class="lang-option" href="/nl/supply-calculator/" hreflang="nl" lang="nl" style="--i:6" onclick="rememberLang('nl')">Nederlands</a>
+                <a class="lang-option" href="/no/supply-calculator/" hreflang="nb" lang="nb" style="--i:7" onclick="rememberLang('no')">Norsk</a>
+                <a class="lang-option" href="/pl/supply-calculator/" hreflang="pl" lang="pl" style="--i:8" onclick="rememberLang('pl')">Polski</a>
+                <a class="lang-option" href="/pt-br/supply-calculator/" hreflang="pt-BR" lang="pt-BR" style="--i:9" onclick="rememberLang('pt-br')">Português (Brasil)</a>
+                <a class="lang-option" href="/pt/supply-calculator/" hreflang="pt" lang="pt" style="--i:10" onclick="rememberLang('pt')">Português (Portugal)</a>
+                <a class="lang-option" href="/fi/supply-calculator/" hreflang="fi" lang="fi" style="--i:11" onclick="rememberLang('fi')">Suomi</a>
+                <a class="lang-option" href="/sv/supply-calculator/" hreflang="sv" lang="sv" style="--i:12" onclick="rememberLang('sv')">Svenska</a>
+                <a class="lang-option" href="/tr/supply-calculator/" hreflang="tr" lang="tr" style="--i:13" onclick="rememberLang('tr')">Türkçe</a>
+                <a class="lang-option" href="/ru/supply-calculator/" hreflang="ru" lang="ru" style="--i:14" onclick="rememberLang('ru')">Русский</a>
+                <a class="lang-option" href="/ja/supply-calculator/" hreflang="ja" lang="ja" style="--i:15" onclick="rememberLang('ja')">日本語</a>
+                <a class="lang-option" href="/zh-hant/supply-calculator/" hreflang="zh-Hant" lang="zh-Hant" style="--i:16" onclick="rememberLang('zh-hant')">繁體中文</a>
             </div>
         </div>
 <!-- i18n:switcher:end -->
@@ -3441,14 +3473,59 @@
 })();
 /* i18n:gacleanup:end */
 
+/* The page behind an open sky (the phone's menu, and its languages). The body
+   goes position:fixed, which iOS Safari needs, so its scroll offset is carried
+   across by hand, and put back at once: the page's own smooth scrolling would
+   run down from the top every time a sky closed.
+   iOS Safari also tints the strip around the clock with theme-color: cream
+   over the dark sky would cut it off at the top. */
+var pageLock = (function () {
+  var y = 0, theme = document.querySelector('meta[name="theme-color"]');
+  var tint = theme && theme.content;
+  return {
+    on: function () {
+      if (theme) theme.content = document.documentElement.classList.contains('season-fire') ? '#15100c' : '#0f1519';
+      y = window.scrollY || window.pageYOffset || 0;
+      document.body.style.top = (-y) + 'px';
+      document.body.classList.add('nav-locked');
+    },
+    off: function (restore) {
+      if (!document.body.classList.contains('nav-locked')) return;
+      document.body.classList.remove('nav-locked');
+      if (theme) theme.content = tint;
+      document.body.style.top = '';
+      if (restore !== false) window.scrollTo({ top: y, left: 0, behavior: 'instant' });
+    },
+    /* Grows the sky's circle from the key that opens it, where it stands now. */
+    aim: function (sky, key) {
+      var r = key.getBoundingClientRect();
+      sky.style.setProperty('--menu-x', (r.left + r.width / 2) + 'px');
+      sky.style.setProperty('--menu-y', (r.top + r.height / 2) + 'px');
+    }
+  };
+})();
+
+/* The width where the bar has a burger, and the languages open on the sky. */
+var skyWidth = window.matchMedia('(max-width: 1080px)');
+
 /* The open state lives in a class, but assistive tech reads aria-expanded —
    so the two have to move together, the way the burger already does it. */
 function setLangMenu(open) {
   var sw = document.getElementById('langSwitcher');
-  if (!sw) return;
-  sw.classList.toggle('open', open);
+  if (!sw || sw.classList.contains('open') === open) return;
   var trigger = sw.querySelector('.lang-trigger');
-  if (trigger) trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  var panel = sw.querySelector('.lang-dropdown');
+  if (open) {
+    /* One sky at a time: the menu's closes before this one opens. */
+    var burger = document.getElementById('navBurger');
+    if (burger && document.body.classList.contains('nav-open')) burger.click();
+    panel.scrollTop = 0;
+    if (skyWidth.matches) { pageLock.aim(panel, trigger); pageLock.on(); }
+  } else {
+    pageLock.off();
+  }
+  sw.classList.toggle('open', open);
+  trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
 }
 
 function toggleLangMenu(e) {
@@ -3457,7 +3534,12 @@ function toggleLangMenu(e) {
   setLangMenu(!!sw && !sw.classList.contains('open'));
 }
 
-document.addEventListener('click', function() { setLangMenu(false); });
+/* A click anywhere closes it, the bare sky included. On a computer the gap
+   between two keys of the panel does not: that is a near miss. */
+document.addEventListener('click', function (e) {
+  if (!skyWidth.matches && e.target.closest('.lang-dropdown') && !e.target.closest('a')) return;
+  setLangMenu(false);
+});
 
 /* Escape closes it and hands focus back, matching the drawer's behaviour. */
 document.addEventListener('keydown', function (e) {
@@ -3468,6 +3550,13 @@ document.addEventListener('keydown', function (e) {
   var trigger = sw.querySelector('.lang-trigger');
   if (trigger) trigger.focus();
 });
+
+/* Tabbing past the last language closes it too, or focus would walk a page
+   hidden under the sky. */
+document.addEventListener('focusin', function (e) {
+  if (!e.target.closest('#langSwitcher')) setLangMenu(false);
+});
+skyWidth.addEventListener('change', function () { setLangMenu(false); });
 
 /* Is the visitor in the US? Read from the browser's own time zone.
    This used to be an IP lookup against ipapi.co, which handed the visitor's
@@ -3952,7 +4041,7 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
 <script>
 // ═══════════════════════════════════════════════════════════════════════════
-// NAV — compact-on-scroll, current-key highlight, and the sky menu.
+// NAV — current-key highlight and the sky menu.
 // Self-contained: touches nothing outside the nav.
 // ═══════════════════════════════════════════════════════════════════════════
 (function () {
@@ -3960,12 +4049,10 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
   var keys = Array.prototype.slice.call(document.querySelectorAll('.nav-key[href^="#"]'));
   if (!nav) return;
 
-  // One rAF-throttled scroll read drives both the compact bar and the lit key.
+  // One rAF-throttled scroll read drives the lit key.
   var ticking = false;
   function paint() {
     ticking = false;
-    nav.classList.toggle('scrolled', window.scrollY > 12);
-
     /* A key is lit while its own section is the one on screen — not while it
        is merely the last one scrolled past. The old probe went on claiming
        Features for every section below it: the bar said Features for screens
@@ -4013,29 +4100,12 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
   function focusables() {
     return Array.prototype.slice.call(drawer.querySelectorAll('a[href], button:not([disabled])'));
   }
-  // Page scroll lock. The body goes position:fixed, so its scroll offset has
-  // to be carried across by hand or the page jumps to the top on open.
-  var savedY = 0, closing = 0;
-  /* iOS Safari tints the strip around the clock with theme-color: cream over
-     the dark sky would cut the menu off at the top. */
-  var theme = document.querySelector('meta[name="theme-color"]');
-  var pageTheme = theme && theme.content;
-  /* The circle opens from, and closes into, the burger where it stands now:
-     the bar is a few pixels shorter once the page is scrolled. */
-  function aim() {
-    var r = burger.getBoundingClientRect();
-    drawer.style.setProperty('--menu-x', (r.left + r.width / 2) + 'px');
-    drawer.style.setProperty('--menu-y', (r.top + r.height / 2) + 'px');
-  }
   function open() {
-    clearTimeout(closing);
-    document.body.classList.remove('nav-closing');
-    aim();
+    setLangMenu(false);   /* one sky at a time */
+    pageLock.aim(drawer, burger);
     drawer.scrollTop = 0;
-    if (theme) theme.content = document.documentElement.classList.contains('season-fire') ? '#15100c' : '#0f1519';
-    savedY = window.scrollY || window.pageYOffset || 0;
-    document.body.style.top = (-savedY) + 'px';
-    document.body.classList.add('nav-open', 'nav-locked');
+    pageLock.on();
+    document.body.classList.add('nav-open');
     burger.setAttribute('aria-expanded', 'true');
     stage.setAttribute('aria-hidden', 'false');
     /* aria-hidden takes the panel out of the accessibility tree but leaves its
@@ -4048,18 +4118,10 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
     if (f.length) f[0].focus();
   }
   function close(returnFocus, restoreScroll) {
-    var wasLocked = document.body.classList.contains('nav-locked');
-    document.body.classList.remove('nav-open', 'nav-locked');
-    if (theme) theme.content = pageTheme;
-    /* The bar's frosted face waits for the sky to finish drawing back, or
-       a cream strip lies across the dark circle while it shrinks. */
-    if (wasLocked) {
-      document.body.classList.add('nav-closing');
-      clearTimeout(closing);
-      closing = setTimeout(function () { document.body.classList.remove('nav-closing'); }, 340);
-    }
-    document.body.style.top = '';
-    if (wasLocked && restoreScroll !== false) window.scrollTo(0, savedY);
+    /* On a computer every resize comes through here, and the languages may be
+       the ones holding the page. */
+    if (document.body.classList.contains('nav-open')) pageLock.off(restoreScroll);
+    document.body.classList.remove('nav-open');
     burger.setAttribute('aria-expanded', 'false');
     stage.setAttribute('aria-hidden', 'true');
     /* Set before the focus call below: making the panel inert drops focus to

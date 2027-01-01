@@ -181,9 +181,9 @@
             align-items: center;
             justify-content: space-between;
             padding: 18px 40px;
-            background: rgba(246,241,230,0.85);
-            backdrop-filter: blur(16px);
-            border-bottom: 1px solid rgba(22,33,61,0.06);
+            /* No face of its own, as on the rest of the site: the two keys
+               stand on the page, and taps pass between them. */
+            pointer-events: none;
             gap: 16px;
 
             /* Keycap material, same tokens as the site nav. The perspective
@@ -195,20 +195,6 @@
             --key-side-dk: #bcae8d;   /* its darker bottom lip     */
             perspective: 900px;
         }
-        .nav-logo {
-            font-size: 1.1rem;
-            font-weight: 700;
-            letter-spacing: -0.2px;
-            color: var(--text);
-            text-decoration: none;
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            gap: 0;                    /* "GoBag" and "+" are separate flex items;
-                                          a gap here splits the wordmark */
-        }
-        .nav-logo img { width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0; margin-right: 10px; }
-        .nav-logo span { color: var(--green); }
         /* ── the home key ────────────────────────────────────────────────────
            The keycap from the site nav: a lit top face, a side wall built from
            hard offset shadows, and a contact shadow on the bar below it. Five
@@ -217,7 +203,8 @@
              rest    side 3px   the key sits proud of the bar
              hover   side 8px   it rises, the shadow spreads and softens
              active  side 0px   it bottoms out, the shadow tightens under it */
-        .nav-back {
+        .nav-back, .nav-logo {
+            pointer-events: auto;
             position: relative;
             display: inline-flex;
             align-items: center;
@@ -246,7 +233,7 @@
                         box-shadow .17s cubic-bezier(.2,.7,.3,1);
         }
         /* specular bloom across the top of the face */
-        .nav-back::after {
+        .nav-back::after, .nav-logo::after {
             content: '';
             position: absolute;
             inset: 1px 1px auto;
@@ -257,6 +244,16 @@
             opacity: 0.55;
             transition: opacity .17s ease;
         }
+        .nav-logo {
+            gap: 0;                    /* "GoBag" and "+" are separate flex items;
+                                          a gap here splits the wordmark */
+            padding: 0 14px;
+            font-size: 1.02rem;
+            font-weight: 700;
+            letter-spacing: -0.2px;
+        }
+        .nav-logo img { width: 28px; height: 28px; border-radius: 7px; flex-shrink: 0; margin-right: 9px; }
+        .nav-logo span { color: var(--green); }
         .nav-back svg { width: 17px; height: 17px; flex-shrink: 0; opacity: 0.72; transition: opacity .17s ease; }
 
         .nav-back:hover {

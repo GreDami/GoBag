@@ -34,6 +34,11 @@ const LANG_LABELS = {
   pl: 'Polski', nl: 'Nederlands', tr: 'Türkçe', 'zh-hant': '繁體中文',
 };
 
+/* The menu reads alphabetically by the name each language gives itself, then
+   the other scripts. LANGS keeps its own order, which other lists follow. */
+const SWITCHER_ORDER = ['da', 'de', 'en', 'es', 'fr', 'it', 'nl', 'no', 'pl', 'pt-br', 'pt', 'fi', 'sv', 'tr', 'ru', 'ja', 'zh-hant'];
+if ([...SWITCHER_ORDER].sort().join() !== [...LANGS].sort().join()) throw new Error('SWITCHER_ORDER and LANGS list different languages');
+
 /* Portuguese is written twice, for Brazil and for Portugal, and they differ in
    more than spelling: the emergency numbers, the guides and the currency. A
    language is its folder and its key everywhere here; its tag is what goes in
@@ -713,18 +718,19 @@ function renderSwitcher(lang, page) {
   /* Generated markup, so the label is translated here rather than through
      data-i18n-attr — the whole region is overwritten on every build. */
   const label = tr[lang].strings.nav_language;
-  const options = LANGS.map((l) => {
+  const options = SWITCHER_ORDER.map((l, i) => {
     const active = l === lang;
     const there = has(page, l) ? page : GUIDES_INDEX;
     return `                <a class="lang-option${active ? ' active' : ''}" href="${pathFor(l, there)}"`
-      + ` hreflang="${tagOf(l)}" onclick="rememberLang('${l}')"${active ? ' aria-current="page"' : ''}>`
+      + ` hreflang="${tagOf(l)}" lang="${tagOf(l)}" style="--i:${i}" onclick="rememberLang('${l}')"${active ? ' aria-current="page"' : ''}>`
       + `${LANG_LABELS[l]}</a>`;
   }).join('\n');
 
   return `        <div class="lang-switcher" id="langSwitcher">
             <button class="lang-trigger" onclick="toggleLangMenu(event)" aria-haspopup="true" aria-expanded="false" aria-label="${attr(label)}">
+                <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.6 6 3.6 9s-.6 6-3.6 9c-3-3-3.6-6-3.6-9S9 6 12 3z"/></svg>
+                <svg class="lang-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
                 <span id="currentLangCode">${LANG_CODES[lang]}</span>
-                <span class="arrow" aria-hidden="true">▼</span>
             </button>
             <div class="lang-dropdown">
 ${options}
