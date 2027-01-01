@@ -3,8 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Google Analytics is consent-gated: it only loads after the visitor
-         accepts in the cookie banner. See loadGA()/setConsent() near the end. -->
     <!-- i18n:head:start -->
     <title>Afete Hazırlık: Nereden Başlamalı? Altı Adım</title>
     <meta name="description" content="Afete hazırlığa yeni mi başlıyorsunuz? Altı adımda: tehlikeleri öğrenin, evi güvenli hâle getirin, aile planı yapın, çantayı ve ev stoğunu hazırlayın.">
@@ -2158,27 +2156,21 @@
            links into three or four rows that read as separate blocks. */
         .footer-links { display: flex; justify-content: center; gap: 4px 32px; flex-wrap: wrap; margin-bottom: 20px; }
         @media (max-width: 600px) { .footer-links { column-gap: 22px; } }
-        .footer-links a,
-        .footer-links button {
+        .footer-links a {
             /* A row of links is not a sentence, so the 24px floor in WCAG
-               2.5.8 applies to them: 23px tall on the text alone, and 17px for
-               a bare button. The padding is the whole fix. */
+               2.5.8 applies to them: 23px tall on the text alone. The padding is the whole fix. */
             display: inline-flex;
             align-items: center;
             min-height: 30px;
             color: var(--muted);
-            background: none;
-            border: 0;
             padding: 3px 2px;
-            font-family: inherit;
             text-decoration: none;
             font-size: 0.9rem;
             font-weight: 500;
             cursor: pointer;
             transition: color 0.2s;
         }
-        .footer-links a:hover,
-        .footer-links button:hover { color: var(--text); }
+        .footer-links a:hover { color: var(--text); }
         .footer-social { display: flex; justify-content: center; gap: 16px; margin-bottom: 20px; }
         .footer-social a { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(22,33,61,0.06); border: 1px solid rgba(22,33,61,0.10); color: var(--muted); transition: all 0.2s; text-decoration: none; }
         .footer-social a:hover { background: rgba(47,138,82,0.12); border-color: rgba(47,138,82,0.3); color: var(--text); }
@@ -2926,7 +2918,7 @@
         /* On paper a guide is its article: no bar, no band picture, no rail,
            no offers — and the checklist's boxes print as boxes to tick. */
         @media print {
-            nav, .nav-stage, .skip-link, .cookie-consent, .lang-offer,
+            nav, .nav-stage, .skip-link, .lang-offer,
             .page-head-art, .faq-rail, .guide-more, .divider, .cta-section, footer, .guide-print, .guide-pdf, .guide-actions, .guide-note-cta, .guide-shot, .guide-inline-app { display: none !important; }
             body { background: #fff; }
             .page-head { background: none; color: #000; padding: 0 0 12px; }
@@ -2958,13 +2950,8 @@
         }
 
         /* LANGUAGE OFFER — built by the script in <head>, root page only.
-           Anchored under the bar rather than above the cookie banner: that
-           banner is 82px tall on a desktop but 193px at 420px, and taller again
-           in German and Russian, so any offset from the bottom is a guess that
-           breaks in some language at some width. The top edge only has to clear
-           the bar, which is 83px at its tallest and shrinks from there.
-           Deliberately outside the i18n:cookiecss region below: that region is
-           copied verbatim into the privacy page, which never shows this. */
+           Anchored under the bar: the top edge only has to clear it, and it is
+           83px at its tallest and shrinks from there. */
         .lang-offer {
             position: fixed;
             left: 20px;
@@ -2999,88 +2986,6 @@
             .lang-offer { left: 12px; right: 12px; top: 84px; justify-content: space-between; }
         }
 
-        /* COOKIE CONSENT */
-/* i18n:cookiecss:start */
-        .cookie-consent {
-            position: fixed;
-            left: 20px;
-            right: 20px;
-            bottom: 20px;
-            z-index: 200;
-            max-width: 720px;
-            margin: 0 auto;
-            display: none;
-            align-items: center;
-            gap: 18px;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            padding: 18px 22px;
-            background: rgba(255,253,248,0.92);
-            -webkit-backdrop-filter: blur(16px);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(22,33,61,0.10);
-            border-radius: 18px;
-            box-shadow: 0 20px 50px rgba(22,33,61,0.20), 0 0 0 1px rgba(22,33,61,0.03);
-        }
-        .cookie-consent.show { display: flex; }
-        .cookie-consent p {
-            margin: 0;
-            font-size: 0.9rem;
-            color: var(--muted);
-            line-height: 1.5;
-            flex: 1 1 260px;
-        }
-        .cookie-consent p .cookie-link { margin-left: 2px; }
-        .cookie-actions {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-shrink: 0;
-        }
-        .cookie-link {
-            font-size: inherit;
-            font-weight: 600;
-            color: var(--blue);
-            text-decoration: underline;
-            text-underline-offset: 2px;
-        }
-        .cookie-link:hover { text-decoration: underline; }
-        .cookie-btn {
-            font-family: inherit;
-            font-size: 0.88rem;
-            font-weight: 700;
-            /* 34px tall on padding alone, under the 44px iOS HIG minimum. */
-            min-height: 44px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 9px 18px;
-            border-radius: 10px;
-            border: none;
-            cursor: pointer;
-            transition: transform 0.15s, opacity 0.15s;
-        }
-        .cookie-btn:hover { transform: translateY(-1px); }
-        .cookie-btn.decline {
-            background: transparent;
-            border: 1px solid rgba(22,33,61,0.18);
-            color: var(--text);
-        }
-        /* White on --green measures 4.30:1 — under AA for a 14px label. The
-           ink green carries it at 6.06:1 and is the same hue. */
-        .cookie-btn.accept { background: var(--green-ink); color: #fff; }
-        @media (max-width: 560px) {
-            .cookie-consent {
-                left: 12px; right: 12px; bottom: 12px;
-                padding: 13px 15px;
-                gap: 11px;
-            }
-            .cookie-consent p { line-height: 1.45; }
-            /* Two buttons, one row, in every language: nothing else is left in
-               here to be stranded on a line of its own. */
-            .cookie-actions { width: 100%; justify-content: flex-end; }
-        }
-/* i18n:cookiecss:end */
     </style>
     <!-- Marks the document as scripted before anything paints. Everything a
          script is going to reveal — the .reveal blocks, the steps carousel —
@@ -3138,28 +3043,6 @@
 <!-- First thing in the tab order: lets a keyboard or screen-reader visitor jump
      the nav instead of walking six links and a language menu on every page. -->
 <a class="skip-link" href="#content" data-i18n="skip_link">İçeriğe geç</a>
-
-<!-- COOKIE CONSENT
-     First in the document, because it is fixed to the bottom of the window and
-     its position on screen owes nothing to where it sits in the source: a
-     keyboard used to reach the one thing on the page asking to be answered
-     only after walking the whole site. role="region" rather than "dialog" —
-     it traps nothing and takes no focus, and claiming otherwise tells a screen
-     reader to expect behaviour that is not there. -->
-<div id="cookieConsent" class="cookie-consent" role="region" aria-live="polite" aria-label="Çerez izni" data-i18n-attr="aria-label:cookie_title">
-    <!-- The link sits inside the sentence rather than in the button row. On a
-         phone that row cost 44px of its own — the banner stood 195px tall in
-         English and 217px in German, over the hero's button — and a link
-         inside a block of text is exactly what WCAG 2.5.8 exempts from the
-         target size it was there to satisfy. Both halves keep their own key,
-         so no string had to be rewritten in seven languages. -->
-    <p><span data-i18n="cookie_text">Sitenin nasıl kullanıldığını anlamak için analiz çerezleri kullanıyoruz. Karar sizin.</span>
-       <a href="/privacy/" class="cookie-link" data-i18n="footer_privacy">Gizlilik Politikası</a></p>
-    <div class="cookie-actions">
-        <button class="cookie-btn decline" onclick="setConsent(false)" data-i18n="cookie_decline">Reddet</button>
-        <button class="cookie-btn accept" onclick="setConsent(true)" data-i18n="cookie_accept">Kabul Et</button>
-    </div>
-</div>
 
 <!-- NAV — extruded keycap menu. Labels carry data-i18n keys, so all seven
      language builds pick them up automatically. -->
@@ -3480,10 +3363,6 @@
         <a href="/privacy/" data-i18n="footer_privacy">Gizlilik Politikası</a>
         <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener" data-i18n="footer_terms">Kullanım Koşulları</a>
         <a href="mailto:contact@gredami.com" data-i18n="footer_support">Destek</a>
-        <!-- GDPR art. 7(3): withdrawing has to be as easy as giving. Until now
-             a visitor who pressed Accept had no way back — the banner stores
-             the answer and never asks again. -->
-        <button type="button" onclick="reopenConsent()" data-i18n="footer_cookies">Çerez ayarları</button>
     </div>
     <p data-i18n="footer_copy">© 2026 GreDami. Tüm hakları saklıdır.</p>
 </footer>
@@ -3491,53 +3370,24 @@
 
 
 <script>
-/* i18n:consentjs:start */
-// ====== CONSENT-GATED GOOGLE ANALYTICS ======
-// GA loads only after the visitor explicitly accepts. Choice is remembered.
-function loadGA() {
-  if (window.__gaLoaded) return;
-  window.__gaLoaded = true;
-  var s = document.createElement('script');
-  s.async = true;
-  s.src = 'https://www.googletagmanager.com/gtag/js?id=G-2SZMMJ1PKR';
-  document.head.appendChild(s);
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function(){ dataLayer.push(arguments); };
-  gtag('js', new Date());
-  gtag('config', 'G-2SZMMJ1PKR', { anonymize_ip: true });
-}
-function setConsent(granted) {
-  try { localStorage.setItem('gobag_consent', granted ? 'granted' : 'denied'); } catch (e) {}
-  var b = document.getElementById('cookieConsent');
-  if (b) b.classList.remove('show');
-  if (granted) { loadGA(); return; }
-  /* Declining after it has already loaded — which is what withdrawing looks
-     like — cannot be done by setting a flag: the tag is running in this page.
-     The only honest way to stop it is to drop the page it is running in, and
-     on the way back the stored 'denied' keeps it from loading again. */
-  if (window.__gaLoaded) location.reload();
-}
-
-/* GDPR art. 7(3): withdrawing consent has to be as easy as giving it. The
-   banner asks once and remembers, so without this there was no second chance
-   — the footer link is that chance, on every page that carries the banner. */
-function reopenConsent() {
+/* i18n:gacleanup:start */
+/* What Google Analytics left behind. Until January 2027 the site asked for
+   consent and measured with it. Visits are now counted by Cloudflare Web
+   Analytics, without cookies (see the privacy page), so a returning visitor's
+   browser is cleared of the old cookies and of the answer they gave. The
+   cookies lasted up to two years: this block can go in 2029. */
+(function () {
   try { localStorage.removeItem('gobag_consent'); } catch (e) {}
-  var b = document.getElementById('cookieConsent');
-  if (!b) return;
-  b.classList.add('show');
-  var first = b.querySelector('.cookie-btn');
-  if (first) first.focus();
-}
-(function() {
-  var c = null;
-  try { c = localStorage.getItem('gobag_consent'); } catch (e) {}
-  if (c === 'granted') { loadGA(); return; }
-  if (c === 'denied') return;
-  var b = document.getElementById('cookieConsent');
-  if (b) b.classList.add('show');
+  document.cookie.split(';').forEach(function (c) {
+    var name = c.split('=')[0].trim();
+    if (!/^(_ga|_gid|_gat)/.test(name)) return;
+    var host = location.hostname;
+    ['', host, '.' + host.split('.').slice(-2).join('.')].forEach(function (d) {
+      document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
+    });
+  });
 })();
-/* i18n:consentjs:end */
+/* i18n:gacleanup:end */
 
 /* The open state lives in a class, but assistive tech reads aria-expanded —
    so the two have to move together, the way the burger already does it. */
@@ -3569,8 +3419,8 @@ document.addEventListener('keydown', function (e) {
 
 /* Is the visitor in the US? Read from the browser's own time zone.
    This used to be an IP lookup against ipapi.co, which handed the visitor's
-   address to a third party before the consent banner was answered — the same
-   leak the analytics gate and the self-hosted fonts removed. It also rate
+   address to a third party without asking — the same leak the self-hosted
+   fonts removed. It also rate
    limited (HTTP 429) and threw an uncaught CORS error into the console on
    Firefox and Safari. The time zone is local, instant and never leaves the
    device. */

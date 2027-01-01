@@ -114,9 +114,9 @@ const manifest = fs.existsSync(MANIFEST) ? JSON.parse(fs.readFileSync(MANIFEST, 
 
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
-/* No cookie banner or language offer in the pictures or the PDFs. */
+/* No language offer in the pictures or the PDFs. */
 await ctx.addInitScript(() => {
-  try { localStorage.setItem('gobag_lang_offer', 'dismissed'); localStorage.setItem('gobag_consent', 'denied'); } catch (e) {}
+  try { localStorage.setItem('gobag_lang_offer', 'dismissed'); } catch (e) {}
 });
 const tab = await ctx.newPage();
 let og = 0;

@@ -1215,8 +1215,8 @@ ${others.join('\n')}
 }
 
 /* The privacy page is not generated, but it carries blocks that must be
-   byte-identical to the main page: the @font-face rules, the cookie banner CSS,
-   the consent gate itself, and the footer with its CSS. Copy them across on
+   byte-identical to the main page: the @font-face rules, the script that clears
+   what Google Analytics left, and the footer with its CSS. Copy them across on
    every build — a fix applied to one and not the other is exactly the drift
    this prevents (the footer had already lost two links and 8px off each icon
    by the time it joined this list). The footer goes across in English, the
@@ -1224,15 +1224,14 @@ ${others.join('\n')}
 const priv = 'privacy/index.html';
 let privHtml = fs.readFileSync(priv, 'utf8');
 privHtml = replaceRegion(privHtml, 'fonts', fontCss, 'css');
-for (const region of ['cookiecss', 'consentjs', 'footercss']) {
+for (const region of ['gacleanup', 'footercss']) {
   privHtml = replaceRegion(privHtml, region, extractRegion(source, region), 'css');
 }
 privHtml = replaceRegion(privHtml, 'footer', extractRegion(source, 'footer', 'html'));
 /* The copied CSS reads the main page's tokens, and the privacy page declares
-   its own, shorter set. A token it lacks fails silently: the cookie banner's
-   Accept button read var(--green-ink), had no fill there, and showed as white
-   text on nothing. Fail the build instead. */
-for (const region of ['cookiecss', 'footercss']) {
+   its own, shorter set. A token it lacks fails silently: a button
+   once drew as white text on nothing there. Fail the build instead. */
+for (const region of ['footercss']) {
   for (const [, token] of extractRegion(source, region).matchAll(/var\((--[\w-]+)/g)) {
     if (!new RegExp(`^\\s*${token}\\s*:`, 'm').test(privHtml)) {
       throw new Error(`${priv}: the copied ${region} block uses ${token}, which the page never declares`);

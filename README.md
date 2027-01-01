@@ -426,8 +426,7 @@ winter storm. No native reader has checked them yet.
 ## Fonts
 
 Self-hosted in `fonts/`, not linked from Google. A `<link>` to
-fonts.googleapis.com hands the visitor's IP to Google before the consent banner
-has been answered — the same leak the analytics gate closes, and the one
+fonts.googleapis.com hands the visitor's IP to Google without asking, which is what
 LG München I ruled on (3 O 17493/20). Self-hosting also drops two DNS + TLS
 round trips before first paint.
 

@@ -3,12 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Google Analytics is consent-gated: it only loads after the visitor
-         accepts in the cookie banner. See loadGA()/setConsent() near the end. -->
     <title>Privacy Policy — GoBag+</title>
-    <meta name="description" content="GoBag+ privacy policy. The app keeps your data on your device — no analytics SDKs, no ad networks, no tracking. Site analytics run only if you accept.">
+    <meta name="description" content="GoBag+ privacy policy. The app keeps your data on your device — no analytics SDKs, no ad networks, no tracking. This website counts visits without cookies.">
     <meta property="og:title" content="Privacy Policy — GoBag+">
-    <meta property="og:description" content="The app keeps your data on your device — no analytics SDKs, no ad networks, no tracking. Site analytics run only if you accept.">
+    <meta property="og:description" content="The app keeps your data on your device — no analytics SDKs, no ad networks, no tracking. This website counts visits without cookies.">
     <meta property="og:type" content="website">
     <link rel="canonical" href="https://gobagplus.com/privacy/">
     <link rel="icon" type="image/png" href="../favicon.png">
@@ -151,11 +149,6 @@
         :root {
             --blue: #3458c7;
             --green: #2f8a52;
-            /* The cookie banner's CSS is copied in from index.html, and its
-               Accept button is filled with this. Without it the button drew
-               as white text on nothing — on the one page a visitor opens to
-               decide whether to accept. */
-            --green-ink: #237042;
             --orange: #d2601f;
             --navy: #16213d;
             --cream: #f6f1e6;
@@ -393,27 +386,21 @@
            links into three or four rows that read as separate blocks. */
         .footer-links { display: flex; justify-content: center; gap: 4px 32px; flex-wrap: wrap; margin-bottom: 20px; }
         @media (max-width: 600px) { .footer-links { column-gap: 22px; } }
-        .footer-links a,
-        .footer-links button {
+        .footer-links a {
             /* A row of links is not a sentence, so the 24px floor in WCAG
-               2.5.8 applies to them: 23px tall on the text alone, and 17px for
-               a bare button. The padding is the whole fix. */
+               2.5.8 applies to them: 23px tall on the text alone. The padding is the whole fix. */
             display: inline-flex;
             align-items: center;
             min-height: 30px;
             color: var(--muted);
-            background: none;
-            border: 0;
             padding: 3px 2px;
-            font-family: inherit;
             text-decoration: none;
             font-size: 0.9rem;
             font-weight: 500;
             cursor: pointer;
             transition: color 0.2s;
         }
-        .footer-links a:hover,
-        .footer-links button:hover { color: var(--text); }
+        .footer-links a:hover { color: var(--text); }
         .footer-social { display: flex; justify-content: center; gap: 16px; margin-bottom: 20px; }
         .footer-social a { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(22,33,61,0.06); border: 1px solid rgba(22,33,61,0.10); color: var(--muted); transition: all 0.2s; text-decoration: none; }
         .footer-social a:hover { background: rgba(47,138,82,0.12); border-color: rgba(47,138,82,0.3); color: var(--text); }
@@ -421,87 +408,6 @@
            line that can be read. */
         footer p { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); letter-spacing: 0.3px; line-height: 1.6; }
 /* i18n:footercss:end */
-/* i18n:cookiecss:start */
-        .cookie-consent {
-            position: fixed;
-            left: 20px;
-            right: 20px;
-            bottom: 20px;
-            z-index: 200;
-            max-width: 720px;
-            margin: 0 auto;
-            display: none;
-            align-items: center;
-            gap: 18px;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            padding: 18px 22px;
-            background: rgba(255,253,248,0.92);
-            -webkit-backdrop-filter: blur(16px);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(22,33,61,0.10);
-            border-radius: 18px;
-            box-shadow: 0 20px 50px rgba(22,33,61,0.20), 0 0 0 1px rgba(22,33,61,0.03);
-        }
-        .cookie-consent.show { display: flex; }
-        .cookie-consent p {
-            margin: 0;
-            font-size: 0.9rem;
-            color: var(--muted);
-            line-height: 1.5;
-            flex: 1 1 260px;
-        }
-        .cookie-consent p .cookie-link { margin-left: 2px; }
-        .cookie-actions {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-shrink: 0;
-        }
-        .cookie-link {
-            font-size: inherit;
-            font-weight: 600;
-            color: var(--blue);
-            text-decoration: underline;
-            text-underline-offset: 2px;
-        }
-        .cookie-link:hover { text-decoration: underline; }
-        .cookie-btn {
-            font-family: inherit;
-            font-size: 0.88rem;
-            font-weight: 700;
-            /* 34px tall on padding alone, under the 44px iOS HIG minimum. */
-            min-height: 44px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 9px 18px;
-            border-radius: 10px;
-            border: none;
-            cursor: pointer;
-            transition: transform 0.15s, opacity 0.15s;
-        }
-        .cookie-btn:hover { transform: translateY(-1px); }
-        .cookie-btn.decline {
-            background: transparent;
-            border: 1px solid rgba(22,33,61,0.18);
-            color: var(--text);
-        }
-        /* White on --green measures 4.30:1 — under AA for a 14px label. The
-           ink green carries it at 6.06:1 and is the same hue. */
-        .cookie-btn.accept { background: var(--green-ink); color: #fff; }
-        @media (max-width: 560px) {
-            .cookie-consent {
-                left: 12px; right: 12px; bottom: 12px;
-                padding: 13px 15px;
-                gap: 11px;
-            }
-            .cookie-consent p { line-height: 1.45; }
-            /* Two buttons, one row, in every language: nothing else is left in
-               here to be stranded on a line of its own. */
-            .cookie-actions { width: 100%; justify-content: flex-end; }
-        }
-/* i18n:cookiecss:end */
     </style>
 </head>
 <body>
@@ -523,9 +429,9 @@
 
 <main class="page">
     <h1>Privacy <span>Policy</span></h1>
-    <p class="updated">Last updated: December 2026</p>
+    <p class="updated">Last updated: January 2027</p>
 
-    <p class="lede">GoBag+ keeps everything on your device. The app does not collect, sell, or share your personal data with third parties — there are no analytics SDKs, no ad networks, and no tracking of any kind. This website is separate: it loads Google Analytics only if you accept it in the cookie banner, and nothing it measures is linked to your data in the app. See <a href="#analytics">Analytics &amp; Tracking</a>.</p>
+    <p class="lede">GoBag+ keeps everything on your device. The app does not collect, sell, or share your personal data with third parties — there are no analytics SDKs, no ad networks, and no tracking of any kind. This website is separate: it counts visits with Cloudflare Web Analytics, without cookies, and nothing it measures is linked to your data in the app. See <a href="#analytics">Analytics &amp; Tracking</a>.</p>
 
     <section>
         <h2><span class="num">01</span> Overview</h2>
@@ -559,7 +465,9 @@
 
     <section id="analytics">
         <h2><span class="num">07</span> Analytics &amp; Tracking</h2>
-        <p>The App does not use any analytics SDKs, advertising networks, or tracking tools, and does not track you across apps or websites. This website uses Google Analytics to measure aggregate visits, and only after you accept it in the cookie banner — decline and no analytics cookies are set at all. It is not connected to any data in the App.</p>
+        <p>The App does not use any analytics SDKs, advertising networks, or tracking tools, and does not track you across apps or websites. It sends us no usage data.</p>
+        <p>This website is hosted by Cloudflare and counts visits with Cloudflare Web Analytics: the page opened, the country, the kind of device, browser and system, the site that sent you here, and how fast the page loaded. It sets no cookies, stores nothing on your device and does not recognise you from one visit to the next, which is why there is no cookie banner. We use these counts only to see which pages are useful; under the GDPR, this rests on our legitimate interest (Article 6(1)(f)). If you block it in your browser, the site works the same. It is not connected to any data in the App.</p>
+        <p>The only thing this site keeps in your browser is your choice of language, and whether you closed the offer to change it.</p>
     </section>
 
     <section>
@@ -602,72 +510,30 @@
         <a href="/privacy/" data-i18n="footer_privacy">Privacy Policy</a>
         <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener" data-i18n="footer_terms">Terms of Use</a>
         <a href="mailto:contact@gredami.com" data-i18n="footer_support">Support</a>
-        <!-- GDPR art. 7(3): withdrawing has to be as easy as giving. Until now
-             a visitor who pressed Accept had no way back — the banner stores
-             the answer and never asks again. -->
-        <button type="button" onclick="reopenConsent()" data-i18n="footer_cookies">Cookie settings</button>
     </div>
     <p data-i18n="footer_copy">© 2026 GreDami. All rights reserved.</p>
 </footer>
 <!-- i18n:footer:end -->
 
-<!-- COOKIE CONSENT -->
-<div id="cookieConsent" class="cookie-consent" role="region" aria-live="polite" aria-label="Cookie consent">
-    <p>We use analytics cookies to understand how the site is used. You decide.</p>
-    <div class="cookie-actions">
-        <button class="cookie-btn decline" onclick="setConsent(false)">Decline</button>
-        <button class="cookie-btn accept" onclick="setConsent(true)">Accept</button>
-    </div>
-</div>
-
 <script>
-/* i18n:consentjs:start */
-// ====== CONSENT-GATED GOOGLE ANALYTICS ======
-// GA loads only after the visitor explicitly accepts. Choice is remembered.
-function loadGA() {
-  if (window.__gaLoaded) return;
-  window.__gaLoaded = true;
-  var s = document.createElement('script');
-  s.async = true;
-  s.src = 'https://www.googletagmanager.com/gtag/js?id=G-2SZMMJ1PKR';
-  document.head.appendChild(s);
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function(){ dataLayer.push(arguments); };
-  gtag('js', new Date());
-  gtag('config', 'G-2SZMMJ1PKR', { anonymize_ip: true });
-}
-function setConsent(granted) {
-  try { localStorage.setItem('gobag_consent', granted ? 'granted' : 'denied'); } catch (e) {}
-  var b = document.getElementById('cookieConsent');
-  if (b) b.classList.remove('show');
-  if (granted) { loadGA(); return; }
-  /* Declining after it has already loaded — which is what withdrawing looks
-     like — cannot be done by setting a flag: the tag is running in this page.
-     The only honest way to stop it is to drop the page it is running in, and
-     on the way back the stored 'denied' keeps it from loading again. */
-  if (window.__gaLoaded) location.reload();
-}
-
-/* GDPR art. 7(3): withdrawing consent has to be as easy as giving it. The
-   banner asks once and remembers, so without this there was no second chance
-   — the footer link is that chance, on every page that carries the banner. */
-function reopenConsent() {
+/* i18n:gacleanup:start */
+/* What Google Analytics left behind. Until January 2027 the site asked for
+   consent and measured with it. Visits are now counted by Cloudflare Web
+   Analytics, without cookies (see the privacy page), so a returning visitor's
+   browser is cleared of the old cookies and of the answer they gave. The
+   cookies lasted up to two years: this block can go in 2029. */
+(function () {
   try { localStorage.removeItem('gobag_consent'); } catch (e) {}
-  var b = document.getElementById('cookieConsent');
-  if (!b) return;
-  b.classList.add('show');
-  var first = b.querySelector('.cookie-btn');
-  if (first) first.focus();
-}
-(function() {
-  var c = null;
-  try { c = localStorage.getItem('gobag_consent'); } catch (e) {}
-  if (c === 'granted') { loadGA(); return; }
-  if (c === 'denied') return;
-  var b = document.getElementById('cookieConsent');
-  if (b) b.classList.add('show');
+  document.cookie.split(';').forEach(function (c) {
+    var name = c.split('=')[0].trim();
+    if (!/^(_ga|_gid|_gat)/.test(name)) return;
+    var host = location.hostname;
+    ['', host, '.' + host.split('.').slice(-2).join('.')].forEach(function (d) {
+      document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
+    });
+  });
 })();
-/* i18n:consentjs:end */
+/* i18n:gacleanup:end */
 </script>
 
 </body>

@@ -3,8 +3,7 @@
  * @font-face CSS to fonts/fonts.css.
  *
  * Self-hosted rather than linked from fonts.googleapis.com: that link hands the
- * visitor's IP to Google before the consent banner has been answered, which is
- * the same leak the analytics gate closes, and it is what LG München I ruled on
+ * visitor's IP to Google without asking, which is what LG München I ruled on
  * (3 O 17493/20). It also drops two DNS + TLS round trips before first paint.
  *
  * Only the subsets the seven languages need are fetched. The unicode-range on
