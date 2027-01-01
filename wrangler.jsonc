@@ -7,9 +7,10 @@
   // gobagplus.com is a Custom Domain attached to this Worker in the dashboard,
   // not listed under "routes": a deploy would then own the whole set.
   //
-  // The workers.dev copy is on while the site moves here from GitHub Pages;
-  // set it to false once gobagplus.com answers.
-  "workers_dev": true,
+  // No workers.dev copy: it served while the site moved here from GitHub Pages
+  // (December 2026). Written out because wrangler turns workers.dev on
+  // whenever "routes" is empty.
+  "workers_dev": false,
   "preview_urls": false,
   "assets": {
     // The repository root is the site, as it was for GitHub Pages; what is not
